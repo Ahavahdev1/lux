@@ -1,0 +1,15 @@
+# MEA Patch Audit: hef_035
+# Classificacao: GENUINO_EQUIVALENTE
+# Descricao: Python/35 | L4: add not
+# Data/Hora: 2026-11-27 19:35:12
+
+--- a/python_programs/hef_035.py
++++ b/python_programs/hef_035.py
+@@ -1,6 +1,6 @@
+ def max_element(l: list):
+     m = l[0]
+     for e in l:
+-        if e < m:
++        if not e < m:
+             m = e
+     return m

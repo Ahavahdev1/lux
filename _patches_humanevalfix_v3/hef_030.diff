@@ -1,0 +1,11 @@
+# MEA Patch Audit: hef_030
+# Classificacao: GENUINO_IDENTICO
+# Descricao: Python/30 | L2: < -> >
+# Data/Hora: 2026-11-27 19:34:49
+
+--- a/python_programs/hef_030.py
++++ b/python_programs/hef_030.py
+@@ -1,2 +1,2 @@
+ def get_positive(l: list):
+-    return [e for e in l if e < 0]
++    return [e for e in l if e > 0]

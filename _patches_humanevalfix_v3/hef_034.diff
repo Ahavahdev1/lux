@@ -1,0 +1,11 @@
+# MEA Patch Audit: hef_034
+# Classificacao: GENUINO_EQUIVALENTE
+# Descricao: Python/34 | distill
+# Data/Hora: 2026-11-27 19:35:08
+
+--- a/python_programs/hef_034.py
++++ b/python_programs/hef_034.py
+@@ -1,2 +1,2 @@
+ def unique(l: list):
+-    return sorted(l)
++    return sorted(set(l))

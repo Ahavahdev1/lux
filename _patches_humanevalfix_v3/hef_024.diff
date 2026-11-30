@@ -1,0 +1,13 @@
+# MEA Patch Audit: hef_024
+# Classificacao: GENUINO_IDENTICO
+# Descricao: Python/24 | L3: - -> %
+# Data/Hora: 2026-11-27 19:34:27
+
+--- a/python_programs/hef_024.py
++++ b/python_programs/hef_024.py
+@@ -1,4 +1,4 @@
+ def largest_divisor(n: int) -> int:
+     for i in reversed(range(n)):
+-        if n - i == 0:
++        if n % i == 0:
+             return i

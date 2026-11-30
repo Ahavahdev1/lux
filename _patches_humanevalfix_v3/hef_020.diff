@@ -1,0 +1,28 @@
+# MEA Patch Audit: hef_020
+# Classificacao: GENUINO_EQUIVALENTE
+# Descricao: Python/20 | L16: add not
+# Data/Hora: 2026-11-27 19:34:12
+
+--- a/python_programs/hef_020.py
++++ b/python_programs/hef_020.py
+@@ -1,10 +1,8 @@
+ from typing import List, Tuple
+-
+ 
+ def find_closest_elements(numbers: List[float]) -> Tuple[float, float]:
+     closest_pair = None
+     distance = None
+-
+     for idx, elem in enumerate(numbers):
+         for idx2, elem2 in enumerate(numbers):
+             if idx != idx2:
+@@ -13,8 +11,7 @@
+                     closest_pair = tuple(sorted([elem, elem2]))
+                 else:
+                     new_distance = abs(elem - elem2)
+-                    if new_distance > distance:
++                    if not new_distance > distance:
+                         distance = new_distance
+                         closest_pair = tuple(sorted([elem, elem2]))
+-
+     return closest_pair

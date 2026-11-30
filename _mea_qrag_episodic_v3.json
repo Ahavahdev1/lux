@@ -1,0 +1,6944 @@
+[
+  {
+    "tokens": [
+      "err_bool_flip",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_noteq",
+      "ast_bin_sub",
+      "ast_cmp_lt",
+      "ast_subscript",
+      "type_float",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "dyn:wrap_builtin"
+    ],
+    "reward": 5.0,
+    "uses": 5
+  },
+  {
+    "tokens": [
+      "err_struct_nesting",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_attribute",
+      "ast_cmp_lt",
+      "ast_subscript",
+      "ast_aug_add",
+      "ast_aug_sub",
+      "type_int",
+      "type_list",
+      "type_str"
+    ],
+    "rule_ids": [
+      "cmp:Lt",
+      "LtE"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_off_by_one",
+      "ast_bin_add",
+      "ast_bin_mod",
+      "type_float"
+    ],
+    "rule_ids": [
+      "expr:drop_term"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_bool_flip",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_aug_add",
+      "ast_subscript",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "const:0",
+      "1"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for_loop",
+      "ast_subscript",
+      "ast_aug_add",
+      "ast_aug_mult",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "const:0",
+      "1"
+    ],
+    "reward": 4.2,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_attribute",
+      "ast_recursion",
+      "type_function",
+      "type_str",
+      "type_zip"
+    ],
+    "rule_ids": [
+      "cmp:Eq",
+      "NotEq"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_if_branch",
+      "ast_for_loop",
+      "ast_cmp_gt",
+      "ast_subscript",
+      "type_int",
+      "type_list",
+      "type_list_iterator",
+      "type_str"
+    ],
+    "rule_ids": [
+      "cmp:Gt",
+      "GtE"
+    ],
+    "reward": 4.2,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_off_by_one",
+      "ast_while_loop",
+      "ast_bin_mod",
+      "type_int"
+    ],
+    "rule_ids": [
+      "var:swap"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_struct_nesting",
+      "ast_for_loop",
+      "ast_bin_sub",
+      "ast_attribute",
+      "ast_bin_add",
+      "ast_subscript",
+      "ast_slice",
+      "type_int",
+      "type_list",
+      "type_str"
+    ],
+    "rule_ids": [
+      "expr:drop_term"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_struct_nesting",
+      "ast_attribute",
+      "ast_listcomp",
+      "type_int",
+      "type_range_iterator"
+    ],
+    "rule_ids": [
+      "call_arg:",
+      "1"
+    ],
+    "reward": 4.2,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_off_by_one",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_bin_sub",
+      "ast_cmp_eq",
+      "ast_bin_add",
+      "ast_aug_add",
+      "ast_subscript",
+      "ast_slice",
+      "type_int",
+      "type_str"
+    ],
+    "rule_ids": [
+      "bin:Sub",
+      "Add"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_noteq",
+      "ast_cmp_is",
+      "ast_cmp_gt",
+      "ast_bin_sub",
+      "ast_subscript",
+      "type_float",
+      "type_int",
+      "type_list",
+      "type_tuple"
+    ],
+    "rule_ids": [
+      "cmp:Gt",
+      "Lt"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_bin_div",
+      "ast_bin_sub",
+      "ast_bin_add",
+      "ast_subscript",
+      "ast_listcomp",
+      "type_float",
+      "type_list",
+      "type_list_iterator"
+    ],
+    "rule_ids": [
+      "bin:Add",
+      "Sub"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_struct_nesting",
+      "ast_subscript",
+      "ast_listcomp",
+      "type_list",
+      "type_list_iterator",
+      "type_str"
+    ],
+    "rule_ids": [
+      "var:swap"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_off_by_one",
+      "ast_bin_sub",
+      "type_str"
+    ],
+    "rule_ids": [
+      "expr:drop_term"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_runtime_exc",
+      "ast_while_loop",
+      "ast_if_branch",
+      "ast_cmp_lte",
+      "ast_cmp_gt",
+      "ast_cmp_eq",
+      "ast_bin_add",
+      "ast_bin_mod",
+      "ast_attribute",
+      "ast_subscript",
+      "ast_aug_floordiv",
+      "ast_aug_add",
+      "type_int",
+      "type_list",
+      "type_module"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_struct_nesting",
+      "ast_attribute",
+      "ast_cmp_lt",
+      "ast_subscript",
+      "ast_listcomp",
+      "type_Counter",
+      "type_int",
+      "type_list",
+      "type_list_iterator"
+    ],
+    "rule_ids": [
+      "cmp:Lt",
+      "LtE"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_attribute",
+      "type_str"
+    ],
+    "rule_ids": [
+      "dyn:method_swap"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_struct_nesting",
+      "ast_attribute",
+      "ast_subscript",
+      "type_list"
+    ],
+    "rule_ids": [
+      "mine:const_str"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_struct_nesting",
+      "ast_cmp_lt",
+      "ast_listcomp",
+      "type_int",
+      "type_list",
+      "type_list_iterator"
+    ],
+    "rule_ids": [
+      "cmp:Lt",
+      "Gt"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_bool_flip",
+      "ast_if_branch",
+      "ast_for_loop",
+      "ast_cmp_lt",
+      "ast_bin_sub",
+      "ast_cmp_eq",
+      "ast_bin_mod",
+      "type_int"
+    ],
+    "rule_ids": [
+      "mine:const_num",
+      "mine:const_num"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_while_loop",
+      "ast_cmp_gt",
+      "ast_if_branch",
+      "ast_bin_mult",
+      "ast_bin_sub",
+      "ast_bin_div",
+      "ast_recursion",
+      "ast_bin_add",
+      "ast_attribute",
+      "ast_aug_mult",
+      "ast_listcomp",
+      "type_enumerate",
+      "type_float",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "bin:swap_operands"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_off_by_one",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_lt",
+      "ast_subscript",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "var:swap",
+      "var:swap"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_off_by_one",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_attribute",
+      "ast_cmp_eq",
+      "ast_bin_mod",
+      "ast_aug_add",
+      "type_int",
+      "type_list",
+      "type_str"
+    ],
+    "rule_ids": [
+      "bool:And",
+      "Or"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_order_mismatch",
+      "ast_recursion",
+      "ast_attribute",
+      "ast_cmp_eq",
+      "ast_bin_add",
+      "ast_bin_mult",
+      "ast_bin_floordiv",
+      "ast_listcomp",
+      "ast_subscript",
+      "ast_slice",
+      "type_int",
+      "type_list",
+      "type_list_iterator",
+      "type_str"
+    ],
+    "rule_ids": [
+      "var:swap"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_bool_flip",
+      "ast_for_loop",
+      "ast_bin_add",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_subscript",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_bin_pow",
+      "type_int"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 5.0,
+    "uses": 6
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_bin_add",
+      "ast_listcomp",
+      "type_int",
+      "type_list",
+      "type_list_iterator"
+    ],
+    "rule_ids": [
+      "const:2",
+      "1"
+    ],
+    "reward": 5.0,
+    "uses": 5
+  },
+  {
+    "tokens": [
+      "err_bool_flip",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_bin_add",
+      "ast_subscript",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "call_arg:",
+      "1"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_bin_div",
+      "ast_bin_mult",
+      "type_int"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_off_by_one",
+      "ast_if_branch",
+      "ast_for_loop",
+      "ast_cmp_lt",
+      "ast_bin_add",
+      "ast_attribute",
+      "ast_subscript",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_runtime_exc",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_bin_mod",
+      "ast_bin_div",
+      "ast_bin_floordiv",
+      "ast_bin_add",
+      "ast_bin_sub",
+      "ast_subscript",
+      "type_list"
+    ],
+    "rule_ids": [
+      "mine:const_num",
+      "const:2",
+      "1",
+      "bin:swap_operands"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for_loop",
+      "ast_bin_mod",
+      "ast_bin_mult",
+      "type_int"
+    ],
+    "rule_ids": [
+      "const:0",
+      "1"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_struct_nesting",
+      "ast_attribute",
+      "ast_cmp_notin",
+      "ast_listcomp",
+      "type_str",
+      "type_str_ascii_iterator"
+    ],
+    "rule_ids": [
+      "mine:const_str"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_gte",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "const:False",
+      "True",
+      "const:True",
+      "False"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_bin_add",
+      "ast_recursion",
+      "ast_bin_sub",
+      "type_int"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_cmp_lt",
+      "ast_aug_add",
+      "ast_aug_sub",
+      "type_int",
+      "type_str"
+    ],
+    "rule_ids": [
+      "cmp:Eq",
+      "NotEq"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_bool_flip",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "type_list"
+    ],
+    "rule_ids": [
+      "unary:add_not"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_lt",
+      "ast_bin_add",
+      "ast_bin_sub",
+      "ast_cmp_eq",
+      "ast_recursion",
+      "ast_bin_mod",
+      "type_function",
+      "type_int"
+    ],
+    "rule_ids": [
+      "var:swap"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_off_by_one",
+      "type_int"
+    ],
+    "rule_ids": [
+      "call_arg:",
+      "1"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_cmp_lt",
+      "ast_aug_add",
+      "ast_aug_sub",
+      "type_int",
+      "type_str"
+    ],
+    "rule_ids": [
+      "const:True",
+      "False"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_order_mismatch",
+      "ast_if_branch",
+      "ast_cmp_gt",
+      "ast_bin_add",
+      "ast_bin_sub",
+      "ast_subscript",
+      "ast_slice",
+      "type_int",
+      "type_str"
+    ],
+    "rule_ids": [
+      "bin:swap_operands"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_attribute",
+      "type_str",
+      "type_str_ascii_iterator"
+    ],
+    "rule_ids": [
+      "dyn:method_swap"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_off_by_one",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_bin_sub",
+      "ast_attribute",
+      "type_int",
+      "type_list",
+      "type_str"
+    ],
+    "rule_ids": [
+      "expr:drop_term"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_off_by_one",
+      "ast_for_loop",
+      "ast_bin_mult",
+      "ast_if_branch",
+      "ast_bin_add",
+      "ast_cmp_gte",
+      "ast_aug_add",
+      "ast_subscript",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_order_mismatch",
+      "ast_while_loop",
+      "ast_attribute",
+      "ast_subscript",
+      "type_bool",
+      "type_list"
+    ],
+    "rule_ids": [
+      "const:False",
+      "True"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_if_branch",
+      "ast_while_loop",
+      "ast_cmp_gt",
+      "ast_cmp_lt",
+      "ast_bin_sub",
+      "ast_cmp_eq",
+      "ast_aug_add",
+      "ast_aug_sub",
+      "ast_subscript",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "cmp:Eq",
+      "NotEq"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_lte",
+      "ast_aug_add",
+      "type_int",
+      "type_list",
+      "type_str"
+    ],
+    "rule_ids": [
+      "unary:add_not"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_if_branch",
+      "ast_while_loop",
+      "ast_cmp_eq",
+      "ast_cmp_lt",
+      "ast_bin_mult",
+      "type_int"
+    ],
+    "rule_ids": [
+      "var:swap"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_in",
+      "ast_aug_add",
+      "ast_subscript",
+      "type_int",
+      "type_list",
+      "type_tuple"
+    ],
+    "rule_ids": [
+      "const:1",
+      "0"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_struct_nesting",
+      "ast_bin_add",
+      "ast_subscript",
+      "ast_slice",
+      "type_int"
+    ],
+    "rule_ids": [
+      "mine:const_str"
+    ],
+    "reward": 5.0,
+    "uses": 6
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_if_branch",
+      "ast_for_loop",
+      "ast_cmp_lt",
+      "ast_bin_sub",
+      "ast_cmp_eq",
+      "ast_bin_add",
+      "ast_subscript",
+      "type_int",
+      "type_str"
+    ],
+    "rule_ids": [
+      "bool:And",
+      "Or"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_bool_flip",
+      "ast_if_branch",
+      "ast_for_loop",
+      "ast_cmp_eq",
+      "ast_bin_mod",
+      "type_int",
+      "type_str"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_cmp_eq",
+      "ast_bin_mod",
+      "ast_listcomp",
+      "ast_subscript",
+      "type_int",
+      "type_list",
+      "type_range_iterator"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_struct_nesting",
+      "ast_attribute",
+      "ast_listcomp",
+      "type_list_iterator",
+      "type_str"
+    ],
+    "rule_ids": [
+      "mine:const_str"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_cmp_eq",
+      "ast_listcomp",
+      "ast_subscript",
+      "type_int",
+      "type_list",
+      "type_range_iterator"
+    ],
+    "rule_ids": [
+      "var:swap",
+      "var:swap",
+      "mine:const_num",
+      "mine:const_num"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_cmp_eq",
+      "ast_cmp_noteq",
+      "ast_bin_mod",
+      "ast_bin_add",
+      "ast_subscript",
+      "type_list"
+    ],
+    "rule_ids": [
+      "const:0",
+      "1"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_cmp_lt",
+      "ast_subscript",
+      "type_list"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_bin_add",
+      "type_int"
+    ],
+    "rule_ids": [
+      "var:swap"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_for_loop",
+      "ast_attribute",
+      "type_dict",
+      "type_str"
+    ],
+    "rule_ids": [
+      "expr:drop_term"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_off_by_one",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_in",
+      "ast_aug_add",
+      "ast_subscript",
+      "type_int",
+      "type_str"
+    ],
+    "rule_ids": [
+      "const:2",
+      "1"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_while_loop",
+      "ast_cmp_gt",
+      "ast_attribute",
+      "ast_subscript",
+      "ast_slice",
+      "type_builtin_function_or_method",
+      "type_float",
+      "type_int",
+      "type_str"
+    ],
+    "rule_ids": [
+      "cmp:Gt",
+      "Lt"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_bin_add",
+      "ast_bin_mult",
+      "ast_listcomp",
+      "type_int",
+      "type_range_iterator"
+    ],
+    "rule_ids": [
+      "const:2",
+      "1"
+    ],
+    "reward": 4.2,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_if_branch",
+      "ast_for_loop",
+      "ast_cmp_eq",
+      "ast_attribute",
+      "type_str"
+    ],
+    "rule_ids": [
+      "dyn:method_swap"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_if_branch",
+      "ast_cmp_gt",
+      "ast_cmp_eq",
+      "ast_bin_sub",
+      "ast_bin_mod",
+      "type_int"
+    ],
+    "rule_ids": [
+      "var:swap"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_struct_nesting",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_attribute",
+      "ast_bin_mod",
+      "type_int",
+      "type_list",
+      "type_str",
+      "type_str_ascii_iterator"
+    ],
+    "rule_ids": [
+      "dyn:method_swap"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_bin_add",
+      "ast_cmp_eq",
+      "ast_bin_mod",
+      "ast_aug_add",
+      "ast_aug_mult",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "var:swap"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_recursion",
+      "ast_bin_mod",
+      "ast_aug_add",
+      "ast_subscript",
+      "ast_slice",
+      "type_function",
+      "type_int"
+    ],
+    "rule_ids": [
+      "call_arg:",
+      "1"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_off_by_one",
+      "ast_if_branch",
+      "ast_cmp_lt",
+      "ast_bin_mult",
+      "ast_cmp_gt",
+      "ast_recursion",
+      "ast_listcomp",
+      "ast_subscript",
+      "type_function",
+      "type_int",
+      "type_list",
+      "type_list_iterator"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_struct_nesting",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_gte",
+      "ast_cmp_eq",
+      "ast_bin_mod",
+      "ast_aug_sub",
+      "ast_aug_add",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_gt",
+      "ast_attribute",
+      "ast_cmp_noteq",
+      "ast_cmp_eq",
+      "ast_subscript",
+      "type_dict",
+      "type_int",
+      "type_list",
+      "type_str"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_attribute",
+      "ast_cmp_noteq",
+      "ast_cmp_notin",
+      "ast_listcomp",
+      "ast_subscript",
+      "ast_slice",
+      "type_str",
+      "type_str_ascii_iterator"
+    ],
+    "rule_ids": [
+      "cmp:NotEq",
+      "Eq"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_cmp_lt",
+      "ast_aug_add",
+      "type_int",
+      "type_list",
+      "type_list_iterator"
+    ],
+    "rule_ids": [
+      "var:swap"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_attribute",
+      "ast_cmp_eq",
+      "ast_cmp_in",
+      "ast_aug_add",
+      "ast_subscript",
+      "type_int",
+      "type_list",
+      "type_str"
+    ],
+    "rule_ids": [
+      "unary:add_not"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_cmp_eq",
+      "ast_bin_mod",
+      "ast_listcomp",
+      "type_enumerate",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "const:1",
+      "0"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_bool_flip",
+      "ast_if_branch",
+      "ast_attribute",
+      "ast_cmp_lt",
+      "ast_cmp_gt",
+      "ast_cmp_in",
+      "ast_cmp_eq",
+      "type_int",
+      "type_str"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_bool_flip",
+      "ast_attribute",
+      "ast_cmp_eq",
+      "ast_subscript",
+      "type_str"
+    ],
+    "rule_ids": [
+      "dyn:method_swap"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_off_by_one",
+      "ast_while_loop",
+      "ast_cmp_lt",
+      "ast_if_branch",
+      "ast_bin_sub",
+      "ast_aug_add",
+      "ast_aug_sub",
+      "ast_subscript",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "const:1",
+      "0"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_cmp_lt",
+      "ast_cmp_gt",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "stmt:delete",
+      "var:swap"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_runtime_exc",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_cmp_gt",
+      "ast_attribute",
+      "type_str"
+    ],
+    "rule_ids": [
+      "mine:const_str"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_bool_flip",
+      "ast_cmp_eq",
+      "ast_cmp_gte",
+      "ast_cmp_lte",
+      "ast_bin_mod",
+      "type_int"
+    ],
+    "rule_ids": [
+      "expr:drop_term"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for_loop",
+      "ast_bin_add",
+      "ast_aug_mult",
+      "type_int"
+    ],
+    "rule_ids": [
+      "stmt:delete"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_while_loop",
+      "ast_if_branch",
+      "ast_cmp_lt",
+      "ast_cmp_gt",
+      "ast_cmp_eq",
+      "ast_bin_sub",
+      "ast_bin_add",
+      "ast_bin_mult",
+      "ast_aug_add",
+      "ast_subscript",
+      "type_int",
+      "type_str"
+    ],
+    "rule_ids": [
+      "mine:const_str"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_off_by_one",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_gt",
+      "ast_cmp_in",
+      "ast_aug_add",
+      "ast_subscript",
+      "type_int",
+      "type_list",
+      "type_str",
+      "type_tuple"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for_loop",
+      "ast_bin_mult",
+      "ast_bin_add",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_bin_mod",
+      "ast_listcomp",
+      "ast_aug_add",
+      "ast_subscript",
+      "type_int",
+      "type_list",
+      "type_range_iterator"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_if_branch",
+      "ast_for_loop",
+      "ast_cmp_eq",
+      "ast_bin_sub",
+      "ast_bin_mod",
+      "type_int"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_bin_add",
+      "ast_bin_sub",
+      "ast_listcomp",
+      "type_int",
+      "type_list",
+      "type_zip"
+    ],
+    "rule_ids": [
+      "var:swap"
+    ],
+    "reward": 4.0,
+    "uses": 4
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for_loop",
+      "ast_bin_add",
+      "ast_if_branch",
+      "ast_bin_sub",
+      "ast_cmp_eq",
+      "ast_subscript",
+      "ast_slice",
+      "type_int",
+      "type_str"
+    ],
+    "rule_ids": [
+      "var:swap"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_off_by_one",
+      "ast_attribute",
+      "type_str"
+    ],
+    "rule_ids": [
+      "dyn:wrap_builtin"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_struct_nesting",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_attribute",
+      "ast_cmp_lt",
+      "ast_subscript",
+      "ast_aug_add",
+      "ast_aug_sub",
+      "type_int",
+      "type_list",
+      "type_str"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 5.0,
+    "uses": 7
+  },
+  {
+    "tokens": [
+      "err_bool_flip",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_aug_add",
+      "ast_subscript",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_struct_nesting",
+      "ast_cmp_in",
+      "ast_subscript",
+      "ast_listcomp",
+      "type_list",
+      "type_list_iterator",
+      "type_str"
+    ],
+    "rule_ids": [
+      "var:swap",
+      "var:swap"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_attribute",
+      "ast_recursion",
+      "type_function",
+      "type_str",
+      "type_zip"
+    ],
+    "rule_ids": [
+      "unary:add_not"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_off_by_one",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_bin_sub",
+      "ast_cmp_eq",
+      "ast_bin_add",
+      "ast_aug_add",
+      "ast_subscript",
+      "ast_slice",
+      "type_int",
+      "type_str"
+    ],
+    "rule_ids": [
+      "expr:drop_term"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_struct_nesting",
+      "ast_attribute",
+      "ast_cmp_lt",
+      "ast_subscript",
+      "ast_listcomp",
+      "type_Counter",
+      "type_int",
+      "type_list",
+      "type_list_iterator"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_bool_flip",
+      "ast_if_branch",
+      "ast_for_loop",
+      "ast_cmp_lt",
+      "ast_bin_sub",
+      "ast_cmp_eq",
+      "ast_bin_mod",
+      "type_int"
+    ],
+    "rule_ids": [
+      "cmp:Lt",
+      "LtE",
+      "mine:const_num"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_while_loop",
+      "ast_cmp_gt",
+      "ast_if_branch",
+      "ast_bin_mult",
+      "ast_bin_sub",
+      "ast_bin_div",
+      "ast_recursion",
+      "ast_bin_add",
+      "ast_attribute",
+      "ast_aug_mult",
+      "ast_listcomp",
+      "type_enumerate",
+      "type_float",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "var:swap"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_off_by_one",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_lt",
+      "ast_subscript",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "var:swap",
+      "var:swap",
+      "dyn:wrap_builtin"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_gt",
+      "ast_attribute",
+      "ast_subscript",
+      "ast_slice",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "dyn:method_swap",
+      "dyn:wrap_builtin"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_order_mismatch",
+      "ast_recursion",
+      "ast_attribute",
+      "ast_cmp_eq",
+      "ast_bin_add",
+      "ast_bin_mult",
+      "ast_bin_floordiv",
+      "ast_listcomp",
+      "ast_subscript",
+      "ast_slice",
+      "type_int",
+      "type_list",
+      "type_list_iterator",
+      "type_str"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_runtime_exc",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_bin_mod",
+      "ast_bin_div",
+      "ast_bin_floordiv",
+      "ast_bin_add",
+      "ast_bin_sub",
+      "ast_subscript",
+      "type_list"
+    ],
+    "rule_ids": [
+      "bin:swap_operands",
+      "bin:swap_operands"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_cmp_lt",
+      "ast_aug_add",
+      "ast_aug_sub",
+      "type_int",
+      "type_str"
+    ],
+    "rule_ids": [
+      "unary:add_not"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_off_by_one",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_bin_add",
+      "ast_recursion",
+      "ast_bin_sub",
+      "type_int"
+    ],
+    "rule_ids": [
+      "const:2",
+      "1",
+      "const:1",
+      "0"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_if_branch",
+      "ast_while_loop",
+      "ast_cmp_gt",
+      "ast_cmp_lt",
+      "ast_bin_sub",
+      "ast_cmp_eq",
+      "ast_aug_add",
+      "ast_aug_sub",
+      "ast_subscript",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "unary:add_not"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_cmp_eq",
+      "ast_listcomp",
+      "ast_subscript",
+      "type_int",
+      "type_list",
+      "type_range_iterator"
+    ],
+    "rule_ids": [
+      "var:swap",
+      "var:swap"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_while_loop",
+      "ast_cmp_gt",
+      "ast_attribute",
+      "ast_subscript",
+      "ast_slice",
+      "type_builtin_function_or_method",
+      "type_float",
+      "type_int",
+      "type_str"
+    ],
+    "rule_ids": [
+      "unary:add_not"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_if_branch",
+      "ast_for_loop",
+      "ast_cmp_eq",
+      "ast_attribute",
+      "type_str"
+    ],
+    "rule_ids": [
+      "mine:const_str"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_struct_nesting",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_attribute",
+      "ast_bin_mod",
+      "type_int",
+      "type_list",
+      "type_str",
+      "type_str_ascii_iterator"
+    ],
+    "rule_ids": [
+      "dyn:method_swap",
+      "var:swap"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_off_by_one",
+      "ast_if_branch",
+      "ast_cmp_lt",
+      "ast_bin_mult",
+      "ast_cmp_gt",
+      "ast_recursion",
+      "ast_listcomp",
+      "ast_subscript",
+      "type_function",
+      "type_int",
+      "type_list",
+      "type_list_iterator"
+    ],
+    "rule_ids": [
+      "expr:drop_term"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_cmp_eq",
+      "ast_bin_mod",
+      "ast_listcomp",
+      "type_enumerate",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "cmp:Eq",
+      "NotEq"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_cmp_lt",
+      "ast_cmp_gt",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "var:swap",
+      "assign:wrap_min",
+      "stmt:delete"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_timeout",
+      "ast_while",
+      "ast_aug_bitxor",
+      "ast_aug_add",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "aug:BitXor",
+      "BitAnd"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_indexerror",
+      "ast_while",
+      "ast_cmp"
+    ],
+    "rule_ids": [
+      "while:pop_var"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_bin_mult",
+      "ast_aug_add",
+      "ast_subscript"
+    ],
+    "rule_ids": [
+      "var:swap"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_recursionerror",
+      "ast_cmp"
+    ],
+    "rule_ids": [
+      "set_guard:add"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_runtime_exc",
+      "ast_while",
+      "ast_cmp"
+    ],
+    "rule_ids": [
+      "crash:runtime_ast"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_indexerror",
+      "ast_while",
+      "ast_cmp",
+      "ast_bin_floordiv",
+      "ast_bin_add",
+      "ast_subscript",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "cmp:LtE",
+      "Lt"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_recursionerror",
+      "ast_cmp",
+      "ast_bin_add",
+      "ast_bin_floordiv",
+      "ast_subscript",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "call_arg:",
+      "1"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for"
+    ],
+    "rule_ids": [
+      "expr:unwrap_call"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_recursionerror",
+      "ast_cmp",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "call_arg:swap"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_bin_add",
+      "ast_bin_mod",
+      "ast_bin_pow",
+      "ast_bin_floordiv"
+    ],
+    "rule_ids": [
+      "base:list_arg"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_cmp",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "var:swap"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_aug_add",
+      "ast_aug_sub"
+    ],
+    "rule_ids": [
+      "ret:zero_check"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_while",
+      "ast_subscript",
+      "ast_slice"
+    ],
+    "rule_ids": [
+      "slice:loop_skip"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_subscript",
+      "ast_bin_add",
+      "ast_bin_sub",
+      "ast_cmp"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_indexerror",
+      "ast_subscript",
+      "ast_listcomp",
+      "ast_bin_sub",
+      "ast_cmp"
+    ],
+    "rule_ids": [
+      "call_arg:sub_rhs"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_cmp",
+      "ast_subscript",
+      "ast_bin_add",
+      "ast_slice"
+    ],
+    "rule_ids": [
+      "expr:drop_term"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_listcomp",
+      "ast_cmp",
+      "ast_subscript",
+      "ast_bin_add"
+    ],
+    "rule_ids": [
+      "assign:max_var"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_timeout",
+      "ast_cmp",
+      "ast_subscript",
+      "ast_bin_add",
+      "ast_slice"
+    ],
+    "rule_ids": [
+      "call_arg:mirror_slice"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_bin_add"
+    ],
+    "rule_ids": [
+      "assign:max_zero"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_recursionerror",
+      "ast_while",
+      "ast_cmp",
+      "ast_bin_floordiv",
+      "ast_aug_add",
+      "ast_subscript",
+      "ast_slice"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_runtimeerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_subscript"
+    ],
+    "rule_ids": [
+      "var:swap"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_while",
+      "ast_bin_floordiv",
+      "ast_bin_add",
+      "ast_bin_sub",
+      "ast_cmp",
+      "ast_aug_add",
+      "ast_aug_sub",
+      "ast_subscript",
+      "ast_bin_mult"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_bin_sub",
+      "ast_cmp",
+      "ast_subscript",
+      "ast_bin_add",
+      "ast_slice"
+    ],
+    "rule_ids": [
+      "unary:add_not"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_valueerror",
+      "ast_cmp",
+      "ast_bin_add",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "guard:empty_seq"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_listcomp",
+      "ast_bin_add"
+    ],
+    "rule_ids": [
+      "ret:prepend_iter"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_subscript",
+      "ast_bin_add",
+      "ast_listcomp",
+      "ast_cmp",
+      "ast_slice"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_while"
+    ],
+    "rule_ids": [
+      "loop:prev_step"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_subscript",
+      "ast_bin_add",
+      "ast_bin_sub",
+      "ast_bin_mult",
+      "ast_bin_div"
+    ],
+    "rule_ids": [
+      "call_arg:swap"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_subscript",
+      "ast_bin_add"
+    ],
+    "rule_ids": [
+      "tuple:swap"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_subscript",
+      "ast_bin_sub",
+      "ast_bin_add"
+    ],
+    "rule_ids": [
+      "assign:lhs_sub"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_while",
+      "ast_cmp",
+      "ast_subscript"
+    ],
+    "rule_ids": [
+      "stack:append"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_bin_add",
+      "ast_cmp",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "call:any",
+      "all"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_timeout",
+      "ast_while",
+      "ast_bin_div",
+      "ast_cmp",
+      "ast_bin_mult",
+      "ast_bin_sub",
+      "ast_bin_add"
+    ],
+    "rule_ids": [
+      "expr:square"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_timeout",
+      "ast_while",
+      "ast_aug_bitxor",
+      "ast_aug_add",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_recursionerror",
+      "ast_cmp"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_indexerror",
+      "ast_while",
+      "ast_cmp",
+      "ast_bin_floordiv",
+      "ast_bin_add",
+      "ast_subscript",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_recursionerror",
+      "ast_cmp",
+      "ast_bin_add",
+      "ast_bin_floordiv",
+      "ast_subscript",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_recursionerror",
+      "ast_cmp",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_bin_add",
+      "ast_bin_mod",
+      "ast_bin_pow",
+      "ast_bin_floordiv"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_bool_flip",
+      "ast_for",
+      "ast_subscript",
+      "ast_cmp",
+      "ast_bin_sub",
+      "type_float",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "dyn:wrap_builtin"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_subscript",
+      "ast_cmp",
+      "ast_aug_add",
+      "ast_aug_sub"
+    ],
+    "rule_ids": [
+      "cmp:Lt",
+      "LtE"
+    ],
+    "reward": 5.0,
+    "uses": 5
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_bin_add",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "expr:drop_term"
+    ],
+    "reward": 5.0,
+    "uses": 10
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_aug_add",
+      "ast_subscript",
+      "ast_cmp"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_struct_nesting",
+      "ast_subscript",
+      "ast_listcomp",
+      "ast_cmp",
+      "type_list",
+      "type_list_iterator",
+      "type_str"
+    ],
+    "rule_ids": [
+      "var:swap",
+      "var:swap"
+    ],
+    "reward": 5.0,
+    "uses": 5
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for",
+      "ast_subscript",
+      "ast_aug_add",
+      "ast_aug_mult",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "const:0",
+      "1"
+    ],
+    "reward": 5.0,
+    "uses": 5
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_cmp"
+    ],
+    "rule_ids": [
+      "unary:add_not"
+    ],
+    "reward": 5.0,
+    "uses": 6
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_subscript",
+      "ast_cmp"
+    ],
+    "rule_ids": [
+      "cmp:Gt",
+      "GtE"
+    ],
+    "reward": 5.0,
+    "uses": 4
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_while",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "var:swap"
+    ],
+    "reward": 5.0,
+    "uses": 5
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_subscript",
+      "ast_bin_sub",
+      "ast_slice",
+      "ast_bin_add"
+    ],
+    "rule_ids": [
+      "bin:Sub",
+      "FloorDiv"
+    ],
+    "reward": 4.2,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_listcomp"
+    ],
+    "rule_ids": [
+      "call_arg:",
+      "1"
+    ],
+    "reward": 5.0,
+    "uses": 4
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_bin_sub",
+      "ast_cmp",
+      "ast_aug_add",
+      "ast_subscript",
+      "ast_slice",
+      "ast_bin_add"
+    ],
+    "rule_ids": [
+      "bin:Sub",
+      "Add"
+    ],
+    "reward": 4.2,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_subscript",
+      "ast_cmp",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "unary:add_not"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_subscript",
+      "ast_listcomp",
+      "ast_bin_div",
+      "ast_bin_sub",
+      "ast_bin_add"
+    ],
+    "rule_ids": [
+      "bin:Add",
+      "Sub"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_subscript",
+      "ast_listcomp"
+    ],
+    "rule_ids": [
+      "var:swap"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "bin:Sub",
+      "Mod"
+    ],
+    "reward": 4.2,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_runtime_exc",
+      "ast_while",
+      "ast_subscript",
+      "ast_cmp",
+      "ast_aug_floordiv",
+      "ast_aug_add",
+      "ast_bin_add",
+      "ast_bin_mod",
+      "type_int",
+      "type_list",
+      "type_module"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_subscript",
+      "ast_listcomp",
+      "ast_cmp"
+    ],
+    "rule_ids": [
+      "cmp:Lt",
+      "LtE"
+    ],
+    "reward": 4.2,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "type_str"
+    ],
+    "rule_ids": [
+      "dyn:method_swap"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_struct_nesting",
+      "ast_subscript",
+      "type_list"
+    ],
+    "rule_ids": [
+      "mine:const_str"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_listcomp",
+      "ast_cmp"
+    ],
+    "rule_ids": [
+      "cmp:Lt",
+      "Gt"
+    ],
+    "reward": 4.2,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_bool_flip",
+      "ast_for",
+      "ast_cmp",
+      "ast_bin_sub",
+      "ast_bin_mod",
+      "type_int"
+    ],
+    "rule_ids": [
+      "cmp:Lt",
+      "LtE",
+      "mine:const_num"
+    ],
+    "reward": 4.2,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_while",
+      "ast_cmp",
+      "ast_aug_mult",
+      "ast_listcomp",
+      "ast_bin_mult",
+      "ast_bin_sub",
+      "ast_bin_div",
+      "ast_bin_add"
+    ],
+    "rule_ids": [
+      "bin:swap_operands"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_subscript",
+      "ast_cmp"
+    ],
+    "rule_ids": [
+      "unary:add_not"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_aug_add",
+      "ast_cmp",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "bool:And",
+      "Or"
+    ],
+    "reward": 4.2,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for",
+      "ast_subscript",
+      "ast_cmp",
+      "ast_slice",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "dyn:method_swap",
+      "dyn:wrap_builtin"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_listcomp",
+      "ast_subscript",
+      "ast_slice",
+      "ast_cmp",
+      "ast_bin_add",
+      "ast_bin_mult",
+      "ast_bin_floordiv"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_bin_add",
+      "ast_cmp",
+      "ast_subscript"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_while",
+      "ast_cmp",
+      "ast_aug_sub",
+      "ast_bin_add",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "aug:Sub",
+      "FloorDiv"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_bin_div",
+      "ast_bin_mult"
+    ],
+    "rule_ids": [
+      "bin:Div",
+      "Mult"
+    ],
+    "reward": 5.0,
+    "uses": 4
+  },
+  {
+    "tokens": [
+      "err_runtime_exc",
+      "ast_cmp",
+      "ast_bin_mod",
+      "ast_subscript",
+      "ast_bin_div",
+      "ast_bin_floordiv",
+      "ast_bin_add",
+      "ast_bin_sub",
+      "type_list"
+    ],
+    "rule_ids": [
+      "bin:swap_operands",
+      "bin:swap_operands"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_indexerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_subscript",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for",
+      "ast_bin_mod",
+      "ast_bin_mult",
+      "type_int"
+    ],
+    "rule_ids": [
+      "const:0",
+      "1"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_struct_nesting",
+      "ast_listcomp",
+      "ast_cmp",
+      "type_str",
+      "type_str_ascii_iterator"
+    ],
+    "rule_ids": [
+      "mine:const_str"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for",
+      "ast_cmp",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "const:False",
+      "True",
+      "const:True",
+      "False"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_cmp",
+      "ast_bin_add",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_aug_add",
+      "ast_aug_sub"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_bin_add",
+      "ast_bin_sub",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "var:swap"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror"
+    ],
+    "rule_ids": [
+      "call_arg:",
+      "1"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_cmp",
+      "ast_subscript",
+      "ast_bin_add",
+      "ast_slice",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "bin:swap_operands"
+    ],
+    "reward": 4.0,
+    "uses": 4
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_cmp",
+      "type_str",
+      "type_str_ascii_iterator"
+    ],
+    "rule_ids": [
+      "dyn:method_swap"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_off_by_one",
+      "ast_for",
+      "ast_bin_mult",
+      "ast_aug_add",
+      "ast_bin_add",
+      "ast_subscript",
+      "ast_cmp",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_while",
+      "ast_subscript"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_while",
+      "ast_cmp",
+      "ast_aug_add",
+      "ast_aug_sub",
+      "ast_bin_sub",
+      "ast_subscript"
+    ],
+    "rule_ids": [
+      "unary:add_not"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_aug_add",
+      "ast_cmp"
+    ],
+    "rule_ids": [
+      "unary:add_not"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_zerodivisionerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_bin_mod",
+      "ast_bin_mult"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_while",
+      "ast_cmp",
+      "ast_bin_mult",
+      "type_int"
+    ],
+    "rule_ids": [
+      "var:swap"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for",
+      "ast_cmp",
+      "ast_aug_add",
+      "ast_subscript",
+      "type_int",
+      "type_list",
+      "type_tuple"
+    ],
+    "rule_ids": [
+      "const:1",
+      "0"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_bin_sub",
+      "ast_subscript",
+      "ast_bin_add"
+    ],
+    "rule_ids": [
+      "bool:And",
+      "Or"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_listcomp",
+      "ast_subscript",
+      "ast_cmp",
+      "ast_bin_mod",
+      "type_int",
+      "type_list",
+      "type_range_iterator"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_struct_nesting",
+      "ast_listcomp",
+      "type_list_iterator",
+      "type_str"
+    ],
+    "rule_ids": [
+      "mine:const_str"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_listcomp",
+      "ast_cmp",
+      "ast_subscript"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_cmp",
+      "ast_bin_mod",
+      "ast_bin_add",
+      "ast_subscript"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_cmp",
+      "ast_subscript"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_cmp",
+      "ast_bin_add",
+      "type_int"
+    ],
+    "rule_ids": [
+      "var:swap"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_cmp",
+      "ast_for"
+    ],
+    "rule_ids": [
+      "bool:And",
+      "Or"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "bin:swap_operands"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_cmp",
+      "ast_while",
+      "ast_subscript",
+      "ast_slice"
+    ],
+    "rule_ids": [
+      "unary:add_not"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_listcomp",
+      "ast_bin_add",
+      "ast_bin_mult"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for",
+      "ast_cmp",
+      "type_str"
+    ],
+    "rule_ids": [
+      "mine:const_str"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_cmp",
+      "ast_bin_sub",
+      "ast_bin_mod",
+      "type_int"
+    ],
+    "rule_ids": [
+      "var:swap"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_aug_add",
+      "ast_bin_add",
+      "ast_bin_div",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_struct_nesting",
+      "ast_for",
+      "ast_cmp",
+      "ast_bin_mod",
+      "type_int",
+      "type_list",
+      "type_str",
+      "type_str_ascii_iterator"
+    ],
+    "rule_ids": [
+      "dyn:method_swap"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for",
+      "ast_bin_add",
+      "ast_cmp",
+      "ast_aug_add",
+      "ast_bin_mod",
+      "ast_aug_mult",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "var:swap"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_aug_add",
+      "ast_subscript",
+      "ast_slice",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_off_by_one",
+      "ast_cmp",
+      "ast_listcomp",
+      "ast_subscript",
+      "ast_bin_mult",
+      "type_function",
+      "type_int",
+      "type_list",
+      "type_list_iterator"
+    ],
+    "rule_ids": [
+      "expr:drop_term"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_aug_sub",
+      "ast_aug_add",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "aug:Add",
+      "Sub"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_subscript"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_listcomp",
+      "ast_cmp",
+      "ast_subscript",
+      "ast_slice"
+    ],
+    "rule_ids": [
+      "cmp:NotEq",
+      "Eq"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for",
+      "ast_aug_add",
+      "ast_cmp",
+      "type_int",
+      "type_list",
+      "type_list_iterator"
+    ],
+    "rule_ids": [
+      "var:swap"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_aug_add",
+      "ast_subscript"
+    ],
+    "rule_ids": [
+      "unary:add_not"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_listcomp",
+      "ast_cmp",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_bool_flip",
+      "ast_cmp",
+      "type_int",
+      "type_str"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_cmp",
+      "ast_listcomp",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "call_arg:swap"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_bin_sub",
+      "ast_cmp",
+      "ast_subscript",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_aug_add",
+      "ast_bin_mult"
+    ],
+    "rule_ids": [
+      "bin:Mult",
+      "Pow"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_bool_flip",
+      "ast_subscript",
+      "ast_cmp",
+      "type_str"
+    ],
+    "rule_ids": [
+      "dyn:method_swap"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_while",
+      "ast_cmp",
+      "ast_aug_add",
+      "ast_aug_sub",
+      "ast_subscript",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_cmp",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "stmt:delete",
+      "var:swap"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_valueerror",
+      "ast_cmp"
+    ],
+    "rule_ids": [
+      "call_arg:swap"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_cmp",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "cmp:LtE",
+      "GtE"
+    ],
+    "reward": 4.2,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for",
+      "ast_aug_mult",
+      "ast_bin_add",
+      "type_int"
+    ],
+    "rule_ids": [
+      "stmt:delete"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_while",
+      "ast_cmp",
+      "ast_aug_add",
+      "ast_bin_sub",
+      "ast_subscript",
+      "ast_bin_add",
+      "ast_bin_mult",
+      "type_int",
+      "type_str"
+    ],
+    "rule_ids": [
+      "mine:const_str"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for",
+      "ast_listcomp",
+      "ast_bin_mult",
+      "ast_bin_add",
+      "ast_cmp",
+      "ast_aug_add",
+      "ast_bin_mod",
+      "ast_subscript",
+      "type_int",
+      "type_list",
+      "type_range_iterator"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_bin_sub",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "distill:ast_rule"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_bin_add",
+      "ast_bin_sub",
+      "ast_cmp",
+      "ast_subscript",
+      "ast_slice"
+    ],
+    "rule_ids": [
+      "var:swap"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror_assert_desvio_absoluto_12_20_8",
+      "ast_cmp",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "distill:qrag_ast"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_subscript",
+      "ast_cmp",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "distill:qrag_ast"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_bool_flip",
+      "ast_for",
+      "ast_aug_add",
+      "ast_subscript",
+      "ast_cmp",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_subscript",
+      "ast_listcomp",
+      "ast_bin_div",
+      "ast_bin_sub",
+      "ast_bin_add"
+    ],
+    "rule_ids": [
+      "distill:qrag_ast"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "distill:qrag_ast"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_while",
+      "ast_cmp",
+      "ast_aug_mult",
+      "ast_listcomp",
+      "ast_bin_mult",
+      "ast_bin_sub",
+      "ast_bin_div",
+      "ast_bin_add"
+    ],
+    "rule_ids": [
+      "distill:qrag_ast"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror"
+    ],
+    "rule_ids": [
+      "distill:qrag_ast"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_listcomp",
+      "ast_subscript",
+      "ast_slice",
+      "ast_cmp",
+      "ast_bin_add",
+      "ast_bin_mult",
+      "ast_bin_floordiv"
+    ],
+    "rule_ids": [
+      "var:swap"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_bin_add",
+      "ast_cmp",
+      "ast_subscript"
+    ],
+    "rule_ids": [
+      "const:1",
+      "0"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_bin_add",
+      "ast_subscript"
+    ],
+    "rule_ids": [
+      "call_arg:",
+      "1"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_off_by_one",
+      "ast_for",
+      "ast_cmp",
+      "ast_subscript",
+      "ast_bin_add",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_runtime_exc",
+      "ast_cmp",
+      "ast_bin_mod",
+      "ast_subscript",
+      "ast_bin_div",
+      "ast_bin_floordiv",
+      "ast_bin_add",
+      "ast_bin_sub",
+      "type_list"
+    ],
+    "rule_ids": [
+      "mine:const_num",
+      "const:2",
+      "1",
+      "bin:swap_operands"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_indexerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_subscript",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "expr:len_adj"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_bin_mod",
+      "ast_bin_mult"
+    ],
+    "rule_ids": [
+      "distill:qrag_ast"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_listcomp",
+      "ast_bin_add",
+      "ast_bin_mod",
+      "ast_bin_sub",
+      "type_str",
+      "type_str_ascii_iterator"
+    ],
+    "rule_ids": [
+      "expr:drop_term",
+      "mine:const_num"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_cmp",
+      "ast_bin_add",
+      "ast_bin_sub",
+      "type_int"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_aug_add",
+      "ast_aug_sub"
+    ],
+    "rule_ids": [
+      "distill:qrag_ast"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_off_by_one",
+      "ast_cmp",
+      "ast_bin_add",
+      "ast_bin_sub",
+      "type_int"
+    ],
+    "rule_ids": [
+      "const:2",
+      "1",
+      "const:1",
+      "0"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "expr:drop_term"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_while",
+      "ast_subscript"
+    ],
+    "rule_ids": [
+      "const:False",
+      "True"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_bool_flip",
+      "ast_for",
+      "ast_cmp",
+      "ast_bin_mod",
+      "type_int",
+      "type_str"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_listcomp",
+      "ast_cmp",
+      "ast_subscript"
+    ],
+    "rule_ids": [
+      "tuple:swap"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_cmp",
+      "ast_bin_mod",
+      "ast_bin_add",
+      "ast_subscript"
+    ],
+    "rule_ids": [
+      "cmp:NotEq",
+      "Eq"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_cmp",
+      "ast_subscript",
+      "type_list"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_off_by_one",
+      "ast_for",
+      "ast_cmp",
+      "ast_aug_add",
+      "ast_subscript",
+      "type_int",
+      "type_str"
+    ],
+    "rule_ids": [
+      "const:2",
+      "1"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for",
+      "ast_cmp",
+      "type_str"
+    ],
+    "rule_ids": [
+      "dyn:method_swap"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "distill:qrag_ast"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_aug_add",
+      "ast_subscript",
+      "ast_slice",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "call_arg:",
+      "1"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_subscript"
+    ],
+    "rule_ids": [
+      "distill:qrag_ast"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_listcomp",
+      "ast_cmp",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "cmp:Eq",
+      "NotEq"
+    ],
+    "reward": 2.8,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_bin_sub",
+      "ast_cmp",
+      "ast_subscript",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "const:0",
+      "1"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for",
+      "ast_cmp",
+      "ast_bin_add",
+      "ast_bin_mod",
+      "ast_bin_div",
+      "ast_subscript",
+      "ast_bin_sub",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "bin:Add",
+      "Sub",
+      "bin:swap_operands"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_while",
+      "ast_cmp",
+      "ast_aug_add",
+      "ast_aug_sub",
+      "ast_subscript",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "aug:Sub",
+      "FloorDiv"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_off_by_one",
+      "ast_for",
+      "ast_cmp",
+      "ast_aug_add",
+      "ast_subscript",
+      "type_int",
+      "type_list",
+      "type_str",
+      "type_tuple"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_bin_sub",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "bin:Sub",
+      "FloorDiv"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_subscript",
+      "ast_listcomp",
+      "ast_bin_div",
+      "ast_bin_sub",
+      "ast_bin_add"
+    ],
+    "rule_ids": [
+      "bd245ff0a2"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "expr:drop_term"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_bin_add",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "3814a534e7"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_subscript",
+      "ast_listcomp",
+      "ast_cmp"
+    ],
+    "rule_ids": [
+      "704b937d3c"
+    ],
+    "reward": 5.0,
+    "uses": 7
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_subscript",
+      "ast_aug_add",
+      "ast_aug_mult"
+    ],
+    "rule_ids": [
+      "67b202571d"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_cmp"
+    ],
+    "rule_ids": [
+      "be9838972e"
+    ],
+    "reward": 4.0,
+    "uses": 4
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_listcomp"
+    ],
+    "rule_ids": [
+      "d6ba5f6c1d"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "6de61242ed"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_assertionerror"
+    ],
+    "rule_ids": [
+      "9512c35a0d"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_assertionerror"
+    ],
+    "rule_ids": [
+      "e7ecf35144"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "12e33142af"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_listcomp",
+      "ast_cmp",
+      "ast_subscript"
+    ],
+    "rule_ids": [
+      "8e6f9a07c7"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "3888d9a00b"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_subscript",
+      "ast_cmp"
+    ],
+    "rule_ids": [
+      "ba8979fc31"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_subscript",
+      "ast_cmp",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "f03cdd2d91"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_subscript",
+      "ast_cmp",
+      "ast_aug_add",
+      "ast_aug_sub"
+    ],
+    "rule_ids": [
+      "faef2b6a6b"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_aug_add",
+      "ast_subscript",
+      "ast_cmp"
+    ],
+    "rule_ids": [
+      "67b202571d"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_subscript",
+      "ast_cmp"
+    ],
+    "rule_ids": [
+      "a86082437a"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_subscript",
+      "ast_bin_sub",
+      "ast_slice",
+      "ast_bin_add"
+    ],
+    "rule_ids": [
+      "6de61242ed"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_bin_sub",
+      "ast_cmp",
+      "ast_aug_add",
+      "ast_subscript",
+      "ast_slice",
+      "ast_bin_add"
+    ],
+    "rule_ids": [
+      "expr:len_adj"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_subscript",
+      "ast_listcomp",
+      "ast_cmp"
+    ],
+    "rule_ids": [
+      "c91444fa63"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_subscript"
+    ],
+    "rule_ids": [
+      "46640e76c6"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_while",
+      "ast_cmp",
+      "ast_aug_mult",
+      "ast_listcomp",
+      "ast_bin_mult",
+      "ast_bin_sub",
+      "ast_bin_div",
+      "ast_bin_add"
+    ],
+    "rule_ids": [
+      "f03cdd2d91"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for",
+      "ast_subscript",
+      "ast_cmp",
+      "ast_slice",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "dyn:wrap_builtin",
+      "dyn:wrap_builtin",
+      "dyn:method_swap",
+      "dyn:method_swap"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_listcomp",
+      "ast_subscript",
+      "ast_slice",
+      "ast_cmp",
+      "ast_bin_add",
+      "ast_bin_mult",
+      "ast_bin_floordiv"
+    ],
+    "rule_ids": [
+      "4f3f6fc7cc"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_grow_cols_5_cols_same_div_h_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "89f940f3c8"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_2_cols_added",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "36b866025c"
+    ],
+    "reward": 4.0,
+    "uses": 4
+  },
+  {
+    "tokens": [
+      "err_shape_grow_cols_2_cols_added_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_px_counts_equal_cols_4_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "fc037e8f51"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_6_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 5.0,
+    "uses": 11
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_3_cols_added_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_px_counts_equal_cols_3_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 4.0,
+    "uses": 4
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_6_cols_same_div_h_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_2_cols_added_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "64933f9c5e"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_6_div_h_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_5_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_6",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_5_cols_added",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "36b866025c"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_6_cols_same_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "fc037e8f51"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_6_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "a7ee998cc3"
+    ],
+    "reward": 5.0,
+    "uses": 7
+  },
+  {
+    "tokens": [
+      "err_shape_grow_cols_5_cols_added",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "a7ee998cc3"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_6_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "42932bb316"
+    ],
+    "reward": 5.0,
+    "uses": 5
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_5_div_h_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "42932bb316"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_6_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "89f940f3c8"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_2_cols_added",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "a7ee998cc3"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_4_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "42932bb316"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_3_cols_added_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "a7ee998cc3"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_2_cols_added",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 5.0,
+    "uses": 13
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_5_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "fc037e8f51"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_6",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "42932bb316"
+    ],
+    "reward": 4.0,
+    "uses": 4
+  },
+  {
+    "tokens": [
+      "err_shape_same_px_counts_equal_cols_4_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "36b866025c"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_4_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_same_px_counts_equal_cols_6_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "fc037e8f51"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_5_cols_same_div_h_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_6",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "89f940f3c8"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_3",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "64933f9c5e"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_6",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "36b866025c"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_same_px_counts_equal_cols_6_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "a7ee998cc3"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_6_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "36b866025c"
+    ],
+    "reward": 5.0,
+    "uses": 5
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_3_cols_added",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "a7ee998cc3"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_3",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "a7ee998cc3"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_6",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "89f940f3c8"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_2_cols_added",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "42932bb316"
+    ],
+    "reward": 5.0,
+    "uses": 6
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_6_cols_added_div_h",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "86ef5a73dc"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_same_px_counts_equal_cols_3_cols_same_div_h",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "64933f9c5e"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_6_cols_same_div_h_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "a7ee998cc3"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_2_cols_added_div_h_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "64933f9c5e"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_5_cols_added_div_h_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "64933f9c5e"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_4_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "a7ee998cc3"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_1_cols_added",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "42932bb316"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_5_cols_added",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "64933f9c5e"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_6_cols_same_div_h_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "64933f9c5e"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_6_cols_added",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "42932bb316"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_3_cols_added",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "42932bb316"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_6_div_h_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "42932bb316"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_6_cols_same_div_h_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "64933f9c5e"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_6",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_6",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "fc037e8f51"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_3_cols_added",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "64933f9c5e"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_5",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_3_cols_added_div_h",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "42932bb316"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_3_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "86ef5a73dc"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_6_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_5_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "42932bb316"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_6",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "a7ee998cc3"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_6_cols_same_div_h_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "36b866025c"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_2_cols_added",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "64933f9c5e"
+    ],
+    "reward": 5.0,
+    "uses": 5
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_4_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_shape_grow_cols_3_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "42932bb316"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_4_cols_added",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_5_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "36b866025c"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_same_px_counts_equal_cols_6_cols_same_div_h",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_3_cols_added_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "fc037e8f51"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_3_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "86ef5a73dc"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_5_div_h_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "86ef5a73dc"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_3_cols_added_div_h_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "a7ee998cc3"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_6_cols_same_div_h_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "42932bb316"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_5_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "86ef5a73dc"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_3_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "64933f9c5e"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_2_cols_added",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "64933f9c5e"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_grow_cols_3",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "42932bb316"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_grow_cols_6_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "a7ee998cc3"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_grow_cols_6_cols_added",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "42932bb316"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_grow_cols_6_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 4.0,
+    "uses": 4
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_6_div_h_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 5.0,
+    "uses": 5
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_5",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "64933f9c5e"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_3_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_4_cols_same_div_h",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_6_cols_same_div_h_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_grow_cols_6_cols_same_div_h",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "36b866025c"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_3_cols_added",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "86ef5a73dc"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_3_cols_added_div_h_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "42932bb316"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_4_cols_added",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "a7ee998cc3"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_grow_cols_4_cols_same_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "64933f9c5e"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_4_cols_added",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "36b866025c"
+    ],
+    "reward": 4.0,
+    "uses": 4
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_6_cols_added_div_h_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "fc037e8f51"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_6_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "89f940f3c8"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_6",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "36b866025c"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_6_cols_same_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_2_cols_added",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "89f940f3c8"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_px_counts_equal_cols_6_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "42932bb316"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_grow_cols_4_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "42932bb316"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_6",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "86ef5a73dc"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_4_cols_added_div_h",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "42932bb316"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_6_div_h",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "36b866025c"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_3_cols_added_div_h_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "64933f9c5e"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_px_counts_equal_cols_5_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_6_cols_added_div_h_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "36b866025c"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_6_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "42932bb316"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_same_px_counts_equal_cols_3_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "86ef5a73dc"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_same_px_counts_equal_cols_6_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "36b866025c"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_5_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_4_cols_added",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "64933f9c5e"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_6_div_h_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "42932bb316"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_grow_cols_4_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "fc037e8f51"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_4_cols_added_div_h_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "86ef5a73dc"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_3_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "f16bb2dcf2"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_6_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "fc037e8f51"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_1_cols_added",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "a7ee998cc3"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_grow_cols_6_cols_same_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "89f940f3c8"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_6",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "fc037e8f51"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_6_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "fc037e8f51"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_6_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "a7ee998cc3"
+    ],
+    "reward": 4.0,
+    "uses": 4
+  },
+  {
+    "tokens": [
+      "err_shape_same_px_counts_equal_cols_6_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_5_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "86ef5a73dc"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_3_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "a7ee998cc3"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_6_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "64933f9c5e"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_4_cols_added_div_h",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "42932bb316"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_6_cols_same_div_h",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "64933f9c5e"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_6_div_h_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "64933f9c5e"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_4_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "fc037e8f51"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_grow_cols_6_cols_same_div_h",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "42932bb316"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_2_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "86ef5a73dc"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_4_cols_added_div_h_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "36b866025c"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_6_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "64933f9c5e"
+    ],
+    "reward": 3.0,
+    "uses": 3
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_6",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "64933f9c5e"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_grow_cols_2_cols_same_div_h",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "64933f9c5e"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_grow_cols_4_cols_same_div_h",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_6_cols_same_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "64933f9c5e"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_3_cols_same_div_h",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "a7ee998cc3"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_3_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "64933f9c5e"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_2_cols_added_div_h",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "64933f9c5e"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_4_cols_added",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "fc037e8f51"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_grow_cols_5_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "42932bb316"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_2_cols_added_div_h_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_3_cols_added_div_h",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_grow_cols_5_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_5_cols_added",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "86ef5a73dc"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_6_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_2_cols_added_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_grow_cols_6_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "64933f9c5e"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_2_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "64933f9c5e"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_grow_cols_6_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "86ef5a73dc"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_4_cols_added",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "42932bb316"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_6_div_h_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "89f940f3c8"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_6_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "86ef5a73dc"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_5",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "36b866025c"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_grow_cols_6_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "fc037e8f51"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_px_counts_equal_cols_5_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "89f940f3c8"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_grow_cols_6_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "36b866025c"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_3_cols_added",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "89f940f3c8"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_3_cols_added_div_h_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "f16bb2dcf2"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_3_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "42932bb316"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_6",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "64933f9c5e"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_2_cols_added",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "86ef5a73dc"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_2_cols_added_div_h",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "36b866025c"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_6_cols_same_div_h_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "42932bb316"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_grow_cols_6_cols_same_div_v",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "86ef5a73dc"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_shrink_cols_5_cols_same",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "36b866025c"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_6_cols_same_div_h",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_shape_same_cols_3_cols_added",
+      "ast_subscript",
+      "ast_cmp",
+      "type_ndarray"
+    ],
+    "rule_ids": [
+      "6138955ad2"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror_assert_calcular_media_10_20_30_20",
+      "ast_cmp",
+      "ast_bin_mult"
+    ],
+    "rule_ids": [
+      "bin:Mult",
+      "FloorDiv"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_fatorial_recursivo",
+      "ast_cmp",
+      "ast_bin_mult",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "math:fatorial"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror_assert_calcular_media_10_20_30_20",
+      "ast_cmp",
+      "ast_bin_mult"
+    ],
+    "rule_ids": [
+      "c4630a2877"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_teoria_dos_numeros_qubo",
+      "ast_for",
+      "ast_subscript",
+      "ast_while",
+      "ast_cmp",
+      "ast_bin_mult",
+      "ast_listcomp",
+      "ast_bin_sub",
+      "ast_aug_floordiv",
+      "ast_aug_add",
+      "ast_bin_floordiv",
+      "ast_bin_add",
+      "ast_bin_mod",
+      "ast_bin_div",
+      "ast_bin_pow",
+      "ast_slice"
+    ],
+    "rule_ids": [
+      "test_laboratorio_disruptivo_primos"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_teoria_dos_numeros_qubo",
+      "ast_for",
+      "ast_subscript",
+      "ast_while",
+      "ast_cmp",
+      "ast_bin_mult",
+      "ast_listcomp",
+      "ast_bin_div",
+      "ast_aug_add",
+      "ast_bin_sub",
+      "ast_aug_floordiv",
+      "ast_bin_floordiv",
+      "ast_bin_add",
+      "ast_bin_mod",
+      "ast_bin_pow",
+      "ast_slice"
+    ],
+    "rule_ids": [
+      "test_laboratorio_disruptivo_primos_v2"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror_assert_maior_ou_igual_5_5_is_true",
+      "ast_cmp"
+    ],
+    "rule_ids": [
+      "cmp:Gt",
+      "GtE"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  }
+]

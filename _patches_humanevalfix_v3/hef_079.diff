@@ -1,0 +1,11 @@
+# MEA Patch Audit: hef_079
+# Classificacao: GENUINO_IDENTICO
+# Descricao: Python/79 | L2: 'd' -> 'db'
+# Data/Hora: 2026-11-27 19:07:24
+
+--- a/python_programs/hef_079.py
++++ b/python_programs/hef_079.py
+@@ -1,2 +1,2 @@
+ def decimal_to_binary(decimal):
+-    return "db" + bin(decimal)[2:] + "d"
++    return 'db' + bin(decimal)[2:] + 'db'

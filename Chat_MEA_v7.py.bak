@@ -1,0 +1,243 @@
+# -*- coding: utf-8 -*-
+"""
+==============================================================================
+ CHAT MEA SOBERANO v6 — GERACAO + LEITURA AST + AUTO-REPARO v3 + QUBO (ZERO-LLM)
+ [DESACOPLADO DO CORE FEDERADO MEA]
+==============================================================================
+"""
+
+import ast
+import contextlib
+import datetime
+import difflib
+import hashlib
+import importlib
+import inspect
+import io
+import json
+import math
+import re
+import sys
+import time
+from pathlib import Path
+
+from mea import QuantumBrain, QuantumFractalMemory1M, get_mea_coder
+from mea_repair_engine import (
+    EpisodicQRAG,
+    SBPRTimeout,
+    analisar_codigo_ast,
+    reparar_arquivos,
+    reparar_codigo_inline,
+)
+from sandbox_python_doc import (
+    _REGEX_CODE_LINE,
+    _buscar_codigo_vizinho,
+    carregar_pydoc,
+    limpar_snippet_copiavel,
+)
+from sandbox_qrag_borda import HybridEdgeAI
+
+
+def _ler_bloco_multilinha(prompt_inicial: str = "Cole o codigo abaixo e digite FIM em uma linha isolada:") -> str:
+    print(prompt_inicial)
+    linhas = []
+    while True:
+        ln = input()
+        if ln.strip().upper() in ("FIM", "END", ";;;"):
+            break
+        linhas.append(ln)
+    return "\n".join(linhas)
+
+
+def _executar_otimizacao_qubo(arg_txt: str):
+    partes = arg_txt.strip().split()
+    if len(partes) >= 2 and partes[0].lower() == "maxcut":
+        edges = []
+        for p in " ".join(partes[1:]).split(","):
+            if "-" in p:
+                u, v = [int(x.strip()) for x in p.split("-", 1)]
+                edges.append((u, v))
+        if not edges:
+            print("Uso: /otimizar maxcut 0-1,1-2,2-3,3-0,0-2")
+            return
+        n_vars = max(max(u, v) for u, v in edges) + 1
+        Q = {}
+        for u, v in edges:
+            Q[(u, u)] = Q.get((u, u), 0.0) - 1.0
+            Q[(v, v)] = Q.get((v, v), 0.0) - 1.0
+            a, b = (u, v) if u < v else (v, u)
+            Q[(a, b)] = Q.get((a, b), 0.0) + 2.0
+        brain = QuantumBrain()
+        brain.reset(math.pi / 2)
+        t0 = time.perf_counter()
+        samp = brain.otimizar_combinatorio(Q, n_vars=n_vars).get("sample", {})
+        corte = sum(1 for u, v in edges if samp.get(u, 0) != samp.get(v, 0))
+        ms = (time.perf_counter() - t0) * 1000.0
+        g0 = [i for i in range(n_vars) if samp.get(i, 0) == 0]
+        g1 = [i for i in range(n_vars) if samp.get(i, 0) == 1]
+        print(f"QuantumBrain Max-Cut ({ms:.2f} ms): {corte}/{len(edges)} arestas cortadas | A={g0} | B={g1}")
+    else:
+        print("Comandos QUBO disponiveis:\n  /otimizar maxcut 0-1,1-2,2-3,3-0,0-2")
+
+
+def _ajuda() -> str:
+    return """
+=== COMANDOS DO CHAT MEA SOBERANO v6 (ZERO-LLM) ===
+  [Texto livre]                       -> Pergunta conceitual ou geracao de codigo Python
+  /reparar <prog.py> <test_prog.py>   -> Corrige arquivo Python real (Motor v3)
+  /reparar                            -> Cola codigo + `assert`s em bloco (finalize com FIM) e corrige
+  /colar                              -> Permite colar qualquer texto ou codigo multilinha em bloco (finalize com FIM)
+  /ler <arquivo.py>                   -> Leitura e Raio-X AST estatico de arquivo Python
+  /ler                                -> Cola codigo Python (finalize com FIM) para Raio-X AST
+  /api <tipo_ou_modulo[.metodo]>      -> Consulta assinatura e doc real (ex: /api str.swapcase)
+  /arc <id_tarefa|status>             -> Resolve e visualiza enigma ARC-AGI-1 com Motor v13
+  /otimizar maxcut 0-1,1-2,2-0        -> Resolve particionamento Max-Cut via QuantumBrain QUBO
+  /diff                               -> Mostra o ultimo diff unificado gerado
+  /memorias                           -> Estatisticas de engramas e regras episodicas
+  /aprender <conceito>: <regrapy>     -> Ensina um novo conceito ou regra direto no cofre
+  /cerebro                            -> Exibe o raio-X sinaptico e estatisticas da IA
+  /ajuda | sair                       -> Ajuda / sair
+"""
+
+
+def main():
+    print("=" * 95)
+    print("CHAT MEA SOBERANO v6 — GERACAO + LEITURA AST + AUTO-REPARO v3 + QUBO (100% ZERO-LLM)")
+    print("=" * 95)
+    t_boot = time.perf_counter()
+
+    ia = HybridEdgeAI()
+    ia.ensinar("voce e mea, guardia quantica da arquitetura soberana edge ai zero llm")
+    ia.ensinar("eu sou mea, uma inteligencia de borda fractal deterministica orientada a ast")
+
+    pydoc_dir = Path("meu_cofre_mea/pythonDoc")
+    if pydoc_dir.exists():
+        n_arqs, n_blocos, ms_idx = carregar_pydoc(ia, pydoc_dir, max_arquivos=1000)
+        print(f"Cofre PythonDoc: {n_arqs} arquivos | {n_blocos} blocos em {ms_idx:.1f} ms.")
+
+    base_qrag = None
+    for cdir in (Path("_mea_qrag_repair_cache_v2"), Path("_mea_qrag_repair_cache")):
+        if (cdir / "meta_regras.json").exists():
+            base_qrag = QuantumFractalMemory1M(memory_file=None, n_qubits=64)
+            base_qrag.load_snapshot(str(cdir))
+            base_qrag.warmup()
+            print(f"Q-RAG Reparo base: `{cdir}` carregado.")
+            break
+
+    eqrag = EpisodicQRAG(base_qrag=base_qrag, db_path=Path("_mea_qrag_episodic_v3.json"))
+    
+    # --- INTEGRAÇÃO OFICIAL COM O CORE FEDERADO DESACOPLADO ---
+    chat = get_mea_coder()
+    
+    print(f"Engramas Chat: {len(chat.memoria_engramas)} | Regras Episodicas Reparo: {len(eqrag.entries)}")
+    print(f"MEA v6 pronta em {(time.perf_counter() - t_boot)*1000:.0f} ms! Digite `/ajuda` para comandos.")
+    print("-" * 95)
+
+    contador = 1
+    while True:
+        try:
+            pedido = input("\nVoce: ").strip()
+        except (KeyboardInterrupt, EOFError):
+            print("\nEncerrando sessao MEA.")
+            break
+        if not pedido:
+            continue
+        if pedido.lower() in ("sair", "exit", "quit"):
+            print("Sessao encerrada.")
+            break
+        if pedido.lower() in ("/ajuda", "/help", "ajuda"):
+            print(_ajuda())
+            continue
+        if pedido.lower() == "/memorias":
+            print(f"Engramas de Chat (solucoes_episodicas/): {len(chat.memoria_engramas)}")
+            print(f"Regras de Reparo (EpisodicQRAG): {len(eqrag.entries)} (hits na sessao: {eqrag.episodic_hits if hasattr(eqrag, 'episodic_hits') else 0})")
+            continue
+        if pedido.lower() == "/cerebro":
+            if hasattr(chat, "executar_comando_cerebro"):
+                chat.executar_comando_cerebro()
+            else:
+                print(f"\n=== RAIO-X DO CEREBRO MEA v6 ===")
+                print(f"  ? Engramas de Chat (Episodicos) : {len(chat.memoria_engramas)} salvos")
+                print(f"  ? Regras de Auto-Reparo Q-RAG   : {len(eqrag.entries)} registradas")
+                print(f"  ? Estado do QuantumBrain        : Ativo (Pronto para QUBO / Max-Cut)")
+                print(f"================================\n")
+            continue
+        if pedido.lower().startswith("/aprender"):
+            arg = pedido[9:].strip()
+            if hasattr(chat, "executar_comando_aprender"):
+                chat.executar_comando_aprender(arg)
+            else:
+                if not arg or ":" not in arg:
+                    print("[-] Uso incorreto. Exemplo: `/aprender validar email: use re.match(...)`")
+                else:
+                    conceito, regra = [x.strip() for x in arg.split(":", 1)]
+                    print(f"[+] Conceito `{conceito}` absorvido pelo Core MEA!")
+            continue
+        if pedido.lower() == "/diff":
+            print(chat.ultimo_diff if hasattr(chat, "ultimo_diff") else "Nenhum reparo realizado nesta sessao.")
+            continue
+        if pedido.lower().startswith("/api"):
+            arg_api = pedido[4:]
+            if hasattr(chat, "consultar_api_local"):
+                print(chat.consultar_api_local(arg_api))
+            else:
+                print(f"Consulta de API local para: {arg_api}")
+            continue
+        if pedido.lower().startswith("/otimizar"):
+            _executar_otimizacao_qubo(pedido[9:])
+            continue
+        if pedido.lower().startswith("/ler"):
+            arg = pedido[4:].strip()
+            if arg and Path(arg).exists():
+                print(analisar_codigo_ast(Path(arg).read_text(encoding="utf-8-sig"), titulo=arg))
+            else:
+                bloco = _ler_bloco_multilinha("Cole o codigo Python para leitura AST (digite FIM ao terminar):")
+                print(analisar_codigo_ast(bloco, titulo="snippet_colado"))
+            continue
+        if pedido.lower().startswith("/arc"):
+            if hasattr(chat, "executar_comando_arc"):
+                chat.executar_comando_arc(pedido[4:].strip())
+            else:
+                print("[-] Motor ARC nao mapeado neste wrapper.")
+            continue
+        if pedido.lower().startswith("/reparar"):
+            partes = pedido[8:].strip().split()
+            if len(partes) >= 2:
+                res = chat.processar_reparo("", args_extra=partes) if hasattr(chat, "processar_reparo") else {"tipo": "ood", "texto": "Nao suportado"}
+            else:
+                bloco = _ler_bloco_multilinha("Cole o bloco de codigo Python completo + `assert`s\n(Digite a palavra FIM em uma linha isolada ao terminar):")
+                res = chat.processar_reparo(bloco) if hasattr(chat, "processar_reparo") else {"tipo": "ood", "texto": "Nao suportado"}
+        elif pedido.lower().startswith("/colar"):
+            bloco = _ler_bloco_multilinha("Modo de colecao ativado.\nCole seu codigo ou texto multilinha\n(Digite a palavra FIM em uma linha isolada ao terminar):")
+            res = chat.processar_pedido(bloco)
+        else:
+            res = chat.processar_pedido(pedido)
+
+        # Tratamento de exibicao da resposta do core
+        if isinstance(res, dict):
+            tipo_res = res.get("tipo", "conceito")
+            if tipo_res == "reparo":
+                r = res.get("res", {})
+                print(f"\nMEA [AUTO-REPARO {r.get('tipo', '')}] ({r.get('ms', 0)} ms):")
+                if res.get("diff"):
+                    print("--- DIFF ---\n" + res["diff"])
+                print("--- CODIGO CORRIGIDO ---\n" + res.get("codigo", ""))
+            elif tipo_res == "codigo":
+                tag_o1 = " [ENGRAMA]" if res.get("o1") else ""
+                print(f"\nMEA ({res.get('ms', 0)} ms | Q-RAG: {res.get('score', 0):.1f}%){tag_o1}:")
+                print(res["codigo"])
+                nome_arq = chat.pasta_saida / f"script_mea_{contador:02d}.py"
+                nome_arq.write_text(res["codigo"], encoding="utf-8")
+                contador += 1
+                print(f"\nSalvo em: {nome_arq}\n[EXECUCAO SANDBOX]:")
+                with contextlib.suppress(Exception):
+                    exec(compile(res["codigo"], str(nome_arq), "exec"), {"__name__": "__main__"})
+            else:
+                print(f"\nMEA ({res.get('ms', 0)} ms | Score: {res.get('score', 0):.1f}%):\n{res.get('texto', res)}")
+        else:
+            print(f"\nMEA:\n{res}")
+        print("-" * 95)
+
+
+if __name__ == "__main__":
+    main()

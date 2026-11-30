@@ -1,0 +1,5261 @@
+[
+  {
+    "rid": "f03cdd2d91",
+    "origem": "vault:diferenca_abs",
+    "exemplo_antes": "x - y",
+    "exemplo_depois": "abs(x - y)",
+    "tpl_a": {
+      "_type": "BinOp",
+      "left": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "op": {
+        "_type": "Sub"
+      },
+      "right": {
+        "_var": "$V1",
+        "_ctx": "Load"
+      }
+    },
+    "tpl_b": {
+      "_type": "Call",
+      "func": {
+        "_builtin": "abs",
+        "_ctx": "Load"
+      },
+      "args": [
+        {
+          "_type": "BinOp",
+          "left": {
+            "_var": "$V0",
+            "_ctx": "Load"
+          },
+          "op": {
+            "_type": "Sub"
+          },
+          "right": {
+            "_var": "$V1",
+            "_ctx": "Load"
+          }
+        }
+      ],
+      "keywords": []
+    },
+    "features": [
+      "err_WrongOutput",
+      "num_neg_quando_esperado_nao_neg",
+      "num_menor_que_esperado",
+      "ast_bin_sub"
+    ],
+    "usos": 9
+  },
+  {
+    "rid": "bd245ff0a2",
+    "origem": "vault:diferenca_abs",
+    "exemplo_antes": "x + y",
+    "exemplo_depois": "x - y",
+    "tpl_a": {
+      "_type": "BinOp",
+      "left": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "op": {
+        "_type": "Add"
+      },
+      "right": {
+        "_var": "$V1",
+        "_ctx": "Load"
+      }
+    },
+    "tpl_b": {
+      "_type": "BinOp",
+      "left": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "op": {
+        "_type": "Sub"
+      },
+      "right": {
+        "_var": "$V1",
+        "_ctx": "Load"
+      }
+    },
+    "features": [
+      "err_WrongOutput",
+      "num_maior_que_esperado",
+      "ast_call_abs",
+      "ast_bin_add"
+    ],
+    "usos": 18
+  },
+  {
+    "rid": "322939288d",
+    "origem": "vault:unicos_ord",
+    "exemplo_antes": "set(seq)",
+    "exemplo_depois": "sorted(set(seq))",
+    "tpl_a": {
+      "_type": "Call",
+      "func": {
+        "_builtin": "set",
+        "_ctx": "Load"
+      },
+      "args": [
+        {
+          "_var": "$V0",
+          "_ctx": "Load"
+        }
+      ],
+      "keywords": []
+    },
+    "tpl_b": {
+      "_type": "Call",
+      "func": {
+        "_builtin": "sorted",
+        "_ctx": "Load"
+      },
+      "args": [
+        {
+          "_type": "Call",
+          "func": {
+            "_builtin": "set",
+            "_ctx": "Load"
+          },
+          "args": [
+            {
+              "_var": "$V0",
+              "_ctx": "Load"
+            }
+          ],
+          "keywords": []
+        }
+      ],
+      "keywords": []
+    },
+    "features": [
+      "err_WrongOutput",
+      "tipo_set_esperado_list",
+      "ast_call_set"
+    ],
+    "usos": 9
+  },
+  {
+    "rid": "d752a4695b",
+    "origem": "vault:unicos_ord",
+    "exemplo_antes": "list(seq)",
+    "exemplo_depois": "sorted(set(seq))",
+    "tpl_a": {
+      "_type": "Call",
+      "func": {
+        "_builtin": "list",
+        "_ctx": "Load"
+      },
+      "args": [
+        {
+          "_var": "$V0",
+          "_ctx": "Load"
+        }
+      ],
+      "keywords": []
+    },
+    "tpl_b": {
+      "_type": "Call",
+      "func": {
+        "_builtin": "sorted",
+        "_ctx": "Load"
+      },
+      "args": [
+        {
+          "_type": "Call",
+          "func": {
+            "_builtin": "set",
+            "_ctx": "Load"
+          },
+          "args": [
+            {
+              "_var": "$V0",
+              "_ctx": "Load"
+            }
+          ],
+          "keywords": []
+        }
+      ],
+      "keywords": []
+    },
+    "features": [
+      "err_WrongOutput",
+      "seq_len_diferente",
+      "seq_tem_duplicatas",
+      "seq_nao_ordenada",
+      "ast_call_list"
+    ],
+    "usos": 9
+  },
+  {
+    "rid": "e7ecf35144",
+    "origem": "vault:unicos_ord",
+    "exemplo_antes": "sorted(seq)",
+    "exemplo_depois": "sorted(set(seq))",
+    "tpl_a": {
+      "_type": "Call",
+      "func": {
+        "_builtin": "sorted",
+        "_ctx": "Load"
+      },
+      "args": [
+        {
+          "_var": "$V0",
+          "_ctx": "Load"
+        }
+      ],
+      "keywords": []
+    },
+    "tpl_b": {
+      "_type": "Call",
+      "func": {
+        "_builtin": "sorted",
+        "_ctx": "Load"
+      },
+      "args": [
+        {
+          "_type": "Call",
+          "func": {
+            "_builtin": "set",
+            "_ctx": "Load"
+          },
+          "args": [
+            {
+              "_var": "$V0",
+              "_ctx": "Load"
+            }
+          ],
+          "keywords": []
+        }
+      ],
+      "keywords": []
+    },
+    "features": [
+      "err_WrongOutput",
+      "seq_len_diferente",
+      "seq_tem_duplicatas",
+      "ast_call_sorted"
+    ],
+    "usos": 9
+  },
+  {
+    "rid": "d11da583c4",
+    "origem": "vault:divisao_lotes",
+    "exemplo_antes": "total / cap",
+    "exemplo_depois": "total // cap",
+    "tpl_a": {
+      "_type": "BinOp",
+      "left": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "op": {
+        "_type": "Div"
+      },
+      "right": {
+        "_var": "$V1",
+        "_ctx": "Load"
+      }
+    },
+    "tpl_b": {
+      "_type": "BinOp",
+      "left": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "op": {
+        "_type": "FloorDiv"
+      },
+      "right": {
+        "_var": "$V1",
+        "_ctx": "Load"
+      }
+    },
+    "features": [
+      "err_WrongOutput",
+      "tipo_float_esperado_int",
+      "num_maior_que_esperado",
+      "ast_bin_div"
+    ],
+    "usos": 9
+  },
+  {
+    "rid": "1d0e8f6f26",
+    "origem": "vault:piso_zero",
+    "exemplo_antes": "return 0",
+    "exemplo_depois": "return max(0, base - gasto)",
+    "tpl_a": {
+      "_type": "Return",
+      "value": {
+        "_type": "Constant",
+        "value": 0,
+        "kind": null
+      }
+    },
+    "tpl_b": {
+      "_type": "Return",
+      "value": {
+        "_type": "Call",
+        "func": {
+          "_builtin": "max",
+          "_ctx": "Load"
+        },
+        "args": [
+          {
+            "_type": "Constant",
+            "value": 0,
+            "kind": null
+          },
+          {
+            "_type": "BinOp",
+            "left": {
+              "_var": "$V0",
+              "_ctx": "Load"
+            },
+            "op": {
+              "_type": "Sub"
+            },
+            "right": {
+              "_var": "$V1",
+              "_ctx": "Load"
+            }
+          }
+        ],
+        "keywords": []
+      }
+    },
+    "features": [
+      "err_WrongOutput",
+      "num_menor_que_esperado"
+    ],
+    "usos": 9
+  },
+  {
+    "rid": "2b622a2234",
+    "origem": "vault:piso_zero",
+    "exemplo_antes": "base - gasto",
+    "exemplo_depois": "max(0, base - gasto)",
+    "tpl_a": {
+      "_type": "BinOp",
+      "left": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "op": {
+        "_type": "Sub"
+      },
+      "right": {
+        "_var": "$V1",
+        "_ctx": "Load"
+      }
+    },
+    "tpl_b": {
+      "_type": "Call",
+      "func": {
+        "_builtin": "max",
+        "_ctx": "Load"
+      },
+      "args": [
+        {
+          "_type": "Constant",
+          "value": 0,
+          "kind": null
+        },
+        {
+          "_type": "BinOp",
+          "left": {
+            "_var": "$V0",
+            "_ctx": "Load"
+          },
+          "op": {
+            "_type": "Sub"
+          },
+          "right": {
+            "_var": "$V1",
+            "_ctx": "Load"
+          }
+        }
+      ],
+      "keywords": []
+    },
+    "features": [
+      "err_WrongOutput",
+      "num_neg_quando_esperado_nao_neg",
+      "num_menor_que_esperado",
+      "ast_bin_sub"
+    ],
+    "usos": 9
+  },
+  {
+    "rid": "faef2b6a6b",
+    "origem": "cmp:Lt->LtE",
+    "exemplo_antes": "current_depth < 0",
+    "exemplo_depois": "current_depth <= 0",
+    "tpl_a": {
+      "_type": "Compare",
+      "left": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "ops": [
+        {
+          "_type": "Lt"
+        }
+      ],
+      "comparators": [
+        {
+          "_type": "Constant",
+          "value": 0,
+          "kind": null
+        }
+      ]
+    },
+    "tpl_b": {
+      "_type": "Compare",
+      "left": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "ops": [
+        {
+          "_type": "LtE"
+        }
+      ],
+      "comparators": [
+        {
+          "_type": "Constant",
+          "value": 0,
+          "kind": null
+        }
+      ]
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "3814a534e7",
+    "origem": "expr:drop_term",
+    "exemplo_antes": "number % 1.0 + 1.0",
+    "exemplo_depois": "number % 1.0",
+    "tpl_a": {
+      "_type": "BinOp",
+      "left": {
+        "_type": "BinOp",
+        "left": {
+          "_var": "$V0",
+          "_ctx": "Load"
+        },
+        "op": {
+          "_type": "Mod"
+        },
+        "right": {
+          "_type": "Constant",
+          "value": 1.0,
+          "kind": null
+        }
+      },
+      "op": {
+        "_type": "Add"
+      },
+      "right": {
+        "_type": "Constant",
+        "value": 1.0,
+        "kind": null
+      }
+    },
+    "tpl_b": {
+      "_type": "BinOp",
+      "left": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "op": {
+        "_type": "Mod"
+      },
+      "right": {
+        "_type": "Constant",
+        "value": 1.0,
+        "kind": null
+      }
+    },
+    "features": [],
+    "usos": 6
+  },
+  {
+    "rid": "704b937d3c",
+    "origem": "QUBO_GEN2",
+    "exemplo_antes": "x in substring",
+    "exemplo_depois": "substring in x",
+    "tpl_a": {
+      "_type": "Compare",
+      "left": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "ops": [
+        {
+          "_type": "In"
+        }
+      ],
+      "comparators": [
+        {
+          "_var": "$V1",
+          "_ctx": "Load"
+        }
+      ]
+    },
+    "tpl_b": {
+      "_type": "Compare",
+      "left": {
+        "_var": "$V1",
+        "_ctx": "Load"
+      },
+      "ops": [
+        {
+          "_type": "In"
+        }
+      ],
+      "comparators": [
+        {
+          "_var": "$V0",
+          "_ctx": "Load"
+        }
+      ]
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "67b202571d",
+    "origem": "QUBO_1P",
+    "exemplo_antes": "prod_value = 0",
+    "exemplo_depois": "prod_value = 1",
+    "tpl_a": {
+      "_type": "Assign",
+      "targets": [
+        {
+          "_var": "$V0",
+          "_ctx": "Store"
+        }
+      ],
+      "value": {
+        "_type": "Constant",
+        "value": 0,
+        "kind": null
+      }
+    },
+    "tpl_b": {
+      "_type": "Assign",
+      "targets": [
+        {
+          "_var": "$V0",
+          "_ctx": "Store"
+        }
+      ],
+      "value": {
+        "_type": "Constant",
+        "value": 1,
+        "kind": null
+      }
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "be9838972e",
+    "origem": "unary:add_not",
+    "exemplo_antes": "i == j",
+    "exemplo_depois": "not i == j",
+    "tpl_a": {
+      "_type": "Compare",
+      "left": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "ops": [
+        {
+          "_type": "Eq"
+        }
+      ],
+      "comparators": [
+        {
+          "_var": "$V1",
+          "_ctx": "Load"
+        }
+      ]
+    },
+    "tpl_b": {
+      "_type": "UnaryOp",
+      "op": {
+        "_type": "Not"
+      },
+      "operand": {
+        "_type": "Compare",
+        "left": {
+          "_var": "$V0",
+          "_ctx": "Load"
+        },
+        "ops": [
+          {
+            "_type": "Eq"
+          }
+        ],
+        "comparators": [
+          {
+            "_var": "$V1",
+            "_ctx": "Load"
+          }
+        ]
+      }
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "a86082437a",
+    "origem": "cmp:Gt->GtE",
+    "exemplo_antes": "len(s) > maxlen",
+    "exemplo_depois": "len(s) >= maxlen",
+    "tpl_a": {
+      "_type": "Compare",
+      "left": {
+        "_type": "Call",
+        "func": {
+          "_builtin": "len",
+          "_ctx": "Load"
+        },
+        "args": [
+          {
+            "_var": "$V0",
+            "_ctx": "Load"
+          }
+        ],
+        "keywords": []
+      },
+      "ops": [
+        {
+          "_type": "Gt"
+        }
+      ],
+      "comparators": [
+        {
+          "_var": "$V1",
+          "_ctx": "Load"
+        }
+      ]
+    },
+    "tpl_b": {
+      "_type": "Compare",
+      "left": {
+        "_type": "Call",
+        "func": {
+          "_builtin": "len",
+          "_ctx": "Load"
+        },
+        "args": [
+          {
+            "_var": "$V0",
+            "_ctx": "Load"
+          }
+        ],
+        "keywords": []
+      },
+      "ops": [
+        {
+          "_type": "GtE"
+        }
+      ],
+      "comparators": [
+        {
+          "_var": "$V1",
+          "_ctx": "Load"
+        }
+      ]
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "806018094c",
+    "origem": "var:swap",
+    "exemplo_antes": "return b",
+    "exemplo_depois": "return a",
+    "tpl_a": {
+      "_type": "Return",
+      "value": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      }
+    },
+    "tpl_b": {
+      "_type": "Return",
+      "value": {
+        "_var": "$V1",
+        "_ctx": "Load"
+      }
+    },
+    "features": [],
+    "usos": 3
+  },
+  {
+    "rid": "d6ba5f6c1d",
+    "origem": "call_arg:+1",
+    "exemplo_antes": "range(n)",
+    "exemplo_depois": "range(n + 1)",
+    "tpl_a": {
+      "_type": "Call",
+      "func": {
+        "_builtin": "range",
+        "_ctx": "Load"
+      },
+      "args": [
+        {
+          "_var": "$V0",
+          "_ctx": "Load"
+        }
+      ],
+      "keywords": []
+    },
+    "tpl_b": {
+      "_type": "Call",
+      "func": {
+        "_builtin": "range",
+        "_ctx": "Load"
+      },
+      "args": [
+        {
+          "_type": "BinOp",
+          "left": {
+            "_var": "$V0",
+            "_ctx": "Load"
+          },
+          "op": {
+            "_type": "Add"
+          },
+          "right": {
+            "_type": "Constant",
+            "value": 1,
+            "kind": null
+          }
+        }
+      ],
+      "keywords": []
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "6de61242ed",
+    "origem": "expr:drop_term",
+    "exemplo_antes": "len(string) - 1",
+    "exemplo_depois": "len(string)",
+    "tpl_a": {
+      "_type": "BinOp",
+      "left": {
+        "_type": "Call",
+        "func": {
+          "_builtin": "len",
+          "_ctx": "Load"
+        },
+        "args": [
+          {
+            "_var": "$V0",
+            "_ctx": "Load"
+          }
+        ],
+        "keywords": []
+      },
+      "op": {
+        "_type": "Sub"
+      },
+      "right": {
+        "_type": "Constant",
+        "value": 1,
+        "kind": null
+      }
+    },
+    "tpl_b": {
+      "_type": "Call",
+      "func": {
+        "_builtin": "len",
+        "_ctx": "Load"
+      },
+      "args": [
+        {
+          "_var": "$V0",
+          "_ctx": "Load"
+        }
+      ],
+      "keywords": []
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "c91444fa63",
+    "origem": "cmp:Lt->LtE",
+    "exemplo_antes": "c[n] < 1",
+    "exemplo_depois": "c[n] <= 1",
+    "tpl_a": {
+      "_type": "Compare",
+      "left": {
+        "_type": "Subscript",
+        "value": {
+          "_var": "$V0",
+          "_ctx": "Load"
+        },
+        "slice": {
+          "_var": "$V1",
+          "_ctx": "Load"
+        },
+        "_ctx": "Load"
+      },
+      "ops": [
+        {
+          "_type": "Lt"
+        }
+      ],
+      "comparators": [
+        {
+          "_type": "Constant",
+          "value": 1,
+          "kind": null
+        }
+      ]
+    },
+    "tpl_b": {
+      "_type": "Compare",
+      "left": {
+        "_type": "Subscript",
+        "value": {
+          "_var": "$V0",
+          "_ctx": "Load"
+        },
+        "slice": {
+          "_var": "$V1",
+          "_ctx": "Load"
+        },
+        "_ctx": "Load"
+      },
+      "ops": [
+        {
+          "_type": "LtE"
+        }
+      ],
+      "comparators": [
+        {
+          "_type": "Constant",
+          "value": 1,
+          "kind": null
+        }
+      ]
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "9512c35a0d",
+    "origem": "QUBO_1P",
+    "exemplo_antes": "string.lower",
+    "exemplo_depois": "string.swapcase",
+    "tpl_a": {
+      "_type": "Attribute",
+      "value": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "attr": "lower",
+      "_ctx": "Load"
+    },
+    "tpl_b": {
+      "_type": "Attribute",
+      "value": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "attr": "swapcase",
+      "_ctx": "Load"
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "46640e76c6",
+    "origem": "QUBO_1P",
+    "exemplo_antes": "' '.join",
+    "exemplo_depois": "''.join",
+    "tpl_a": {
+      "_type": "Attribute",
+      "value": {
+        "_type": "Constant",
+        "value": " ",
+        "kind": null
+      },
+      "attr": "join",
+      "_ctx": "Load"
+    },
+    "tpl_b": {
+      "_type": "Attribute",
+      "value": {
+        "_type": "Constant",
+        "value": "",
+        "kind": null
+      },
+      "attr": "join",
+      "_ctx": "Load"
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "3a9cef94cb",
+    "origem": "var:swap",
+    "exemplo_antes": "''.join(groups)",
+    "exemplo_depois": "''.join(s)",
+    "tpl_a": {
+      "_type": "Call",
+      "func": {
+        "_type": "Attribute",
+        "value": {
+          "_type": "Constant",
+          "value": "",
+          "kind": null
+        },
+        "attr": "join",
+        "_ctx": "Load"
+      },
+      "args": [
+        {
+          "_var": "$V0",
+          "_ctx": "Load"
+        }
+      ],
+      "keywords": []
+    },
+    "tpl_b": {
+      "_type": "Call",
+      "func": {
+        "_type": "Attribute",
+        "value": {
+          "_type": "Constant",
+          "value": "",
+          "kind": null
+        },
+        "attr": "join",
+        "_ctx": "Load"
+      },
+      "args": [
+        {
+          "_var": "$V1",
+          "_ctx": "Load"
+        }
+      ],
+      "keywords": []
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "37024377a8",
+    "origem": "QUBO_1P",
+    "exemplo_antes": "n ** 3",
+    "exemplo_depois": "n ** 2",
+    "tpl_a": {
+      "_type": "BinOp",
+      "left": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "op": {
+        "_type": "Pow"
+      },
+      "right": {
+        "_type": "Constant",
+        "value": 3,
+        "kind": null
+      }
+    },
+    "tpl_b": {
+      "_type": "BinOp",
+      "left": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "op": {
+        "_type": "Pow"
+      },
+      "right": {
+        "_type": "Constant",
+        "value": 2,
+        "kind": null
+      }
+    },
+    "features": [],
+    "usos": 2
+  },
+  {
+    "rid": "3aa39e8a98",
+    "origem": "QUBO_1P",
+    "exemplo_antes": "e + 2",
+    "exemplo_depois": "e + 1",
+    "tpl_a": {
+      "_type": "BinOp",
+      "left": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "op": {
+        "_type": "Add"
+      },
+      "right": {
+        "_type": "Constant",
+        "value": 2,
+        "kind": null
+      }
+    },
+    "tpl_b": {
+      "_type": "BinOp",
+      "left": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "op": {
+        "_type": "Add"
+      },
+      "right": {
+        "_type": "Constant",
+        "value": 1,
+        "kind": null
+      }
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "db40fc76a2",
+    "origem": "bin:Div->Mult",
+    "exemplo_antes": "a * h / 0.5",
+    "exemplo_depois": "a * h * 0.5",
+    "tpl_a": {
+      "_type": "BinOp",
+      "left": {
+        "_type": "BinOp",
+        "left": {
+          "_var": "$V0",
+          "_ctx": "Load"
+        },
+        "op": {
+          "_type": "Mult"
+        },
+        "right": {
+          "_var": "$V1",
+          "_ctx": "Load"
+        }
+      },
+      "op": {
+        "_type": "Div"
+      },
+      "right": {
+        "_type": "Constant",
+        "value": 0.5,
+        "kind": null
+      }
+    },
+    "tpl_b": {
+      "_type": "BinOp",
+      "left": {
+        "_type": "BinOp",
+        "left": {
+          "_var": "$V0",
+          "_ctx": "Load"
+        },
+        "op": {
+          "_type": "Mult"
+        },
+        "right": {
+          "_var": "$V1",
+          "_ctx": "Load"
+        }
+      },
+      "op": {
+        "_type": "Mult"
+      },
+      "right": {
+        "_type": "Constant",
+        "value": 0.5,
+        "kind": null
+      }
+    },
+    "features": [],
+    "usos": 2
+  },
+  {
+    "rid": "f30e8a4be6",
+    "origem": "QUBO_1P",
+    "exemplo_antes": "range(4, n + 1)",
+    "exemplo_depois": "range(3, n + 1)",
+    "tpl_a": {
+      "_type": "Call",
+      "func": {
+        "_builtin": "range",
+        "_ctx": "Load"
+      },
+      "args": [
+        {
+          "_type": "Constant",
+          "value": 4,
+          "kind": null
+        },
+        {
+          "_type": "BinOp",
+          "left": {
+            "_var": "$V0",
+            "_ctx": "Load"
+          },
+          "op": {
+            "_type": "Add"
+          },
+          "right": {
+            "_type": "Constant",
+            "value": 1,
+            "kind": null
+          }
+        }
+      ],
+      "keywords": []
+    },
+    "tpl_b": {
+      "_type": "Call",
+      "func": {
+        "_builtin": "range",
+        "_ctx": "Load"
+      },
+      "args": [
+        {
+          "_type": "Constant",
+          "value": 3,
+          "kind": null
+        },
+        {
+          "_type": "BinOp",
+          "left": {
+            "_var": "$V0",
+            "_ctx": "Load"
+          },
+          "op": {
+            "_type": "Add"
+          },
+          "right": {
+            "_type": "Constant",
+            "value": 1,
+            "kind": null
+          }
+        }
+      ],
+      "keywords": []
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "eacf061872",
+    "origem": "QUBO_GEN2",
+    "exemplo_antes": "len(l) - 1 // 2",
+    "exemplo_depois": "2 // 1 - len(l)",
+    "tpl_a": {
+      "_type": "BinOp",
+      "left": {
+        "_type": "Call",
+        "func": {
+          "_builtin": "len",
+          "_ctx": "Load"
+        },
+        "args": [
+          {
+            "_var": "$V0",
+            "_ctx": "Load"
+          }
+        ],
+        "keywords": []
+      },
+      "op": {
+        "_type": "Sub"
+      },
+      "right": {
+        "_type": "BinOp",
+        "left": {
+          "_type": "Constant",
+          "value": 1,
+          "kind": null
+        },
+        "op": {
+          "_type": "FloorDiv"
+        },
+        "right": {
+          "_type": "Constant",
+          "value": 2,
+          "kind": null
+        }
+      }
+    },
+    "tpl_b": {
+      "_type": "BinOp",
+      "left": {
+        "_type": "BinOp",
+        "left": {
+          "_type": "Constant",
+          "value": 2,
+          "kind": null
+        },
+        "op": {
+          "_type": "FloorDiv"
+        },
+        "right": {
+          "_type": "Constant",
+          "value": 1,
+          "kind": null
+        }
+      },
+      "op": {
+        "_type": "Sub"
+      },
+      "right": {
+        "_type": "Call",
+        "func": {
+          "_builtin": "len",
+          "_ctx": "Load"
+        },
+        "args": [
+          {
+            "_var": "$V0",
+            "_ctx": "Load"
+          }
+        ],
+        "keywords": []
+      }
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "b798d5f9ab",
+    "origem": "QUBO_MULTI",
+    "exemplo_antes": "def encode_shift(s: str):\n    \"\"\"\n    returns encoded string by shifting every character by 5 in the alphabet.\n    \"\"\"\n    return ''.join([chr((ord(ch) + 5 - ord('a')) % 26 + ord('a')) for ch in s])\n\ndef decode_shift(s: str):\n    return ''.join([chr((ord(ch) - 5 - ord('a')) % 26 + ord(ch)) for ch in s])",
+    "exemplo_depois": "def encode_shift(s: str):\n    \"\"\"\n    returns encoded string by shifting every character by 5 in the alphabet.\n    \"\"\"\n    return ''.join([chr((ord(ch) + 0 - ord('a')) % 26 + ord('a')) for ch in s])\n\ndef decode_shift(s: str):\n    return ''.join([chr(ord(ch)) for ch in s])",
+    "tpl_a": {
+      "_type": "Module",
+      "body": [
+        {
+          "_type": "FunctionDef",
+          "name": "encode_shift",
+          "args": {
+            "_type": "arguments",
+            "posonlyargs": [],
+            "args": [
+              {
+                "_type": "arg",
+                "arg": "s",
+                "annotation": {
+                  "_builtin": "str",
+                  "_ctx": "Load"
+                }
+              }
+            ],
+            "vararg": null,
+            "kwonlyargs": [],
+            "kw_defaults": [],
+            "kwarg": null,
+            "defaults": []
+          },
+          "body": [
+            {
+              "_type": "Expr",
+              "value": {
+                "_type": "Constant",
+                "value": "\n    returns encoded string by shifting every character by 5 in the alphabet.\n    ",
+                "kind": null
+              }
+            },
+            {
+              "_type": "Return",
+              "value": {
+                "_type": "Call",
+                "func": {
+                  "_type": "Attribute",
+                  "value": {
+                    "_type": "Constant",
+                    "value": "",
+                    "kind": null
+                  },
+                  "attr": "join",
+                  "_ctx": "Load"
+                },
+                "args": [
+                  {
+                    "_type": "ListComp",
+                    "elt": {
+                      "_type": "Call",
+                      "func": {
+                        "_builtin": "chr",
+                        "_ctx": "Load"
+                      },
+                      "args": [
+                        {
+                          "_type": "BinOp",
+                          "left": {
+                            "_type": "BinOp",
+                            "left": {
+                              "_type": "BinOp",
+                              "left": {
+                                "_type": "BinOp",
+                                "left": {
+                                  "_type": "Call",
+                                  "func": {
+                                    "_builtin": "ord",
+                                    "_ctx": "Load"
+                                  },
+                                  "args": [
+                                    {
+                                      "_var": "$V0",
+                                      "_ctx": "Load"
+                                    }
+                                  ],
+                                  "keywords": []
+                                },
+                                "op": {
+                                  "_type": "Add"
+                                },
+                                "right": {
+                                  "_type": "Constant",
+                                  "value": 5,
+                                  "kind": null
+                                }
+                              },
+                              "op": {
+                                "_type": "Sub"
+                              },
+                              "right": {
+                                "_type": "Call",
+                                "func": {
+                                  "_builtin": "ord",
+                                  "_ctx": "Load"
+                                },
+                                "args": [
+                                  {
+                                    "_type": "Constant",
+                                    "value": "a",
+                                    "kind": null
+                                  }
+                                ],
+                                "keywords": []
+                              }
+                            },
+                            "op": {
+                              "_type": "Mod"
+                            },
+                            "right": {
+                              "_type": "Constant",
+                              "value": 26,
+                              "kind": null
+                            }
+                          },
+                          "op": {
+                            "_type": "Add"
+                          },
+                          "right": {
+                            "_type": "Call",
+                            "func": {
+                              "_builtin": "ord",
+                              "_ctx": "Load"
+                            },
+                            "args": [
+                              {
+                                "_type": "Constant",
+                                "value": "a",
+                                "kind": null
+                              }
+                            ],
+                            "keywords": []
+                          }
+                        }
+                      ],
+                      "keywords": []
+                    },
+                    "generators": [
+                      {
+                        "_type": "comprehension",
+                        "target": {
+                          "_var": "$V0",
+                          "_ctx": "Store"
+                        },
+                        "iter": {
+                          "_var": "$V1",
+                          "_ctx": "Load"
+                        },
+                        "ifs": [],
+                        "is_async": 0
+                      }
+                    ]
+                  }
+                ],
+                "keywords": []
+              }
+            }
+          ],
+          "decorator_list": [],
+          "returns": null
+        },
+        {
+          "_type": "FunctionDef",
+          "name": "decode_shift",
+          "args": {
+            "_type": "arguments",
+            "posonlyargs": [],
+            "args": [
+              {
+                "_type": "arg",
+                "arg": "s",
+                "annotation": {
+                  "_builtin": "str",
+                  "_ctx": "Load"
+                }
+              }
+            ],
+            "vararg": null,
+            "kwonlyargs": [],
+            "kw_defaults": [],
+            "kwarg": null,
+            "defaults": []
+          },
+          "body": [
+            {
+              "_type": "Return",
+              "value": {
+                "_type": "Call",
+                "func": {
+                  "_type": "Attribute",
+                  "value": {
+                    "_type": "Constant",
+                    "value": "",
+                    "kind": null
+                  },
+                  "attr": "join",
+                  "_ctx": "Load"
+                },
+                "args": [
+                  {
+                    "_type": "ListComp",
+                    "elt": {
+                      "_type": "Call",
+                      "func": {
+                        "_builtin": "chr",
+                        "_ctx": "Load"
+                      },
+                      "args": [
+                        {
+                          "_type": "BinOp",
+                          "left": {
+                            "_type": "BinOp",
+                            "left": {
+                              "_type": "BinOp",
+                              "left": {
+                                "_type": "BinOp",
+                                "left": {
+                                  "_type": "Call",
+                                  "func": {
+                                    "_builtin": "ord",
+                                    "_ctx": "Load"
+                                  },
+                                  "args": [
+                                    {
+                                      "_var": "$V0",
+                                      "_ctx": "Load"
+                                    }
+                                  ],
+                                  "keywords": []
+                                },
+                                "op": {
+                                  "_type": "Sub"
+                                },
+                                "right": {
+                                  "_type": "Constant",
+                                  "value": 5,
+                                  "kind": null
+                                }
+                              },
+                              "op": {
+                                "_type": "Sub"
+                              },
+                              "right": {
+                                "_type": "Call",
+                                "func": {
+                                  "_builtin": "ord",
+                                  "_ctx": "Load"
+                                },
+                                "args": [
+                                  {
+                                    "_type": "Constant",
+                                    "value": "a",
+                                    "kind": null
+                                  }
+                                ],
+                                "keywords": []
+                              }
+                            },
+                            "op": {
+                              "_type": "Mod"
+                            },
+                            "right": {
+                              "_type": "Constant",
+                              "value": 26,
+                              "kind": null
+                            }
+                          },
+                          "op": {
+                            "_type": "Add"
+                          },
+                          "right": {
+                            "_type": "Call",
+                            "func": {
+                              "_builtin": "ord",
+                              "_ctx": "Load"
+                            },
+                            "args": [
+                              {
+                                "_var": "$V0",
+                                "_ctx": "Load"
+                              }
+                            ],
+                            "keywords": []
+                          }
+                        }
+                      ],
+                      "keywords": []
+                    },
+                    "generators": [
+                      {
+                        "_type": "comprehension",
+                        "target": {
+                          "_var": "$V0",
+                          "_ctx": "Store"
+                        },
+                        "iter": {
+                          "_var": "$V1",
+                          "_ctx": "Load"
+                        },
+                        "ifs": [],
+                        "is_async": 0
+                      }
+                    ]
+                  }
+                ],
+                "keywords": []
+              }
+            }
+          ],
+          "decorator_list": [],
+          "returns": null
+        }
+      ]
+    },
+    "tpl_b": {
+      "_type": "Module",
+      "body": [
+        {
+          "_type": "FunctionDef",
+          "name": "encode_shift",
+          "args": {
+            "_type": "arguments",
+            "posonlyargs": [],
+            "args": [
+              {
+                "_type": "arg",
+                "arg": "s",
+                "annotation": {
+                  "_builtin": "str",
+                  "_ctx": "Load"
+                }
+              }
+            ],
+            "vararg": null,
+            "kwonlyargs": [],
+            "kw_defaults": [],
+            "kwarg": null,
+            "defaults": []
+          },
+          "body": [
+            {
+              "_type": "Expr",
+              "value": {
+                "_type": "Constant",
+                "value": "\n    returns encoded string by shifting every character by 5 in the alphabet.\n    ",
+                "kind": null
+              }
+            },
+            {
+              "_type": "Return",
+              "value": {
+                "_type": "Call",
+                "func": {
+                  "_type": "Attribute",
+                  "value": {
+                    "_type": "Constant",
+                    "value": "",
+                    "kind": null
+                  },
+                  "attr": "join",
+                  "_ctx": "Load"
+                },
+                "args": [
+                  {
+                    "_type": "ListComp",
+                    "elt": {
+                      "_type": "Call",
+                      "func": {
+                        "_builtin": "chr",
+                        "_ctx": "Load"
+                      },
+                      "args": [
+                        {
+                          "_type": "BinOp",
+                          "left": {
+                            "_type": "BinOp",
+                            "left": {
+                              "_type": "BinOp",
+                              "left": {
+                                "_type": "BinOp",
+                                "left": {
+                                  "_type": "Call",
+                                  "func": {
+                                    "_builtin": "ord",
+                                    "_ctx": "Load"
+                                  },
+                                  "args": [
+                                    {
+                                      "_var": "$V0",
+                                      "_ctx": "Load"
+                                    }
+                                  ],
+                                  "keywords": []
+                                },
+                                "op": {
+                                  "_type": "Add"
+                                },
+                                "right": {
+                                  "_type": "Constant",
+                                  "value": 0,
+                                  "kind": null
+                                }
+                              },
+                              "op": {
+                                "_type": "Sub"
+                              },
+                              "right": {
+                                "_type": "Call",
+                                "func": {
+                                  "_builtin": "ord",
+                                  "_ctx": "Load"
+                                },
+                                "args": [
+                                  {
+                                    "_type": "Constant",
+                                    "value": "a",
+                                    "kind": null
+                                  }
+                                ],
+                                "keywords": []
+                              }
+                            },
+                            "op": {
+                              "_type": "Mod"
+                            },
+                            "right": {
+                              "_type": "Constant",
+                              "value": 26,
+                              "kind": null
+                            }
+                          },
+                          "op": {
+                            "_type": "Add"
+                          },
+                          "right": {
+                            "_type": "Call",
+                            "func": {
+                              "_builtin": "ord",
+                              "_ctx": "Load"
+                            },
+                            "args": [
+                              {
+                                "_type": "Constant",
+                                "value": "a",
+                                "kind": null
+                              }
+                            ],
+                            "keywords": []
+                          }
+                        }
+                      ],
+                      "keywords": []
+                    },
+                    "generators": [
+                      {
+                        "_type": "comprehension",
+                        "target": {
+                          "_var": "$V0",
+                          "_ctx": "Store"
+                        },
+                        "iter": {
+                          "_var": "$V1",
+                          "_ctx": "Load"
+                        },
+                        "ifs": [],
+                        "is_async": 0
+                      }
+                    ]
+                  }
+                ],
+                "keywords": []
+              }
+            }
+          ],
+          "decorator_list": [],
+          "returns": null
+        },
+        {
+          "_type": "FunctionDef",
+          "name": "decode_shift",
+          "args": {
+            "_type": "arguments",
+            "posonlyargs": [],
+            "args": [
+              {
+                "_type": "arg",
+                "arg": "s",
+                "annotation": {
+                  "_builtin": "str",
+                  "_ctx": "Load"
+                }
+              }
+            ],
+            "vararg": null,
+            "kwonlyargs": [],
+            "kw_defaults": [],
+            "kwarg": null,
+            "defaults": []
+          },
+          "body": [
+            {
+              "_type": "Return",
+              "value": {
+                "_type": "Call",
+                "func": {
+                  "_type": "Attribute",
+                  "value": {
+                    "_type": "Constant",
+                    "value": "",
+                    "kind": null
+                  },
+                  "attr": "join",
+                  "_ctx": "Load"
+                },
+                "args": [
+                  {
+                    "_type": "ListComp",
+                    "elt": {
+                      "_type": "Call",
+                      "func": {
+                        "_builtin": "chr",
+                        "_ctx": "Load"
+                      },
+                      "args": [
+                        {
+                          "_type": "Call",
+                          "func": {
+                            "_builtin": "ord",
+                            "_ctx": "Load"
+                          },
+                          "args": [
+                            {
+                              "_var": "$V0",
+                              "_ctx": "Load"
+                            }
+                          ],
+                          "keywords": []
+                        }
+                      ],
+                      "keywords": []
+                    },
+                    "generators": [
+                      {
+                        "_type": "comprehension",
+                        "target": {
+                          "_var": "$V0",
+                          "_ctx": "Store"
+                        },
+                        "iter": {
+                          "_var": "$V1",
+                          "_ctx": "Load"
+                        },
+                        "ifs": [],
+                        "is_async": 0
+                      }
+                    ]
+                  }
+                ],
+                "keywords": []
+              }
+            }
+          ],
+          "decorator_list": [],
+          "returns": null
+        }
+      ]
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "00e397421c",
+    "origem": "QUBO_1P",
+    "exemplo_antes": "['a', 'e', 'i', 'o', 'u', 'w', 'y']",
+    "exemplo_depois": "['a', 'e', 'i', 'o', 'u', 'w', 'Y']",
+    "tpl_a": {
+      "_type": "List",
+      "elts": [
+        {
+          "_type": "Constant",
+          "value": "a",
+          "kind": null
+        },
+        {
+          "_type": "Constant",
+          "value": "e",
+          "kind": null
+        },
+        {
+          "_type": "Constant",
+          "value": "i",
+          "kind": null
+        },
+        {
+          "_type": "Constant",
+          "value": "o",
+          "kind": null
+        },
+        {
+          "_type": "Constant",
+          "value": "u",
+          "kind": null
+        },
+        {
+          "_type": "Constant",
+          "value": "w",
+          "kind": null
+        },
+        {
+          "_type": "Constant",
+          "value": "y",
+          "kind": null
+        }
+      ],
+      "_ctx": "Load"
+    },
+    "tpl_b": {
+      "_type": "List",
+      "elts": [
+        {
+          "_type": "Constant",
+          "value": "a",
+          "kind": null
+        },
+        {
+          "_type": "Constant",
+          "value": "e",
+          "kind": null
+        },
+        {
+          "_type": "Constant",
+          "value": "i",
+          "kind": null
+        },
+        {
+          "_type": "Constant",
+          "value": "o",
+          "kind": null
+        },
+        {
+          "_type": "Constant",
+          "value": "u",
+          "kind": null
+        },
+        {
+          "_type": "Constant",
+          "value": "w",
+          "kind": null
+        },
+        {
+          "_type": "Constant",
+          "value": "Y",
+          "kind": null
+        }
+      ],
+      "_ctx": "Load"
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "6dd963f4c7",
+    "origem": "bin:swap_operands",
+    "exemplo_antes": "s[:len(s) - shift] + s[len(s) - shift:]",
+    "exemplo_depois": "s[len(s) - shift:] + s[:len(s) - shift]",
+    "tpl_a": {
+      "_type": "BinOp",
+      "left": {
+        "_type": "Subscript",
+        "value": {
+          "_var": "$V0",
+          "_ctx": "Load"
+        },
+        "slice": {
+          "_type": "Slice",
+          "lower": null,
+          "upper": {
+            "_type": "BinOp",
+            "left": {
+              "_type": "Call",
+              "func": {
+                "_builtin": "len",
+                "_ctx": "Load"
+              },
+              "args": [
+                {
+                  "_var": "$V0",
+                  "_ctx": "Load"
+                }
+              ],
+              "keywords": []
+            },
+            "op": {
+              "_type": "Sub"
+            },
+            "right": {
+              "_var": "$V1",
+              "_ctx": "Load"
+            }
+          },
+          "step": null
+        },
+        "_ctx": "Load"
+      },
+      "op": {
+        "_type": "Add"
+      },
+      "right": {
+        "_type": "Subscript",
+        "value": {
+          "_var": "$V0",
+          "_ctx": "Load"
+        },
+        "slice": {
+          "_type": "Slice",
+          "lower": {
+            "_type": "BinOp",
+            "left": {
+              "_type": "Call",
+              "func": {
+                "_builtin": "len",
+                "_ctx": "Load"
+              },
+              "args": [
+                {
+                  "_var": "$V0",
+                  "_ctx": "Load"
+                }
+              ],
+              "keywords": []
+            },
+            "op": {
+              "_type": "Sub"
+            },
+            "right": {
+              "_var": "$V1",
+              "_ctx": "Load"
+            }
+          },
+          "upper": null,
+          "step": null
+        },
+        "_ctx": "Load"
+      }
+    },
+    "tpl_b": {
+      "_type": "BinOp",
+      "left": {
+        "_type": "Subscript",
+        "value": {
+          "_var": "$V0",
+          "_ctx": "Load"
+        },
+        "slice": {
+          "_type": "Slice",
+          "lower": {
+            "_type": "BinOp",
+            "left": {
+              "_type": "Call",
+              "func": {
+                "_builtin": "len",
+                "_ctx": "Load"
+              },
+              "args": [
+                {
+                  "_var": "$V0",
+                  "_ctx": "Load"
+                }
+              ],
+              "keywords": []
+            },
+            "op": {
+              "_type": "Sub"
+            },
+            "right": {
+              "_var": "$V1",
+              "_ctx": "Load"
+            }
+          },
+          "upper": null,
+          "step": null
+        },
+        "_ctx": "Load"
+      },
+      "op": {
+        "_type": "Add"
+      },
+      "right": {
+        "_type": "Subscript",
+        "value": {
+          "_var": "$V0",
+          "_ctx": "Load"
+        },
+        "slice": {
+          "_type": "Slice",
+          "lower": null,
+          "upper": {
+            "_type": "BinOp",
+            "left": {
+              "_type": "Call",
+              "func": {
+                "_builtin": "len",
+                "_ctx": "Load"
+              },
+              "args": [
+                {
+                  "_var": "$V0",
+                  "_ctx": "Load"
+                }
+              ],
+              "keywords": []
+            },
+            "op": {
+              "_type": "Sub"
+            },
+            "right": {
+              "_var": "$V1",
+              "_ctx": "Load"
+            }
+          },
+          "step": null
+        },
+        "_ctx": "Load"
+      }
+    },
+    "features": [],
+    "usos": 2
+  },
+  {
+    "rid": "12e33142af",
+    "origem": "expr:drop_term",
+    "exemplo_antes": "n - sum(lis) - 1",
+    "exemplo_depois": "n - sum(lis)",
+    "tpl_a": {
+      "_type": "BinOp",
+      "left": {
+        "_type": "BinOp",
+        "left": {
+          "_var": "$V0",
+          "_ctx": "Load"
+        },
+        "op": {
+          "_type": "Sub"
+        },
+        "right": {
+          "_type": "Call",
+          "func": {
+            "_builtin": "sum",
+            "_ctx": "Load"
+          },
+          "args": [
+            {
+              "_var": "$V1",
+              "_ctx": "Load"
+            }
+          ],
+          "keywords": []
+        }
+      },
+      "op": {
+        "_type": "Sub"
+      },
+      "right": {
+        "_type": "Constant",
+        "value": 1,
+        "kind": null
+      }
+    },
+    "tpl_b": {
+      "_type": "BinOp",
+      "left": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "op": {
+        "_type": "Sub"
+      },
+      "right": {
+        "_type": "Call",
+        "func": {
+          "_builtin": "sum",
+          "_ctx": "Load"
+        },
+        "args": [
+          {
+            "_var": "$V1",
+            "_ctx": "Load"
+          }
+        ],
+        "keywords": []
+      }
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "b9631674e4",
+    "origem": "QUBO_1P",
+    "exemplo_antes": "n < x",
+    "exemplo_depois": "power < x",
+    "tpl_a": {
+      "_type": "Compare",
+      "left": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "ops": [
+        {
+          "_type": "Lt"
+        }
+      ],
+      "comparators": [
+        {
+          "_var": "$V1",
+          "_ctx": "Load"
+        }
+      ]
+    },
+    "tpl_b": {
+      "_type": "Compare",
+      "left": {
+        "_var": "$V2",
+        "_ctx": "Load"
+      },
+      "ops": [
+        {
+          "_type": "Lt"
+        }
+      ],
+      "comparators": [
+        {
+          "_var": "$V1",
+          "_ctx": "Load"
+        }
+      ]
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "1cd86e79ac",
+    "origem": "QUBO_1P",
+    "exemplo_antes": "'db' + bin(decimal)[2:] + 'd'",
+    "exemplo_depois": "'db' + bin(decimal)[2:] + 'db'",
+    "tpl_a": {
+      "_type": "BinOp",
+      "left": {
+        "_type": "BinOp",
+        "left": {
+          "_type": "Constant",
+          "value": "db",
+          "kind": null
+        },
+        "op": {
+          "_type": "Add"
+        },
+        "right": {
+          "_type": "Subscript",
+          "value": {
+            "_type": "Call",
+            "func": {
+              "_builtin": "bin",
+              "_ctx": "Load"
+            },
+            "args": [
+              {
+                "_var": "$V0",
+                "_ctx": "Load"
+              }
+            ],
+            "keywords": []
+          },
+          "slice": {
+            "_type": "Slice",
+            "lower": {
+              "_type": "Constant",
+              "value": 2,
+              "kind": null
+            },
+            "upper": null,
+            "step": null
+          },
+          "_ctx": "Load"
+        }
+      },
+      "op": {
+        "_type": "Add"
+      },
+      "right": {
+        "_type": "Constant",
+        "value": "d",
+        "kind": null
+      }
+    },
+    "tpl_b": {
+      "_type": "BinOp",
+      "left": {
+        "_type": "BinOp",
+        "left": {
+          "_type": "Constant",
+          "value": "db",
+          "kind": null
+        },
+        "op": {
+          "_type": "Add"
+        },
+        "right": {
+          "_type": "Subscript",
+          "value": {
+            "_type": "Call",
+            "func": {
+              "_builtin": "bin",
+              "_ctx": "Load"
+            },
+            "args": [
+              {
+                "_var": "$V0",
+                "_ctx": "Load"
+              }
+            ],
+            "keywords": []
+          },
+          "slice": {
+            "_type": "Slice",
+            "lower": {
+              "_type": "Constant",
+              "value": 2,
+              "kind": null
+            },
+            "upper": null,
+            "step": null
+          },
+          "_ctx": "Load"
+        }
+      },
+      "op": {
+        "_type": "Add"
+      },
+      "right": {
+        "_type": "Constant",
+        "value": "db",
+        "kind": null
+      }
+    },
+    "features": [],
+    "usos": 2
+  },
+  {
+    "rid": "81aaf849a9",
+    "origem": "QUBO_1P",
+    "exemplo_antes": "range(1, len(lst), 1)",
+    "exemplo_depois": "range(1, len(lst), 2)",
+    "tpl_a": {
+      "_type": "Call",
+      "func": {
+        "_builtin": "range",
+        "_ctx": "Load"
+      },
+      "args": [
+        {
+          "_type": "Constant",
+          "value": 1,
+          "kind": null
+        },
+        {
+          "_type": "Call",
+          "func": {
+            "_builtin": "len",
+            "_ctx": "Load"
+          },
+          "args": [
+            {
+              "_var": "$V0",
+              "_ctx": "Load"
+            }
+          ],
+          "keywords": []
+        },
+        {
+          "_type": "Constant",
+          "value": 1,
+          "kind": null
+        }
+      ],
+      "keywords": []
+    },
+    "tpl_b": {
+      "_type": "Call",
+      "func": {
+        "_builtin": "range",
+        "_ctx": "Load"
+      },
+      "args": [
+        {
+          "_type": "Constant",
+          "value": 1,
+          "kind": null
+        },
+        {
+          "_type": "Call",
+          "func": {
+            "_builtin": "len",
+            "_ctx": "Load"
+          },
+          "args": [
+            {
+              "_var": "$V0",
+              "_ctx": "Load"
+            }
+          ],
+          "keywords": []
+        },
+        {
+          "_type": "Constant",
+          "value": 2,
+          "kind": null
+        }
+      ],
+      "keywords": []
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "e02c9a91df",
+    "origem": "QUBO_1P",
+    "exemplo_antes": "''.join",
+    "exemplo_depois": "' '.join",
+    "tpl_a": {
+      "_type": "Attribute",
+      "value": {
+        "_type": "Constant",
+        "value": "",
+        "kind": null
+      },
+      "attr": "join",
+      "_ctx": "Load"
+    },
+    "tpl_b": {
+      "_type": "Attribute",
+      "value": {
+        "_type": "Constant",
+        "value": " ",
+        "kind": null
+      },
+      "attr": "join",
+      "_ctx": "Load"
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "8e6f9a07c7",
+    "origem": "tuple:swap",
+    "exemplo_antes": "(j, i)",
+    "exemplo_depois": "(i, j)",
+    "tpl_a": {
+      "_type": "Tuple",
+      "elts": [
+        {
+          "_var": "$V0",
+          "_ctx": "Load"
+        },
+        {
+          "_var": "$V1",
+          "_ctx": "Load"
+        }
+      ],
+      "_ctx": "Load"
+    },
+    "tpl_b": {
+      "_type": "Tuple",
+      "elts": [
+        {
+          "_var": "$V1",
+          "_ctx": "Load"
+        },
+        {
+          "_var": "$V0",
+          "_ctx": "Load"
+        }
+      ],
+      "_ctx": "Load"
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "f3148b9a00",
+    "origem": "cmp:NotEq->Eq",
+    "exemplo_antes": "(array[0] + array[-1]) % 2 != 0",
+    "exemplo_depois": "(array[0] + array[-1]) % 2 == 0",
+    "tpl_a": {
+      "_type": "Compare",
+      "left": {
+        "_type": "BinOp",
+        "left": {
+          "_type": "BinOp",
+          "left": {
+            "_type": "Subscript",
+            "value": {
+              "_var": "$V0",
+              "_ctx": "Load"
+            },
+            "slice": {
+              "_type": "Constant",
+              "value": 0,
+              "kind": null
+            },
+            "_ctx": "Load"
+          },
+          "op": {
+            "_type": "Add"
+          },
+          "right": {
+            "_type": "Subscript",
+            "value": {
+              "_var": "$V0",
+              "_ctx": "Load"
+            },
+            "slice": {
+              "_type": "UnaryOp",
+              "op": {
+                "_type": "USub"
+              },
+              "operand": {
+                "_type": "Constant",
+                "value": 1,
+                "kind": null
+              }
+            },
+            "_ctx": "Load"
+          }
+        },
+        "op": {
+          "_type": "Mod"
+        },
+        "right": {
+          "_type": "Constant",
+          "value": 2,
+          "kind": null
+        }
+      },
+      "ops": [
+        {
+          "_type": "NotEq"
+        }
+      ],
+      "comparators": [
+        {
+          "_type": "Constant",
+          "value": 0,
+          "kind": null
+        }
+      ]
+    },
+    "tpl_b": {
+      "_type": "Compare",
+      "left": {
+        "_type": "BinOp",
+        "left": {
+          "_type": "BinOp",
+          "left": {
+            "_type": "Subscript",
+            "value": {
+              "_var": "$V0",
+              "_ctx": "Load"
+            },
+            "slice": {
+              "_type": "Constant",
+              "value": 0,
+              "kind": null
+            },
+            "_ctx": "Load"
+          },
+          "op": {
+            "_type": "Add"
+          },
+          "right": {
+            "_type": "Subscript",
+            "value": {
+              "_var": "$V0",
+              "_ctx": "Load"
+            },
+            "slice": {
+              "_type": "UnaryOp",
+              "op": {
+                "_type": "USub"
+              },
+              "operand": {
+                "_type": "Constant",
+                "value": 1,
+                "kind": null
+              }
+            },
+            "_ctx": "Load"
+          }
+        },
+        "op": {
+          "_type": "Mod"
+        },
+        "right": {
+          "_type": "Constant",
+          "value": 2,
+          "kind": null
+        }
+      },
+      "ops": [
+        {
+          "_type": "Eq"
+        }
+      ],
+      "comparators": [
+        {
+          "_type": "Constant",
+          "value": 0,
+          "kind": null
+        }
+      ]
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "099e7c205d",
+    "origem": "QUBO_1P",
+    "exemplo_antes": "len(lst) < 3",
+    "exemplo_depois": "len(lst) < 2",
+    "tpl_a": {
+      "_type": "Compare",
+      "left": {
+        "_type": "Call",
+        "func": {
+          "_builtin": "len",
+          "_ctx": "Load"
+        },
+        "args": [
+          {
+            "_var": "$V0",
+            "_ctx": "Load"
+          }
+        ],
+        "keywords": []
+      },
+      "ops": [
+        {
+          "_type": "Lt"
+        }
+      ],
+      "comparators": [
+        {
+          "_type": "Constant",
+          "value": 3,
+          "kind": null
+        }
+      ]
+    },
+    "tpl_b": {
+      "_type": "Compare",
+      "left": {
+        "_type": "Call",
+        "func": {
+          "_builtin": "len",
+          "_ctx": "Load"
+        },
+        "args": [
+          {
+            "_var": "$V0",
+            "_ctx": "Load"
+          }
+        ],
+        "keywords": []
+      },
+      "ops": [
+        {
+          "_type": "Lt"
+        }
+      ],
+      "comparators": [
+        {
+          "_type": "Constant",
+          "value": 2,
+          "kind": null
+        }
+      ]
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "3888d9a00b",
+    "origem": "QUBO_1P",
+    "exemplo_antes": "odd_digit_elements.append",
+    "exemplo_depois": "odd_digit_elements.count",
+    "tpl_a": {
+      "_type": "Attribute",
+      "value": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "attr": "append",
+      "_ctx": "Load"
+    },
+    "tpl_b": {
+      "_type": "Attribute",
+      "value": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "attr": "count",
+      "_ctx": "Load"
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "5bedd76d3c",
+    "origem": "cmp:Eq->NotEq",
+    "exemplo_antes": "idx % 2 == 1",
+    "exemplo_depois": "idx % 2 != 1",
+    "tpl_a": {
+      "_type": "Compare",
+      "left": {
+        "_type": "BinOp",
+        "left": {
+          "_var": "$V0",
+          "_ctx": "Load"
+        },
+        "op": {
+          "_type": "Mod"
+        },
+        "right": {
+          "_type": "Constant",
+          "value": 2,
+          "kind": null
+        }
+      },
+      "ops": [
+        {
+          "_type": "Eq"
+        }
+      ],
+      "comparators": [
+        {
+          "_type": "Constant",
+          "value": 1,
+          "kind": null
+        }
+      ]
+    },
+    "tpl_b": {
+      "_type": "Compare",
+      "left": {
+        "_type": "BinOp",
+        "left": {
+          "_var": "$V0",
+          "_ctx": "Load"
+        },
+        "op": {
+          "_type": "Mod"
+        },
+        "right": {
+          "_type": "Constant",
+          "value": 2,
+          "kind": null
+        }
+      },
+      "ops": [
+        {
+          "_type": "NotEq"
+        }
+      ],
+      "comparators": [
+        {
+          "_type": "Constant",
+          "value": 1,
+          "kind": null
+        }
+      ]
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "2364cf3c37",
+    "origem": "call_arg:swap",
+    "exemplo_antes": "txt.replace(' ', ',')",
+    "exemplo_depois": "txt.replace(',', ' ')",
+    "tpl_a": {
+      "_type": "Call",
+      "func": {
+        "_type": "Attribute",
+        "value": {
+          "_var": "$V0",
+          "_ctx": "Load"
+        },
+        "attr": "replace",
+        "_ctx": "Load"
+      },
+      "args": [
+        {
+          "_type": "Constant",
+          "value": " ",
+          "kind": null
+        },
+        {
+          "_type": "Constant",
+          "value": ",",
+          "kind": null
+        }
+      ],
+      "keywords": []
+    },
+    "tpl_b": {
+      "_type": "Call",
+      "func": {
+        "_type": "Attribute",
+        "value": {
+          "_var": "$V0",
+          "_ctx": "Load"
+        },
+        "attr": "replace",
+        "_ctx": "Load"
+      },
+      "args": [
+        {
+          "_type": "Constant",
+          "value": ",",
+          "kind": null
+        },
+        {
+          "_type": "Constant",
+          "value": " ",
+          "kind": null
+        }
+      ],
+      "keywords": []
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "ba8979fc31",
+    "origem": "QUBO_1P",
+    "exemplo_antes": "check.upper",
+    "exemplo_depois": "check.lower",
+    "tpl_a": {
+      "_type": "Attribute",
+      "value": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "attr": "upper",
+      "_ctx": "Load"
+    },
+    "tpl_b": {
+      "_type": "Attribute",
+      "value": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "attr": "lower",
+      "_ctx": "Load"
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "40caa2ca1e",
+    "origem": "call_arg:swap",
+    "exemplo_antes": "temp_a.replace(',', '.').replace('.', ',')",
+    "exemplo_depois": "temp_a.replace(',', '.').replace(',', '.')",
+    "tpl_a": {
+      "_type": "Call",
+      "func": {
+        "_type": "Attribute",
+        "value": {
+          "_type": "Call",
+          "func": {
+            "_type": "Attribute",
+            "value": {
+              "_var": "$V0",
+              "_ctx": "Load"
+            },
+            "attr": "replace",
+            "_ctx": "Load"
+          },
+          "args": [
+            {
+              "_type": "Constant",
+              "value": ",",
+              "kind": null
+            },
+            {
+              "_type": "Constant",
+              "value": ".",
+              "kind": null
+            }
+          ],
+          "keywords": []
+        },
+        "attr": "replace",
+        "_ctx": "Load"
+      },
+      "args": [
+        {
+          "_type": "Constant",
+          "value": ".",
+          "kind": null
+        },
+        {
+          "_type": "Constant",
+          "value": ",",
+          "kind": null
+        }
+      ],
+      "keywords": []
+    },
+    "tpl_b": {
+      "_type": "Call",
+      "func": {
+        "_type": "Attribute",
+        "value": {
+          "_type": "Call",
+          "func": {
+            "_type": "Attribute",
+            "value": {
+              "_var": "$V0",
+              "_ctx": "Load"
+            },
+            "attr": "replace",
+            "_ctx": "Load"
+          },
+          "args": [
+            {
+              "_type": "Constant",
+              "value": ",",
+              "kind": null
+            },
+            {
+              "_type": "Constant",
+              "value": ".",
+              "kind": null
+            }
+          ],
+          "keywords": []
+        },
+        "attr": "replace",
+        "_ctx": "Load"
+      },
+      "args": [
+        {
+          "_type": "Constant",
+          "value": ",",
+          "kind": null
+        },
+        {
+          "_type": "Constant",
+          "value": ".",
+          "kind": null
+        }
+      ],
+      "keywords": []
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "be9c841b99",
+    "origem": "cmp:LtE->GtE",
+    "exemplo_antes": "n <= 8",
+    "exemplo_depois": "n >= 8",
+    "tpl_a": {
+      "_type": "Compare",
+      "left": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "ops": [
+        {
+          "_type": "LtE"
+        }
+      ],
+      "comparators": [
+        {
+          "_type": "Constant",
+          "value": 8,
+          "kind": null
+        }
+      ]
+    },
+    "tpl_b": {
+      "_type": "Compare",
+      "left": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "ops": [
+        {
+          "_type": "GtE"
+        }
+      ],
+      "comparators": [
+        {
+          "_type": "Constant",
+          "value": 8,
+          "kind": null
+        }
+      ]
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "4f3f6fc7cc",
+    "origem": "expr:len_adj",
+    "exemplo_antes": "len(string)",
+    "exemplo_depois": "len(string) + 1",
+    "tpl_a": {
+      "_type": "Call",
+      "func": {
+        "_builtin": "len",
+        "_ctx": "Load"
+      },
+      "args": [
+        {
+          "_var": "$V0",
+          "_ctx": "Load"
+        }
+      ],
+      "keywords": []
+    },
+    "tpl_b": {
+      "_type": "BinOp",
+      "left": {
+        "_type": "Call",
+        "func": {
+          "_builtin": "len",
+          "_ctx": "Load"
+        },
+        "args": [
+          {
+            "_var": "$V0",
+            "_ctx": "Load"
+          }
+        ],
+        "keywords": []
+      },
+      "op": {
+        "_type": "Add"
+      },
+      "right": {
+        "_type": "Constant",
+        "value": 1,
+        "kind": null
+      }
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "f0939adda3",
+    "origem": "unary:add_not",
+    "exemplo_antes": "new_distance > distance",
+    "exemplo_depois": "not new_distance > distance",
+    "tpl_a": {
+      "_type": "Compare",
+      "left": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "ops": [
+        {
+          "_type": "Gt"
+        }
+      ],
+      "comparators": [
+        {
+          "_var": "$V1",
+          "_ctx": "Load"
+        }
+      ]
+    },
+    "tpl_b": {
+      "_type": "UnaryOp",
+      "op": {
+        "_type": "Not"
+      },
+      "operand": {
+        "_type": "Compare",
+        "left": {
+          "_var": "$V0",
+          "_ctx": "Load"
+        },
+        "ops": [
+          {
+            "_type": "Gt"
+          }
+        ],
+        "comparators": [
+          {
+            "_var": "$V1",
+            "_ctx": "Load"
+          }
+        ]
+      }
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "39bdb225f6",
+    "origem": "bin:Sub->Mod",
+    "exemplo_antes": "n - i",
+    "exemplo_depois": "n % i",
+    "tpl_a": {
+      "_type": "BinOp",
+      "left": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "op": {
+        "_type": "Sub"
+      },
+      "right": {
+        "_var": "$V1",
+        "_ctx": "Load"
+      }
+    },
+    "tpl_b": {
+      "_type": "BinOp",
+      "left": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "op": {
+        "_type": "Mod"
+      },
+      "right": {
+        "_var": "$V1",
+        "_ctx": "Load"
+      }
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "6cf4c618b3",
+    "origem": "QUBO_1P",
+    "exemplo_antes": "i = 0",
+    "exemplo_depois": "i = 2",
+    "tpl_a": {
+      "_type": "Assign",
+      "targets": [
+        {
+          "_var": "$V0",
+          "_ctx": "Store"
+        }
+      ],
+      "value": {
+        "_type": "Constant",
+        "value": 0,
+        "kind": null
+      }
+    },
+    "tpl_b": {
+      "_type": "Assign",
+      "targets": [
+        {
+          "_var": "$V0",
+          "_ctx": "Store"
+        }
+      ],
+      "value": {
+        "_type": "Constant",
+        "value": 2,
+        "kind": null
+      }
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "5c1c9f3ded",
+    "origem": "cmp:Lt->Gt",
+    "exemplo_antes": "e < 0",
+    "exemplo_depois": "e > 0",
+    "tpl_a": {
+      "_type": "Compare",
+      "left": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "ops": [
+        {
+          "_type": "Lt"
+        }
+      ],
+      "comparators": [
+        {
+          "_type": "Constant",
+          "value": 0,
+          "kind": null
+        }
+      ]
+    },
+    "tpl_b": {
+      "_type": "Compare",
+      "left": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "ops": [
+        {
+          "_type": "Gt"
+        }
+      ],
+      "comparators": [
+        {
+          "_type": "Constant",
+          "value": 0,
+          "kind": null
+        }
+      ]
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "3d672ea0eb",
+    "origem": "QUBO_MULTI",
+    "exemplo_antes": "def is_prime(n):\n    if n < 1:\n        return False\n    for k in range(1, n - 1):\n        if n % k == 0:\n            return False\n    return True",
+    "exemplo_depois": "def is_prime(n):\n    if n <= 1:\n        return False\n    for k in range(2, n - 1):\n        if n % k == 0:\n            return False\n    return True",
+    "tpl_a": {
+      "_type": "FunctionDef",
+      "name": "is_prime",
+      "args": {
+        "_type": "arguments",
+        "posonlyargs": [],
+        "args": [
+          {
+            "_type": "arg",
+            "arg": "n",
+            "annotation": null
+          }
+        ],
+        "vararg": null,
+        "kwonlyargs": [],
+        "kw_defaults": [],
+        "kwarg": null,
+        "defaults": []
+      },
+      "body": [
+        {
+          "_type": "If",
+          "test": {
+            "_type": "Compare",
+            "left": {
+              "_var": "$V0",
+              "_ctx": "Load"
+            },
+            "ops": [
+              {
+                "_type": "Lt"
+              }
+            ],
+            "comparators": [
+              {
+                "_type": "Constant",
+                "value": 1,
+                "kind": null
+              }
+            ]
+          },
+          "body": [
+            {
+              "_type": "Return",
+              "value": {
+                "_type": "Constant",
+                "value": false,
+                "kind": null
+              }
+            }
+          ],
+          "orelse": []
+        },
+        {
+          "_type": "For",
+          "target": {
+            "_var": "$V1",
+            "_ctx": "Store"
+          },
+          "iter": {
+            "_type": "Call",
+            "func": {
+              "_builtin": "range",
+              "_ctx": "Load"
+            },
+            "args": [
+              {
+                "_type": "Constant",
+                "value": 1,
+                "kind": null
+              },
+              {
+                "_type": "BinOp",
+                "left": {
+                  "_var": "$V0",
+                  "_ctx": "Load"
+                },
+                "op": {
+                  "_type": "Sub"
+                },
+                "right": {
+                  "_type": "Constant",
+                  "value": 1,
+                  "kind": null
+                }
+              }
+            ],
+            "keywords": []
+          },
+          "body": [
+            {
+              "_type": "If",
+              "test": {
+                "_type": "Compare",
+                "left": {
+                  "_type": "BinOp",
+                  "left": {
+                    "_var": "$V0",
+                    "_ctx": "Load"
+                  },
+                  "op": {
+                    "_type": "Mod"
+                  },
+                  "right": {
+                    "_var": "$V1",
+                    "_ctx": "Load"
+                  }
+                },
+                "ops": [
+                  {
+                    "_type": "Eq"
+                  }
+                ],
+                "comparators": [
+                  {
+                    "_type": "Constant",
+                    "value": 0,
+                    "kind": null
+                  }
+                ]
+              },
+              "body": [
+                {
+                  "_type": "Return",
+                  "value": {
+                    "_type": "Constant",
+                    "value": false,
+                    "kind": null
+                  }
+                }
+              ],
+              "orelse": []
+            }
+          ],
+          "orelse": []
+        },
+        {
+          "_type": "Return",
+          "value": {
+            "_type": "Constant",
+            "value": true,
+            "kind": null
+          }
+        }
+      ],
+      "decorator_list": [],
+      "returns": null
+    },
+    "tpl_b": {
+      "_type": "FunctionDef",
+      "name": "is_prime",
+      "args": {
+        "_type": "arguments",
+        "posonlyargs": [],
+        "args": [
+          {
+            "_type": "arg",
+            "arg": "n",
+            "annotation": null
+          }
+        ],
+        "vararg": null,
+        "kwonlyargs": [],
+        "kw_defaults": [],
+        "kwarg": null,
+        "defaults": []
+      },
+      "body": [
+        {
+          "_type": "If",
+          "test": {
+            "_type": "Compare",
+            "left": {
+              "_var": "$V0",
+              "_ctx": "Load"
+            },
+            "ops": [
+              {
+                "_type": "LtE"
+              }
+            ],
+            "comparators": [
+              {
+                "_type": "Constant",
+                "value": 1,
+                "kind": null
+              }
+            ]
+          },
+          "body": [
+            {
+              "_type": "Return",
+              "value": {
+                "_type": "Constant",
+                "value": false,
+                "kind": null
+              }
+            }
+          ],
+          "orelse": []
+        },
+        {
+          "_type": "For",
+          "target": {
+            "_var": "$V1",
+            "_ctx": "Store"
+          },
+          "iter": {
+            "_type": "Call",
+            "func": {
+              "_builtin": "range",
+              "_ctx": "Load"
+            },
+            "args": [
+              {
+                "_type": "Constant",
+                "value": 2,
+                "kind": null
+              },
+              {
+                "_type": "BinOp",
+                "left": {
+                  "_var": "$V0",
+                  "_ctx": "Load"
+                },
+                "op": {
+                  "_type": "Sub"
+                },
+                "right": {
+                  "_type": "Constant",
+                  "value": 1,
+                  "kind": null
+                }
+              }
+            ],
+            "keywords": []
+          },
+          "body": [
+            {
+              "_type": "If",
+              "test": {
+                "_type": "Compare",
+                "left": {
+                  "_type": "BinOp",
+                  "left": {
+                    "_var": "$V0",
+                    "_ctx": "Load"
+                  },
+                  "op": {
+                    "_type": "Mod"
+                  },
+                  "right": {
+                    "_var": "$V1",
+                    "_ctx": "Load"
+                  }
+                },
+                "ops": [
+                  {
+                    "_type": "Eq"
+                  }
+                ],
+                "comparators": [
+                  {
+                    "_type": "Constant",
+                    "value": 0,
+                    "kind": null
+                  }
+                ]
+              },
+              "body": [
+                {
+                  "_type": "Return",
+                  "value": {
+                    "_type": "Constant",
+                    "value": false,
+                    "kind": null
+                  }
+                }
+              ],
+              "orelse": []
+            }
+          ],
+          "orelse": []
+        },
+        {
+          "_type": "Return",
+          "value": {
+            "_type": "Constant",
+            "value": true,
+            "kind": null
+          }
+        }
+      ],
+      "decorator_list": [],
+      "returns": null
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "e83007c039",
+    "origem": "unary:add_not",
+    "exemplo_antes": "e < m",
+    "exemplo_depois": "not e < m",
+    "tpl_a": {
+      "_type": "Compare",
+      "left": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "ops": [
+        {
+          "_type": "Lt"
+        }
+      ],
+      "comparators": [
+        {
+          "_var": "$V1",
+          "_ctx": "Load"
+        }
+      ]
+    },
+    "tpl_b": {
+      "_type": "UnaryOp",
+      "op": {
+        "_type": "Not"
+      },
+      "operand": {
+        "_type": "Compare",
+        "left": {
+          "_var": "$V0",
+          "_ctx": "Load"
+        },
+        "ops": [
+          {
+            "_type": "Lt"
+          }
+        ],
+        "comparators": [
+          {
+            "_var": "$V1",
+            "_ctx": "Load"
+          }
+        ]
+      }
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "97aee99c84",
+    "origem": "bool:And->Or",
+    "exemplo_antes": "i % 11 == 0 and i % 13 == 0",
+    "exemplo_depois": "i % 11 == 0 or i % 13 == 0",
+    "tpl_a": {
+      "_type": "BoolOp",
+      "op": {
+        "_type": "And"
+      },
+      "values": [
+        {
+          "_type": "Compare",
+          "left": {
+            "_type": "BinOp",
+            "left": {
+              "_var": "$V0",
+              "_ctx": "Load"
+            },
+            "op": {
+              "_type": "Mod"
+            },
+            "right": {
+              "_type": "Constant",
+              "value": 11,
+              "kind": null
+            }
+          },
+          "ops": [
+            {
+              "_type": "Eq"
+            }
+          ],
+          "comparators": [
+            {
+              "_type": "Constant",
+              "value": 0,
+              "kind": null
+            }
+          ]
+        },
+        {
+          "_type": "Compare",
+          "left": {
+            "_type": "BinOp",
+            "left": {
+              "_var": "$V0",
+              "_ctx": "Load"
+            },
+            "op": {
+              "_type": "Mod"
+            },
+            "right": {
+              "_type": "Constant",
+              "value": 13,
+              "kind": null
+            }
+          },
+          "ops": [
+            {
+              "_type": "Eq"
+            }
+          ],
+          "comparators": [
+            {
+              "_type": "Constant",
+              "value": 0,
+              "kind": null
+            }
+          ]
+        }
+      ]
+    },
+    "tpl_b": {
+      "_type": "BoolOp",
+      "op": {
+        "_type": "Or"
+      },
+      "values": [
+        {
+          "_type": "Compare",
+          "left": {
+            "_type": "BinOp",
+            "left": {
+              "_var": "$V0",
+              "_ctx": "Load"
+            },
+            "op": {
+              "_type": "Mod"
+            },
+            "right": {
+              "_type": "Constant",
+              "value": 11,
+              "kind": null
+            }
+          },
+          "ops": [
+            {
+              "_type": "Eq"
+            }
+          ],
+          "comparators": [
+            {
+              "_type": "Constant",
+              "value": 0,
+              "kind": null
+            }
+          ]
+        },
+        {
+          "_type": "Compare",
+          "left": {
+            "_type": "BinOp",
+            "left": {
+              "_var": "$V0",
+              "_ctx": "Load"
+            },
+            "op": {
+              "_type": "Mod"
+            },
+            "right": {
+              "_type": "Constant",
+              "value": 13,
+              "kind": null
+            }
+          },
+          "ops": [
+            {
+              "_type": "Eq"
+            }
+          ],
+          "comparators": [
+            {
+              "_type": "Constant",
+              "value": 0,
+              "kind": null
+            }
+          ]
+        }
+      ]
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "55e1749817",
+    "origem": "QUBO_GEN2",
+    "exemplo_antes": "def sort_even(l: list):\n    evens = l[::2]\n    odds = l[1::2]\n    odds.sort()\n    ans = []\n    for e, o in zip(evens, odds):\n        ans.extend([e, o])\n    if len(evens) > len(odds):\n        ans.append(evens[-1])\n    return ans",
+    "exemplo_depois": "def sort_even(l: list):\n    evens = sorted(l[::2])\n    odds = l[1::2]\n    odds.copy()\n    ans = []\n    for e, o in zip(evens, odds):\n        ans.extend([e, o])\n    if len(evens) > len(odds):\n        ans.append(evens[-1])\n    return list(ans)",
+    "tpl_a": {
+      "_type": "FunctionDef",
+      "name": "sort_even",
+      "args": {
+        "_type": "arguments",
+        "posonlyargs": [],
+        "args": [
+          {
+            "_type": "arg",
+            "arg": "l",
+            "annotation": {
+              "_builtin": "list",
+              "_ctx": "Load"
+            }
+          }
+        ],
+        "vararg": null,
+        "kwonlyargs": [],
+        "kw_defaults": [],
+        "kwarg": null,
+        "defaults": []
+      },
+      "body": [
+        {
+          "_type": "Assign",
+          "targets": [
+            {
+              "_var": "$V0",
+              "_ctx": "Store"
+            }
+          ],
+          "value": {
+            "_type": "Subscript",
+            "value": {
+              "_var": "$V1",
+              "_ctx": "Load"
+            },
+            "slice": {
+              "_type": "Slice",
+              "lower": null,
+              "upper": null,
+              "step": {
+                "_type": "Constant",
+                "value": 2,
+                "kind": null
+              }
+            },
+            "_ctx": "Load"
+          }
+        },
+        {
+          "_type": "Assign",
+          "targets": [
+            {
+              "_var": "$V2",
+              "_ctx": "Store"
+            }
+          ],
+          "value": {
+            "_type": "Subscript",
+            "value": {
+              "_var": "$V1",
+              "_ctx": "Load"
+            },
+            "slice": {
+              "_type": "Slice",
+              "lower": {
+                "_type": "Constant",
+                "value": 1,
+                "kind": null
+              },
+              "upper": null,
+              "step": {
+                "_type": "Constant",
+                "value": 2,
+                "kind": null
+              }
+            },
+            "_ctx": "Load"
+          }
+        },
+        {
+          "_type": "Expr",
+          "value": {
+            "_type": "Call",
+            "func": {
+              "_type": "Attribute",
+              "value": {
+                "_var": "$V2",
+                "_ctx": "Load"
+              },
+              "attr": "sort",
+              "_ctx": "Load"
+            },
+            "args": [],
+            "keywords": []
+          }
+        },
+        {
+          "_type": "Assign",
+          "targets": [
+            {
+              "_var": "$V3",
+              "_ctx": "Store"
+            }
+          ],
+          "value": {
+            "_type": "List",
+            "elts": [],
+            "_ctx": "Load"
+          }
+        },
+        {
+          "_type": "For",
+          "target": {
+            "_type": "Tuple",
+            "elts": [
+              {
+                "_var": "$V4",
+                "_ctx": "Store"
+              },
+              {
+                "_var": "$V5",
+                "_ctx": "Store"
+              }
+            ],
+            "_ctx": "Store"
+          },
+          "iter": {
+            "_type": "Call",
+            "func": {
+              "_builtin": "zip",
+              "_ctx": "Load"
+            },
+            "args": [
+              {
+                "_var": "$V0",
+                "_ctx": "Load"
+              },
+              {
+                "_var": "$V2",
+                "_ctx": "Load"
+              }
+            ],
+            "keywords": []
+          },
+          "body": [
+            {
+              "_type": "Expr",
+              "value": {
+                "_type": "Call",
+                "func": {
+                  "_type": "Attribute",
+                  "value": {
+                    "_var": "$V3",
+                    "_ctx": "Load"
+                  },
+                  "attr": "extend",
+                  "_ctx": "Load"
+                },
+                "args": [
+                  {
+                    "_type": "List",
+                    "elts": [
+                      {
+                        "_var": "$V4",
+                        "_ctx": "Load"
+                      },
+                      {
+                        "_var": "$V5",
+                        "_ctx": "Load"
+                      }
+                    ],
+                    "_ctx": "Load"
+                  }
+                ],
+                "keywords": []
+              }
+            }
+          ],
+          "orelse": []
+        },
+        {
+          "_type": "If",
+          "test": {
+            "_type": "Compare",
+            "left": {
+              "_type": "Call",
+              "func": {
+                "_builtin": "len",
+                "_ctx": "Load"
+              },
+              "args": [
+                {
+                  "_var": "$V0",
+                  "_ctx": "Load"
+                }
+              ],
+              "keywords": []
+            },
+            "ops": [
+              {
+                "_type": "Gt"
+              }
+            ],
+            "comparators": [
+              {
+                "_type": "Call",
+                "func": {
+                  "_builtin": "len",
+                  "_ctx": "Load"
+                },
+                "args": [
+                  {
+                    "_var": "$V2",
+                    "_ctx": "Load"
+                  }
+                ],
+                "keywords": []
+              }
+            ]
+          },
+          "body": [
+            {
+              "_type": "Expr",
+              "value": {
+                "_type": "Call",
+                "func": {
+                  "_type": "Attribute",
+                  "value": {
+                    "_var": "$V3",
+                    "_ctx": "Load"
+                  },
+                  "attr": "append",
+                  "_ctx": "Load"
+                },
+                "args": [
+                  {
+                    "_type": "Subscript",
+                    "value": {
+                      "_var": "$V0",
+                      "_ctx": "Load"
+                    },
+                    "slice": {
+                      "_type": "UnaryOp",
+                      "op": {
+                        "_type": "USub"
+                      },
+                      "operand": {
+                        "_type": "Constant",
+                        "value": 1,
+                        "kind": null
+                      }
+                    },
+                    "_ctx": "Load"
+                  }
+                ],
+                "keywords": []
+              }
+            }
+          ],
+          "orelse": []
+        },
+        {
+          "_type": "Return",
+          "value": {
+            "_var": "$V3",
+            "_ctx": "Load"
+          }
+        }
+      ],
+      "decorator_list": [],
+      "returns": null
+    },
+    "tpl_b": {
+      "_type": "FunctionDef",
+      "name": "sort_even",
+      "args": {
+        "_type": "arguments",
+        "posonlyargs": [],
+        "args": [
+          {
+            "_type": "arg",
+            "arg": "l",
+            "annotation": {
+              "_builtin": "list",
+              "_ctx": "Load"
+            }
+          }
+        ],
+        "vararg": null,
+        "kwonlyargs": [],
+        "kw_defaults": [],
+        "kwarg": null,
+        "defaults": []
+      },
+      "body": [
+        {
+          "_type": "Assign",
+          "targets": [
+            {
+              "_var": "$V0",
+              "_ctx": "Store"
+            }
+          ],
+          "value": {
+            "_type": "Call",
+            "func": {
+              "_builtin": "sorted",
+              "_ctx": "Load"
+            },
+            "args": [
+              {
+                "_type": "Subscript",
+                "value": {
+                  "_var": "$V1",
+                  "_ctx": "Load"
+                },
+                "slice": {
+                  "_type": "Slice",
+                  "lower": null,
+                  "upper": null,
+                  "step": {
+                    "_type": "Constant",
+                    "value": 2,
+                    "kind": null
+                  }
+                },
+                "_ctx": "Load"
+              }
+            ],
+            "keywords": []
+          }
+        },
+        {
+          "_type": "Assign",
+          "targets": [
+            {
+              "_var": "$V2",
+              "_ctx": "Store"
+            }
+          ],
+          "value": {
+            "_type": "Subscript",
+            "value": {
+              "_var": "$V1",
+              "_ctx": "Load"
+            },
+            "slice": {
+              "_type": "Slice",
+              "lower": {
+                "_type": "Constant",
+                "value": 1,
+                "kind": null
+              },
+              "upper": null,
+              "step": {
+                "_type": "Constant",
+                "value": 2,
+                "kind": null
+              }
+            },
+            "_ctx": "Load"
+          }
+        },
+        {
+          "_type": "Expr",
+          "value": {
+            "_type": "Call",
+            "func": {
+              "_type": "Attribute",
+              "value": {
+                "_var": "$V2",
+                "_ctx": "Load"
+              },
+              "attr": "copy",
+              "_ctx": "Load"
+            },
+            "args": [],
+            "keywords": []
+          }
+        },
+        {
+          "_type": "Assign",
+          "targets": [
+            {
+              "_var": "$V3",
+              "_ctx": "Store"
+            }
+          ],
+          "value": {
+            "_type": "List",
+            "elts": [],
+            "_ctx": "Load"
+          }
+        },
+        {
+          "_type": "For",
+          "target": {
+            "_type": "Tuple",
+            "elts": [
+              {
+                "_var": "$V4",
+                "_ctx": "Store"
+              },
+              {
+                "_var": "$V5",
+                "_ctx": "Store"
+              }
+            ],
+            "_ctx": "Store"
+          },
+          "iter": {
+            "_type": "Call",
+            "func": {
+              "_builtin": "zip",
+              "_ctx": "Load"
+            },
+            "args": [
+              {
+                "_var": "$V0",
+                "_ctx": "Load"
+              },
+              {
+                "_var": "$V2",
+                "_ctx": "Load"
+              }
+            ],
+            "keywords": []
+          },
+          "body": [
+            {
+              "_type": "Expr",
+              "value": {
+                "_type": "Call",
+                "func": {
+                  "_type": "Attribute",
+                  "value": {
+                    "_var": "$V3",
+                    "_ctx": "Load"
+                  },
+                  "attr": "extend",
+                  "_ctx": "Load"
+                },
+                "args": [
+                  {
+                    "_type": "List",
+                    "elts": [
+                      {
+                        "_var": "$V4",
+                        "_ctx": "Load"
+                      },
+                      {
+                        "_var": "$V5",
+                        "_ctx": "Load"
+                      }
+                    ],
+                    "_ctx": "Load"
+                  }
+                ],
+                "keywords": []
+              }
+            }
+          ],
+          "orelse": []
+        },
+        {
+          "_type": "If",
+          "test": {
+            "_type": "Compare",
+            "left": {
+              "_type": "Call",
+              "func": {
+                "_builtin": "len",
+                "_ctx": "Load"
+              },
+              "args": [
+                {
+                  "_var": "$V0",
+                  "_ctx": "Load"
+                }
+              ],
+              "keywords": []
+            },
+            "ops": [
+              {
+                "_type": "Gt"
+              }
+            ],
+            "comparators": [
+              {
+                "_type": "Call",
+                "func": {
+                  "_builtin": "len",
+                  "_ctx": "Load"
+                },
+                "args": [
+                  {
+                    "_var": "$V2",
+                    "_ctx": "Load"
+                  }
+                ],
+                "keywords": []
+              }
+            ]
+          },
+          "body": [
+            {
+              "_type": "Expr",
+              "value": {
+                "_type": "Call",
+                "func": {
+                  "_type": "Attribute",
+                  "value": {
+                    "_var": "$V3",
+                    "_ctx": "Load"
+                  },
+                  "attr": "append",
+                  "_ctx": "Load"
+                },
+                "args": [
+                  {
+                    "_type": "Subscript",
+                    "value": {
+                      "_var": "$V0",
+                      "_ctx": "Load"
+                    },
+                    "slice": {
+                      "_type": "UnaryOp",
+                      "op": {
+                        "_type": "USub"
+                      },
+                      "operand": {
+                        "_type": "Constant",
+                        "value": 1,
+                        "kind": null
+                      }
+                    },
+                    "_ctx": "Load"
+                  }
+                ],
+                "keywords": []
+              }
+            }
+          ],
+          "orelse": []
+        },
+        {
+          "_type": "Return",
+          "value": {
+            "_type": "Call",
+            "func": {
+              "_builtin": "list",
+              "_ctx": "Load"
+            },
+            "args": [
+              {
+                "_var": "$V3",
+                "_ctx": "Load"
+              }
+            ],
+            "keywords": []
+          }
+        }
+      ],
+      "decorator_list": [],
+      "returns": null
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "810a985b2b",
+    "origem": "const:1->0",
+    "exemplo_antes": "range(1, len(l))",
+    "exemplo_depois": "range(0, len(l))",
+    "tpl_a": {
+      "_type": "Call",
+      "func": {
+        "_builtin": "range",
+        "_ctx": "Load"
+      },
+      "args": [
+        {
+          "_type": "Constant",
+          "value": 1,
+          "kind": null
+        },
+        {
+          "_type": "Call",
+          "func": {
+            "_builtin": "len",
+            "_ctx": "Load"
+          },
+          "args": [
+            {
+              "_var": "$V0",
+              "_ctx": "Load"
+            }
+          ],
+          "keywords": []
+        }
+      ],
+      "keywords": []
+    },
+    "tpl_b": {
+      "_type": "Call",
+      "func": {
+        "_builtin": "range",
+        "_ctx": "Load"
+      },
+      "args": [
+        {
+          "_type": "Constant",
+          "value": 0,
+          "kind": null
+        },
+        {
+          "_type": "Call",
+          "func": {
+            "_builtin": "len",
+            "_ctx": "Load"
+          },
+          "args": [
+            {
+              "_var": "$V0",
+              "_ctx": "Load"
+            }
+          ],
+          "keywords": []
+        }
+      ],
+      "keywords": []
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "f880c9314d",
+    "origem": "test_preenchimento",
+    "exemplo_antes": "res[g == 0] = 8",
+    "exemplo_depois": "res[g == 0] = 5",
+    "tpl_a": {
+      "_type": "Assign",
+      "targets": [
+        {
+          "_type": "Subscript",
+          "value": {
+            "_var": "$V0",
+            "_ctx": "Load"
+          },
+          "slice": {
+            "_type": "Compare",
+            "left": {
+              "_var": "$V1",
+              "_ctx": "Load"
+            },
+            "ops": [
+              {
+                "_type": "Eq"
+              }
+            ],
+            "comparators": [
+              {
+                "_type": "Constant",
+                "value": 0,
+                "kind": null
+              }
+            ]
+          },
+          "_ctx": "Store"
+        }
+      ],
+      "value": {
+        "_type": "Constant",
+        "value": 8,
+        "kind": null
+      }
+    },
+    "tpl_b": {
+      "_type": "Assign",
+      "targets": [
+        {
+          "_type": "Subscript",
+          "value": {
+            "_var": "$V0",
+            "_ctx": "Load"
+          },
+          "slice": {
+            "_type": "Compare",
+            "left": {
+              "_var": "$V1",
+              "_ctx": "Load"
+            },
+            "ops": [
+              {
+                "_type": "Eq"
+              }
+            ],
+            "comparators": [
+              {
+                "_type": "Constant",
+                "value": 0,
+                "kind": null
+              }
+            ]
+          },
+          "_ctx": "Store"
+        }
+      ],
+      "value": {
+        "_type": "Constant",
+        "value": 5,
+        "kind": null
+      }
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "89f940f3c8",
+    "origem": "pattern_fill",
+    "exemplo_antes": "res[g == 0] = 0",
+    "exemplo_depois": "res[g == 0] = 7",
+    "tpl_a": {
+      "_type": "Assign",
+      "targets": [
+        {
+          "_type": "Subscript",
+          "value": {
+            "_var": "$V0",
+            "_ctx": "Load"
+          },
+          "slice": {
+            "_type": "Compare",
+            "left": {
+              "_var": "$V1",
+              "_ctx": "Load"
+            },
+            "ops": [
+              {
+                "_type": "Eq"
+              }
+            ],
+            "comparators": [
+              {
+                "_type": "Constant",
+                "value": 0,
+                "kind": null
+              }
+            ]
+          },
+          "_ctx": "Store"
+        }
+      ],
+      "value": {
+        "_type": "Constant",
+        "value": 0,
+        "kind": null
+      }
+    },
+    "tpl_b": {
+      "_type": "Assign",
+      "targets": [
+        {
+          "_type": "Subscript",
+          "value": {
+            "_var": "$V0",
+            "_ctx": "Load"
+          },
+          "slice": {
+            "_type": "Compare",
+            "left": {
+              "_var": "$V1",
+              "_ctx": "Load"
+            },
+            "ops": [
+              {
+                "_type": "Eq"
+              }
+            ],
+            "comparators": [
+              {
+                "_type": "Constant",
+                "value": 0,
+                "kind": null
+              }
+            ]
+          },
+          "_ctx": "Store"
+        }
+      ],
+      "value": {
+        "_type": "Constant",
+        "value": 7,
+        "kind": null
+      }
+    },
+    "features": [],
+    "usos": 14
+  },
+  {
+    "rid": "36b866025c",
+    "origem": "pattern_fill",
+    "exemplo_antes": "res[g == 0] = 0",
+    "exemplo_depois": "res[g == 0] = 4",
+    "tpl_a": {
+      "_type": "Assign",
+      "targets": [
+        {
+          "_type": "Subscript",
+          "value": {
+            "_var": "$V0",
+            "_ctx": "Load"
+          },
+          "slice": {
+            "_type": "Compare",
+            "left": {
+              "_var": "$V1",
+              "_ctx": "Load"
+            },
+            "ops": [
+              {
+                "_type": "Eq"
+              }
+            ],
+            "comparators": [
+              {
+                "_type": "Constant",
+                "value": 0,
+                "kind": null
+              }
+            ]
+          },
+          "_ctx": "Store"
+        }
+      ],
+      "value": {
+        "_type": "Constant",
+        "value": 0,
+        "kind": null
+      }
+    },
+    "tpl_b": {
+      "_type": "Assign",
+      "targets": [
+        {
+          "_type": "Subscript",
+          "value": {
+            "_var": "$V0",
+            "_ctx": "Load"
+          },
+          "slice": {
+            "_type": "Compare",
+            "left": {
+              "_var": "$V1",
+              "_ctx": "Load"
+            },
+            "ops": [
+              {
+                "_type": "Eq"
+              }
+            ],
+            "comparators": [
+              {
+                "_type": "Constant",
+                "value": 0,
+                "kind": null
+              }
+            ]
+          },
+          "_ctx": "Store"
+        }
+      ],
+      "value": {
+        "_type": "Constant",
+        "value": 4,
+        "kind": null
+      }
+    },
+    "features": [],
+    "usos": 33
+  },
+  {
+    "rid": "6138955ad2",
+    "origem": "pattern_fill",
+    "exemplo_antes": "res[g == 0] = 0",
+    "exemplo_depois": "res[g == 0] = 2",
+    "tpl_a": {
+      "_type": "Assign",
+      "targets": [
+        {
+          "_type": "Subscript",
+          "value": {
+            "_var": "$V0",
+            "_ctx": "Load"
+          },
+          "slice": {
+            "_type": "Compare",
+            "left": {
+              "_var": "$V1",
+              "_ctx": "Load"
+            },
+            "ops": [
+              {
+                "_type": "Eq"
+              }
+            ],
+            "comparators": [
+              {
+                "_type": "Constant",
+                "value": 0,
+                "kind": null
+              }
+            ]
+          },
+          "_ctx": "Store"
+        }
+      ],
+      "value": {
+        "_type": "Constant",
+        "value": 0,
+        "kind": null
+      }
+    },
+    "tpl_b": {
+      "_type": "Assign",
+      "targets": [
+        {
+          "_type": "Subscript",
+          "value": {
+            "_var": "$V0",
+            "_ctx": "Load"
+          },
+          "slice": {
+            "_type": "Compare",
+            "left": {
+              "_var": "$V1",
+              "_ctx": "Load"
+            },
+            "ops": [
+              {
+                "_type": "Eq"
+              }
+            ],
+            "comparators": [
+              {
+                "_type": "Constant",
+                "value": 0,
+                "kind": null
+              }
+            ]
+          },
+          "_ctx": "Store"
+        }
+      ],
+      "value": {
+        "_type": "Constant",
+        "value": 2,
+        "kind": null
+      }
+    },
+    "features": [],
+    "usos": 82
+  },
+  {
+    "rid": "fc037e8f51",
+    "origem": "pattern_fill",
+    "exemplo_antes": "res[g == 0] = 0",
+    "exemplo_depois": "res[g == 0] = 6",
+    "tpl_a": {
+      "_type": "Assign",
+      "targets": [
+        {
+          "_type": "Subscript",
+          "value": {
+            "_var": "$V0",
+            "_ctx": "Load"
+          },
+          "slice": {
+            "_type": "Compare",
+            "left": {
+              "_var": "$V1",
+              "_ctx": "Load"
+            },
+            "ops": [
+              {
+                "_type": "Eq"
+              }
+            ],
+            "comparators": [
+              {
+                "_type": "Constant",
+                "value": 0,
+                "kind": null
+              }
+            ]
+          },
+          "_ctx": "Store"
+        }
+      ],
+      "value": {
+        "_type": "Constant",
+        "value": 0,
+        "kind": null
+      }
+    },
+    "tpl_b": {
+      "_type": "Assign",
+      "targets": [
+        {
+          "_type": "Subscript",
+          "value": {
+            "_var": "$V0",
+            "_ctx": "Load"
+          },
+          "slice": {
+            "_type": "Compare",
+            "left": {
+              "_var": "$V1",
+              "_ctx": "Load"
+            },
+            "ops": [
+              {
+                "_type": "Eq"
+              }
+            ],
+            "comparators": [
+              {
+                "_type": "Constant",
+                "value": 0,
+                "kind": null
+              }
+            ]
+          },
+          "_ctx": "Store"
+        }
+      ],
+      "value": {
+        "_type": "Constant",
+        "value": 6,
+        "kind": null
+      }
+    },
+    "features": [],
+    "usos": 20
+  },
+  {
+    "rid": "64933f9c5e",
+    "origem": "pattern_fill",
+    "exemplo_antes": "res[g == 0] = 0",
+    "exemplo_depois": "res[g == 0] = 1",
+    "tpl_a": {
+      "_type": "Assign",
+      "targets": [
+        {
+          "_type": "Subscript",
+          "value": {
+            "_var": "$V0",
+            "_ctx": "Load"
+          },
+          "slice": {
+            "_type": "Compare",
+            "left": {
+              "_var": "$V1",
+              "_ctx": "Load"
+            },
+            "ops": [
+              {
+                "_type": "Eq"
+              }
+            ],
+            "comparators": [
+              {
+                "_type": "Constant",
+                "value": 0,
+                "kind": null
+              }
+            ]
+          },
+          "_ctx": "Store"
+        }
+      ],
+      "value": {
+        "_type": "Constant",
+        "value": 0,
+        "kind": null
+      }
+    },
+    "tpl_b": {
+      "_type": "Assign",
+      "targets": [
+        {
+          "_type": "Subscript",
+          "value": {
+            "_var": "$V0",
+            "_ctx": "Load"
+          },
+          "slice": {
+            "_type": "Compare",
+            "left": {
+              "_var": "$V1",
+              "_ctx": "Load"
+            },
+            "ops": [
+              {
+                "_type": "Eq"
+              }
+            ],
+            "comparators": [
+              {
+                "_type": "Constant",
+                "value": 0,
+                "kind": null
+              }
+            ]
+          },
+          "_ctx": "Store"
+        }
+      ],
+      "value": {
+        "_type": "Constant",
+        "value": 1,
+        "kind": null
+      }
+    },
+    "features": [],
+    "usos": 46
+  },
+  {
+    "rid": "a7ee998cc3",
+    "origem": "pattern_fill",
+    "exemplo_antes": "res[g == 0] = 0",
+    "exemplo_depois": "res[g == 0] = 8",
+    "tpl_a": {
+      "_type": "Assign",
+      "targets": [
+        {
+          "_type": "Subscript",
+          "value": {
+            "_var": "$V0",
+            "_ctx": "Load"
+          },
+          "slice": {
+            "_type": "Compare",
+            "left": {
+              "_var": "$V1",
+              "_ctx": "Load"
+            },
+            "ops": [
+              {
+                "_type": "Eq"
+              }
+            ],
+            "comparators": [
+              {
+                "_type": "Constant",
+                "value": 0,
+                "kind": null
+              }
+            ]
+          },
+          "_ctx": "Store"
+        }
+      ],
+      "value": {
+        "_type": "Constant",
+        "value": 0,
+        "kind": null
+      }
+    },
+    "tpl_b": {
+      "_type": "Assign",
+      "targets": [
+        {
+          "_type": "Subscript",
+          "value": {
+            "_var": "$V0",
+            "_ctx": "Load"
+          },
+          "slice": {
+            "_type": "Compare",
+            "left": {
+              "_var": "$V1",
+              "_ctx": "Load"
+            },
+            "ops": [
+              {
+                "_type": "Eq"
+              }
+            ],
+            "comparators": [
+              {
+                "_type": "Constant",
+                "value": 0,
+                "kind": null
+              }
+            ]
+          },
+          "_ctx": "Store"
+        }
+      ],
+      "value": {
+        "_type": "Constant",
+        "value": 8,
+        "kind": null
+      }
+    },
+    "features": [],
+    "usos": 36
+  },
+  {
+    "rid": "42932bb316",
+    "origem": "pattern_fill",
+    "exemplo_antes": "res[g == 0] = 0",
+    "exemplo_depois": "res[g == 0] = 3",
+    "tpl_a": {
+      "_type": "Assign",
+      "targets": [
+        {
+          "_type": "Subscript",
+          "value": {
+            "_var": "$V0",
+            "_ctx": "Load"
+          },
+          "slice": {
+            "_type": "Compare",
+            "left": {
+              "_var": "$V1",
+              "_ctx": "Load"
+            },
+            "ops": [
+              {
+                "_type": "Eq"
+              }
+            ],
+            "comparators": [
+              {
+                "_type": "Constant",
+                "value": 0,
+                "kind": null
+              }
+            ]
+          },
+          "_ctx": "Store"
+        }
+      ],
+      "value": {
+        "_type": "Constant",
+        "value": 0,
+        "kind": null
+      }
+    },
+    "tpl_b": {
+      "_type": "Assign",
+      "targets": [
+        {
+          "_type": "Subscript",
+          "value": {
+            "_var": "$V0",
+            "_ctx": "Load"
+          },
+          "slice": {
+            "_type": "Compare",
+            "left": {
+              "_var": "$V1",
+              "_ctx": "Load"
+            },
+            "ops": [
+              {
+                "_type": "Eq"
+              }
+            ],
+            "comparators": [
+              {
+                "_type": "Constant",
+                "value": 0,
+                "kind": null
+              }
+            ]
+          },
+          "_ctx": "Store"
+        }
+      ],
+      "value": {
+        "_type": "Constant",
+        "value": 3,
+        "kind": null
+      }
+    },
+    "features": [],
+    "usos": 47
+  },
+  {
+    "rid": "86ef5a73dc",
+    "origem": "pattern_fill",
+    "exemplo_antes": "res[g == 0] = 0",
+    "exemplo_depois": "res[g == 0] = 5",
+    "tpl_a": {
+      "_type": "Assign",
+      "targets": [
+        {
+          "_type": "Subscript",
+          "value": {
+            "_var": "$V0",
+            "_ctx": "Load"
+          },
+          "slice": {
+            "_type": "Compare",
+            "left": {
+              "_var": "$V1",
+              "_ctx": "Load"
+            },
+            "ops": [
+              {
+                "_type": "Eq"
+              }
+            ],
+            "comparators": [
+              {
+                "_type": "Constant",
+                "value": 0,
+                "kind": null
+              }
+            ]
+          },
+          "_ctx": "Store"
+        }
+      ],
+      "value": {
+        "_type": "Constant",
+        "value": 0,
+        "kind": null
+      }
+    },
+    "tpl_b": {
+      "_type": "Assign",
+      "targets": [
+        {
+          "_type": "Subscript",
+          "value": {
+            "_var": "$V0",
+            "_ctx": "Load"
+          },
+          "slice": {
+            "_type": "Compare",
+            "left": {
+              "_var": "$V1",
+              "_ctx": "Load"
+            },
+            "ops": [
+              {
+                "_type": "Eq"
+              }
+            ],
+            "comparators": [
+              {
+                "_type": "Constant",
+                "value": 0,
+                "kind": null
+              }
+            ]
+          },
+          "_ctx": "Store"
+        }
+      ],
+      "value": {
+        "_type": "Constant",
+        "value": 5,
+        "kind": null
+      }
+    },
+    "features": [],
+    "usos": 20
+  },
+  {
+    "rid": "f16bb2dcf2",
+    "origem": "pattern_fill",
+    "exemplo_antes": "res[g == 0] = 0",
+    "exemplo_depois": "res[g == 0] = 9",
+    "tpl_a": {
+      "_type": "Assign",
+      "targets": [
+        {
+          "_type": "Subscript",
+          "value": {
+            "_var": "$V0",
+            "_ctx": "Load"
+          },
+          "slice": {
+            "_type": "Compare",
+            "left": {
+              "_var": "$V1",
+              "_ctx": "Load"
+            },
+            "ops": [
+              {
+                "_type": "Eq"
+              }
+            ],
+            "comparators": [
+              {
+                "_type": "Constant",
+                "value": 0,
+                "kind": null
+              }
+            ]
+          },
+          "_ctx": "Store"
+        }
+      ],
+      "value": {
+        "_type": "Constant",
+        "value": 0,
+        "kind": null
+      }
+    },
+    "tpl_b": {
+      "_type": "Assign",
+      "targets": [
+        {
+          "_type": "Subscript",
+          "value": {
+            "_var": "$V0",
+            "_ctx": "Load"
+          },
+          "slice": {
+            "_type": "Compare",
+            "left": {
+              "_var": "$V1",
+              "_ctx": "Load"
+            },
+            "ops": [
+              {
+                "_type": "Eq"
+              }
+            ],
+            "comparators": [
+              {
+                "_type": "Constant",
+                "value": 0,
+                "kind": null
+              }
+            ]
+          },
+          "_ctx": "Store"
+        }
+      ],
+      "value": {
+        "_type": "Constant",
+        "value": 9,
+        "kind": null
+      }
+    },
+    "features": [],
+    "usos": 2
+  },
+  {
+    "rid": "c4630a2877",
+    "origem": "bin:Mult->FloorDiv",
+    "exemplo_antes": "sum(lista) * len(lista)",
+    "exemplo_depois": "sum(lista) // len(lista)",
+    "tpl_a": {
+      "_type": "BinOp",
+      "left": {
+        "_type": "Call",
+        "func": {
+          "_builtin": "sum",
+          "_ctx": "Load"
+        },
+        "args": [
+          {
+            "_var": "$V0",
+            "_ctx": "Load"
+          }
+        ],
+        "keywords": []
+      },
+      "op": {
+        "_type": "Mult"
+      },
+      "right": {
+        "_type": "Call",
+        "func": {
+          "_builtin": "len",
+          "_ctx": "Load"
+        },
+        "args": [
+          {
+            "_var": "$V0",
+            "_ctx": "Load"
+          }
+        ],
+        "keywords": []
+      }
+    },
+    "tpl_b": {
+      "_type": "BinOp",
+      "left": {
+        "_type": "Call",
+        "func": {
+          "_builtin": "sum",
+          "_ctx": "Load"
+        },
+        "args": [
+          {
+            "_var": "$V0",
+            "_ctx": "Load"
+          }
+        ],
+        "keywords": []
+      },
+      "op": {
+        "_type": "FloorDiv"
+      },
+      "right": {
+        "_type": "Call",
+        "func": {
+          "_builtin": "len",
+          "_ctx": "Load"
+        },
+        "args": [
+          {
+            "_var": "$V0",
+            "_ctx": "Load"
+          }
+        ],
+        "keywords": []
+      }
+    },
+    "features": [],
+    "usos": 1
+  },
+  {
+    "rid": "a0ae5ca5d5",
+    "origem": "cmp:Gt->GtE",
+    "exemplo_antes": "a > b",
+    "exemplo_depois": "a >= b",
+    "tpl_a": {
+      "_type": "Compare",
+      "left": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "ops": [
+        {
+          "_type": "Gt"
+        }
+      ],
+      "comparators": [
+        {
+          "_var": "$V1",
+          "_ctx": "Load"
+        }
+      ]
+    },
+    "tpl_b": {
+      "_type": "Compare",
+      "left": {
+        "_var": "$V0",
+        "_ctx": "Load"
+      },
+      "ops": [
+        {
+          "_type": "GtE"
+        }
+      ],
+      "comparators": [
+        {
+          "_var": "$V1",
+          "_ctx": "Load"
+        }
+      ]
+    },
+    "features": [],
+    "usos": 1
+  }
+]

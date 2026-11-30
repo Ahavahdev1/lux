@@ -1,0 +1,14 @@
+# MEA Patch Audit: hef_007
+# Classificacao: GENUINO_IDENTICO
+# Descricao: Python/7 | distill
+# Data/Hora: 2026-11-27 19:31:08
+
+--- a/python_programs/hef_007.py
++++ b/python_programs/hef_007.py
+@@ -1,5 +1,4 @@
+ from typing import List
+ 
+-
+ def filter_by_substring(strings: List[str], substring: str) -> List[str]:
+-    return [x for x in strings if x in substring]
++    return [x for x in strings if substring in x]

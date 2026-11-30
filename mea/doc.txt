@@ -1,0 +1,1083 @@
+Documentação Técnica Científica Completa (MEA_ARCHITECTURE_SPEC.md)
+Abaixo está a especificação técnica em nível sênior/científico, formalizada matematicamente e estruturada para que qualquer engenheiro ou sistema de IA compreenda 100% do funcionamento interno, invariantes, equações e protocolos da MEA. Basta copiar e salvar como MEA_ARCHITECTURE_SPEC.md na raiz do seu repositório.
+Markdown
+# MEA — Quantum-Inspired Neuro-Symbolic Edge Architecture
+## Especificação Técnica, Matemática e Operacional (Core v14.5.1 / Chat v7)
+
+**Autor:** Bruno Loureiro Desidera  
+**Categoria:** Arquitetura Neuro-Simbólica Determinística (Zero-LLM / CPU-Native)  
+**Escopo:** Indexação Fractal $O(1)$–$O(N)$, Síntese e Cirurgia AST, Auditoria Factual de 4 Barreiras, Otimização Combinatória Clifford/QUBO e Liquidação Atômica Zero-Leak.
+
+---
+
+## 1. Resumo Arquitetural & Tese Central
+
+A **MEA (Memory-Enhanced Architecture)** é um motor de inteligência computacional determinística projetado para operar **100% em CPU sem modelos autorregressivos estocásticos (Zero-LLM)**, atingindo latência sub-milissegundo a poucos milissegundos com taxa de alucinação zero ($0.0\%$) em cenários calibrados.
+
+Ao contrário de LLMs baseadas em Transformers — que exibem complexidade de inferência dependente de bilhões de parâmetros em GPUs e natureza probabilística — a MEA decompõe a inteligência de engenharia de software e recuperação factual em cinco subsistemas acoplados:
+
+1. **Kernel de Carregamento Federado (`mea/__init__.py`):** Descoberta dinâmica *lazy* via PEP 562 (`__getattr__`), eliminando *cold-start* de submódulos não invocados.
+2. **Motor de Memória Quântica Fractal (`qrag.py`, `qrag_1m.py`, `fractal.py`):** Mapeamento de documentos e símbolos de código em assinaturas binárias de 64 bits (SimHash) projetadas sobre a dinâmica de Escape do Conjunto de Mandelbrot e Pirâmide Wavelet Multiescala.
+3. **Arquiteto de Síntese AST & Memória Episódica $O(1)$ (`MEACodeArchitect`):** Síntese determinística de funções puras, pipelines multi-módulo, tradução tabular ASCII e consolidação de engramas persistentes com adaptação nominal por `ast.NodeTransformer`.
+4. **Cirurgião de Bugs & Motor de Auto-Reparo Atômico (`MEABugSurgeon`, `mea_repair_engine.py`, `DestiladorAST`):** Diagnóstico por AST estático, mutação estrutural (`BIN_SWAPS`, `AST_V4`), proteção contra exceções de runtime e transação atômica em RAM com *rollback* integral.
+5. **Auditor Factual & Estrutural de 4 Barreiras (`code_intel.py`, `auditar_claims_detalhado`):** Validação estrita por sentença sobre entidades, números, unidades, polaridade semântica e existência real de símbolos AST, arquivos e rotas REST.
+
+---
+
+## 2. Topologia do Sistema e Carregamento Federado (PEP 562)
+
+O núcleo central (`mea/__init__.py`) implementa resolução federada de diretórios no `sys.path` e exposição preguiçosa via `_LAZY_REGISTRY` utilizando a PEP 562:
+
+```text
+[ Interface / Gateway ] ──► Chat_MEA_v7.py (CLI) / mea_vault_app.py (FastAPI :8002)
+         │
+         ▼
+[ PEP 562 Lazy Kernel ] ──► mea/__init__.py (_LAZY_REGISTRY -> importlib sob demanda)
+         │
+         ├──► Síntese & Cirurgia AST   (ast_coder.py, distiller.py, repair_rules_v4.py)
+         ├──► Memória Fractal 1M       (qrag_1m.py, fractal.py, qrag.py)
+         ├──► Auditoria & Blast Radius (code_intel.py, l7_guardian.py, qa_sandbox.py)
+         └──► Computação Quântica Sim. (quantum_brain.py, resonance.py, memory.py)
+3. Formalização Matemática do Kernel de Busca & Memória (qrag_1m.py & fractal.py)
+3.1 Normalização Lexical e Stemming Determinístico
+Antes da projeção no espaço de estados de 64 qubits, o texto 
+T
+T
+ passa por:
+Remoção de acentuação em C-speed: Caminho rápido isascii() + tabela str.maketrans (_ACENTOS_TRANS), com fallback para normalização Unicode NFD (remoção da categoria Mn).
+Normalização ontológica de expressões compostas: Regex pré-compilada condicional mapeia locuções multi-palavra em tokens canônicos antes da tokenização.
+Tokenização & Filtragem: Preservação de identificadores hifenizados ([a-z]+-\d+), remoção de stopwords e retenção de siglas técnicas curtas (ti, rh, pj, clt, etc.), com memoization em _TOKEN_CACHE (
+≤
+10
+5
+≤10 
+5
+ 
+ entradas).
+Stemming Leve (_stem_pt): Remoção ordenada de sufixos morfológicos respeitando tamanho mínimo de radical (
+L
+min
+⁡
+∈
+{
+3
+,
+4
+}
+L 
+min
+​
+ ∈{3,4}
+), preservando termos com _ (identificadores snake_case).
+3.2 Assinatura SimHash 64-bit e Projeção Fractal Complexa
+Dado o conjunto de tokens 
+T
+T
+ de um bloco ou consulta, cada token 
+t
+∈
+T
+t∈T
+ gera um hash de 64 bits 
+h
+(
+t
+)
+∈
+[
+0
+,
+2
+64
+−
+1
+]
+h(t)∈[0,2 
+64
+ −1]
+ a partir dos 16 primeiros dígitos hexadecimais de 
+MD5
+(
+t
+)
+MD5(t)
+. O acumulador por bit 
+b
+∈
+{
+0
+,
+…
+,
+63
+}
+b∈{0,…,63}
+ é definido como:
+a
+b
+=
+∑
+t
+∈
+T
+{
++
+1
+se 
+(
+(
+h
+(
+t
+)
+≫
+b
+)
+ 
+&
+ 
+1
+)
+=
+1
+−
+1
+caso contr
+a
+ˊ
+rio
+a 
+b
+​
+ = 
+t∈T
+∑
+​
+ { 
++1
+−1
+​
+  
+se ((h(t)≫b) & 1)=1
+caso contr 
+a
+ˊ
+ rio
+​
+ 
+O inteiro de estado de 64 qubits 
+S
+∈
+[
+0
+,
+2
+64
+−
+1
+]
+S∈[0,2 
+64
+ −1]
+ é então dado por:
+S
+=
+∑
+b
+=
+0
+63
+I
+(
+a
+b
+>
+0
+)
+⋅
+2
+b
+S= 
+b=0
+∑
+63
+​
+ I(a 
+b
+​
+ >0)⋅2 
+b
+ 
+Em FractalQuantumCompressor._state_to_complex(S), o inteiro 
+S
+S
+ é decomposto em low_32 e high_32 formando 4 octetos 
+(
+b
+3
+,
+b
+2
+,
+b
+1
+,
+b
+0
+)
+(b 
+3
+​
+ ,b 
+2
+​
+ ,b 
+1
+​
+ ,b 
+0
+​
+ )
+ normalizados em 
+[
+0
+,
+1
+]
+[0,1]
+ via Pirâmide Wavelet Multiescala para parametrizar o ponto 
+c
+=
+real
+c
++
+i
+⋅
+imag
+c
+∈
+C
+c=real 
+c
+​
+ +i⋅imag 
+c
+​
+ ∈C
+:
+real
+c
+=
+(
+1.80
+b
+3
++
+0.54
+b
+2
++
+0.23
+b
+1
++
+0.13
+b
+0
+)
+−
+2.0
+∈
+[
+−
+2.0
+,
+0.7
+]
+real 
+c
+​
+ =(1.80b 
+3
+​
+ +0.54b 
+2
+​
+ +0.23b 
+1
+​
+ +0.13b 
+0
+​
+ )−2.0∈[−2.0,0.7]
+
+imag
+c
+=
+(
+1.60
+b
+3
++
+0.48
+b
+2
++
+0.20
+b
+1
++
+0.12
+b
+0
+)
+−
+1.2
+∈
+[
+−
+1.2
+,
+1.2
+]
+imag 
+c
+​
+ =(1.60b 
+3
+​
+ +0.48b 
+2
+​
+ +0.20b 
+1
+​
+ +0.12b 
+0
+​
+ )−1.2∈[−1.2,1.2]
+Itera-se a recorrência quadrática 
+z
+k
++
+1
+=
+z
+k
+2
++
+c
+z 
+k+1
+​
+ =z 
+k
+2
+​
+ +c
+ (
+z
+0
+=
+0
+z 
+0
+​
+ =0
+) por até 
+K
+max
+⁡
+K 
+max
+​
+ 
+ passos enquanto 
+∣
+z
+k
+∣
+≤
+2.0
+∣z 
+k
+​
+ ∣≤2.0
+. O módulo de amplitude local 
+mod
+mod
+ e a fase fractal 
+ϕ
+ϕ
+ são extraídos como:
+mod
+=
+{
+e
+−
+k
+/
+K
+max
+⁡
+se divergir no passo 
+k
+1
+1
++
+∣
+z
+∣
+caso contr
+a
+ˊ
+rio
+,
+ϕ
+=
+arg
+⁡
+(
+z
++
+c
+)
+mod={ 
+e 
+−k/K 
+max
+​
+ 
+ 
+1+∣z∣
+1
+​
+ 
+​
+  
+se divergir no passo k
+caso contr 
+a
+ˊ
+ rio
+​
+ ,ϕ=arg(z+c)
+Os cálculos em lote (_simhash_fractal_csr_numba) e consulta (_simhash_fractal_single_numba) executam em código de máquina compilado via LLVM/Numba (prange, nogil=True, cache=True).
+3.3 Acumulação IDF, Poda Top-
+K
+K
+ e Ressonância Quântica
+Para uma consulta 
+Q
+Q
+ com tokens 
+t
+∈
+Q
+t∈Q
+ sobre um cofre de 
+N
+N
+ blocos ativos:
+idf
+(
+t
+)
+=
+ln
+⁡
+(
+1
++
+N
+−
+df
+(
+t
+)
++
+0.5
+df
+(
+t
+)
++
+0.5
+)
++
+0.5
+,
+W
+Q
+=
+∑
+t
+∈
+Q
+idf
+(
+t
+)
+idf(t)=ln(1+ 
+df(t)+0.5
+N−df(t)+0.5
+​
+ )+0.5,W 
+Q
+​
+ = 
+t∈Q
+∑
+​
+ idf(t)
+Um buffer float32 isolado por thread (threading.local()) acumula 
+buf
+[
+d
+]
++
+=
+idf
+(
+t
+)
+buf[d]+=idf(t)
+ em tempo proporcional apenas às postings lists dos termos da consulta, realizando poda linear estrita para os candidatos com 
+buf
+[
+d
+]
+≥
+0.24
+⋅
+W
+Q
+buf[d]≥0.24⋅W 
+Q
+​
+ 
+.
+Para cada candidato sobrevivente 
+d
+d
+, calcula-se:
+Cobertura Ponderada IDF:
+cov
+doc
+=
+∑
+t
+∈
+Q
+∩
+T
+doc
+idf
+(
+t
+)
+W
+Q
+,
+cov
+all
+=
+∑
+t
+∈
+Q
+∩
+(
+T
+doc
+∪
+T
+key
+)
+idf
+(
+t
+)
+W
+Q
+cov 
+doc
+​
+ = 
+W 
+Q
+​
+ 
+∑ 
+t∈Q∩T 
+doc
+​
+ 
+​
+ idf(t)
+​
+ ,cov 
+all
+​
+ = 
+W 
+Q
+​
+ 
+∑ 
+t∈Q∩(T 
+doc
+​
+ ∪T 
+key
+​
+ )
+​
+ idf(t)
+​
+ 
+
+(Trava de corte estrita: candidatos com 
+cov
+doc
+<
+0.24
+cov 
+doc
+​
+ <0.24
+ são descartados).
+Fidelidade de Hamming em 64 Qubits e Ressonância de Fase:
+fid
+64
+=
+1.0
+−
+popcount
+(
+S
+Q
+⊕
+S
+d
+)
+64.0
+,
+res
+fase
+=
+cos
+⁡
+(
+∣
+ϕ
+Q
+−
+ϕ
+d
+∣
+)
++
+1.0
+2.0
+,
+fase
+mod
+=
+min
+⁡
+(
+1.0
+,
+res
+fase
+⋅
+mod
+d
+)
+fid 
+64
+​
+ =1.0− 
+64.0
+popcount(S 
+Q
+​
+ ⊕S 
+d
+​
+ )
+​
+ ,res 
+fase
+​
+ = 
+2.0
+cos(∣ϕ 
+Q
+​
+ −ϕ 
+d
+​
+ ∣)+1.0
+​
+ ,fase 
+mod
+​
+ =min(1.0,res 
+fase
+​
+ ⋅mod 
+d
+​
+ )
+Penalidade por Entidade Ausente (
+pen
+ent
+pen 
+ent
+​
+ 
+): Se 
+E
+faltantes
+⊆
+E
+Q
+E 
+faltantes
+​
+ ⊆E 
+Q
+​
+ 
+ (siglas, códigos [A-Za-z]+-\d+ ou nomes próprios da query ausentes em 
+d
+d
+):
+pen
+ent
+=
+max
+⁡
+(
+0.35
+,
+ 
+1.0
+−
+0.55
+⋅
+∣
+E
+faltantes
+∣
+∣
+E
+Q
+∣
+)
+pen 
+ent
+​
+ =max(0.35, 1.0−0.55⋅ 
+∣E 
+Q
+​
+ ∣
+∣E 
+faltantes
+​
+ ∣
+​
+ )
+Score Final de Ressonância Quântica (Modo Soberano):
+R
+(
+Q
+,
+d
+)
+=
+min
+⁡
+(
+1.0
+,
+ 
+(
+0.80
+⋅
+cov
+all
++
+0.15
+⋅
+fid
+64
++
+0.05
+⋅
+fase
+mod
++
+bonus
+key
+)
+⋅
+pen
+ent
+)
+R(Q,d)=min(1.0, (0.80⋅cov 
+all
+​
+ +0.15⋅fid 
+64
+​
+ +0.05⋅fase 
+mod
+​
+ +bonus 
+key
+​
+ )⋅pen 
+ent
+​
+ )
+4. Pipeline de Síntese AST (MEACodeArchitect)
+O motor de síntese (mea/ast_coder.py) opera em roteamento hierárquico de 5 estágios determinísticos:
+Memória Sináptica 
+O
+(
+1
+)
+O(1)
+ com Cura Nominal AST: Normaliza o prompt e busca chave exata em memoria_engramas (persistidos via SHA-256 em scripts_gerados/solucoes_episodicas/). Caso o usuário solicite explicitamente um identificador de função distinto (chamada <nome>), aplica um ast.NodeTransformer (_renomear_funcao_ast) para renomear definição e chamadas preservando a árvore sintática.
+Assembler Multi-Módulo & Multi-Script: Detecta 
+≥
+2
+≥2
+ módulos da biblioteca padrão (explícitos ou inferidos ontologicamente, ex: sqlite3 + json + hashlib) e sintetiza pipelines unificados (executar_pipeline) ou arquiteturas multi-arquivo (storage.py, service.py, main.py).
+Sintetizador AST de Funções Puras: Gera algoritmos determinísticos tipados com docstrings e casos de teste assert embutidos antes de recorrer à busca textual.
+Busca Episódica Flexível (
+0.75
+⋅
+Cobertura
+engrama
++
+0.25
+⋅
+Jaccard
+0.75⋅Cobertura 
+engrama
+​
+ +0.25⋅Jaccard
+): Recupera engramas previamente aprendidos (incluindo via /aprender) mesmo sob paráfrase, adaptando assinaturas via AST.
+Extração Q-RAG PythonDoc + Sonda Ativa + Auto-Cura: Extrai código de documentações ou tabelas ASCII (_extrair_tabela_ascii), injeta imports via análise de ast.Name + sys.stdlib_module_names, acopla uma sonda de invocação para funções sem parâmetros obrigatórios e executa em sandbox isolado. A aprovação dispara reforço hebbiano positivo (+2.0) e consolida um novo engrama 
+O
+(
+1
+)
+O(1)
+.
+5. Cirurgia AST Determinística, Destilação e Rollback Atômico (MEABugSurgeon & mea_repair_engine.py)
+O subsistema de auto-reparo aplica uma cascata determinística de custo mínimo antes de considerar qualquer mutação cara:
+Destilação Episódica 
+O
+(
+1
+)
+O(1)
+ (DestiladorAST + EpisodicQRAG): Consulta padrões estruturais destilados a partir de falhas passadas (AST feature matching + Q-RAG de regras).
+Saneamento Sintático & Estático Global: Corrige f-strings malformadas, : ausente, = em condicionais, delimitadores não fechados, indentação, typos de identificadores por distância de edição (
+cutoff
+≥
+0.72
+cutoff≥0.72
+) e imports faltantes em varredura única pela AST.
+Cirurgia em Runtime (_curar_runtime_ast & _curar_extremo_ast v4.2): Intercepta o traceback real na linha da falha e aplica transformações AST locais:
+NoneCascadeUniversalGuard: Envolve obj.attr / obj.method() em expressão condicional obj.attr if obj is not None else None.
+DivGuard: Protege /, //, % contra ZeroDivisionError.
+KeyGuard & IndexGuard: Converte d[k] em d.get(k, None) e valida limites 
+±
+len
+±len
+.
+UniversalEncodeGuard & BidirStrCoercion: Coerção .encode('utf-8') em funções de hash e str(...) em concatenações mistas.
+BIN_SWAPS & gerar_mutacoes_estruturais_v4: Mutações aritméticas/relacionais controladas (> 
+↔
+↔
+ >=, + 
+↔
+↔
+ -, limites de range).
+Transação Atômica Multi-Arquivo (curar_projeto_atomico): Captura snapshot integral em RAM de todos os arquivos .py do diretório alvo antes da mutação iterativa; caso o entrypoint não atinja código de retorno 0, executa Rollback Integral garantindo zero corrupção residual em disco.
+6. Auditoria Determinística Anti-Alucinação & Blast Radius (code_intel.py & qrag.py)
+Quando acoplada como firewall de saída para LLMs externas (Ollama/Cloud) ou consulta direta ao cofre (mea_vault_app.py), a MEA impõe verificação determinística de 4 barreiras por sentença (auditar_claims_detalhado):
+Barreira Numérica e Dimensional: Normaliza separadores decimais BR/US e exige correspondência exata de valores numéricos e unidades (R$, %, GB, ms, kg, etc.) com a evidência fonte (
+→
+→
+ VETO_NUMERICO_ALUCINACAO).
+Barreira de Polaridade e Antônimos: Detecta inversão por negação ou troca em pares antonímicos críticos (aprovado/reprovado, permitido/proibido, maior/menor 
+→
+→
+ VETO_INVERSAO_POLARIDADE).
+Barreira de Entidades: Bloqueia siglas e entidades próprias inexistentes no texto oficial (
+→
+→
+ VETO_ENTIDADE_ALUCINADA).
+Barreira de Extrapolação Condicional: Impede introdução de cláusulas condicionais (se, salvo, exceto, mediante) sobre regras absolutas (vedado, improrrogável, irrevogável 
+→
+→
+ VETO_EXTRAPOLACAO_CONDICIONAL).
+Auditoria de Código (auditar_codigo_resposta) & Blast Radius: Valida que todo arquivo citado, rota /api/... e chamada func() exista na tabela real de símbolos AST indexada; calcula o raio de impacto (calcular_impacto_arquivo) identificando todos os módulos afetados por alterações em um nó.
+7. Computação Quântica Simulada & Memória Espectral (quantum_brain.py & memory.py)
+VectorizedCliffordEngine: Simulador de estabilizadores baseado no teorema de Gottesman-Knill em complexidade 
+O
+(
+N
+2
+)
+O(N 
+2
+ )
+, suportando portas Hadamard (
+H
+H
+), Phase (
+S
+S
+), 
+CNOT
+CNOT
+ e amostragem de Born.
+QuantumBrain: Otimizador combinatório para formulações QUBO (ex: particionamento Max-Cut) modulando estados cognitivos por ângulo de fase 
+θ
+θ
+ e proporção áurea 
+Φ
+Φ
+, operando em ~4–5 ms para instâncias locais.
+HolographicQuantumMemory & MEAEnterpriseSpectralBus: Armazenamento associativo por transformada rápida de Fourier (FFT) com conservação de norma (Teorema de Parseval) e multiplexação espectral OFDMA de 32 canais em 1024 coeficientes complexos.
+8. Protocolo Comercial Zero-Leak & Liquidação Atômica x402 (Solana)
+Para operação como serviço de CI/CD (MEA Micro-Surgeon), a arquitetura emprega um modelo Commit-and-Reveal acoplado ao protocolo HTTP 402 Payment Required (x402 sobre Solana USDC):
+Fase de Verificação: O serviço gera o patch 
+P
+P
+, valida 
+100
+%
+100%
+ da suíte de testes em sandbox e computa o compromisso criptográfico 
+C
+=
+SHA-256
+(
+P
+∥
+r
+)
+C=SHA-256(P∥r)
+, onde 
+r
+r
+ é um salt aleatório de 256 bits.
+Fase de Prova Zero-Leak: Retorna HTTP 402 contendo o relatório de testes aprovados, o Blast Radius, um diff com os tokens da mutação mascarados, o hash 
+C
+C
+ e os parâmetros de pagamento Solana (recipient, mint=USDC, amount, reference).
+Fase de Liquidação e Revelação: Confirmada a transferência SPL-USDC na rede Solana (finalidade 
+<
+1
+ s
+<1 s
+), o servidor entrega 
+(
+P
+,
+r
+)
+(P,r)
+, permitindo ao cliente validar independentemente que 
+SHA-256
+(
+P
+∥
+r
+)
+=
+=
+C
+SHA-256(P∥r)==C
+ antes de aplicar o commit no repositório.
+9. Métricas Empíricas Verificadas (Baseline Local em CPU)
+Subsistema / Benchmark	Métrica Medida	Hardware
+Indexação QuantumFractalMemory1M	1.000.000 docs em 30,91 s (~32.350 docs/s) | 765,2 MB RAM	CPU-only
+Latência & Throughput de Consulta	
+p
+50
+=
+1
+,
+66
+ ms
+p 
+50
+​
+ =1,66 ms
+, 
+p
+95
+=
+4
+,
+17
+ ms
+p 
+95
+​
+ =4,17 ms
+, 
+p
+99
+=
+5
+,
+71
+ ms
+p 
+99
+​
+ =5,71 ms
+ | 538,8 QPS (1T) / 787,6 QPS (16T)	CPU-only
+Benchmark Anti-Alucinação Calibrado	100% In-Domain (8/8), 100% OOD (8/8), 0,0% Alucinação	CPU-only
+Suíte Zero-Alucinação Militar + Red Team	11/11 (Ollama) e 21/21 (Multi-formato + AST + Snapshot)	CPU + Local
+Síntese AST & Memória Episódica 
+O
+(
+1
+)
+O(1)
+0,04–1,23 ms (Cache 
+O
+(
+1
+)
+O(1)
+) | 9,1–25,5 ms (Síntese AST + Sandbox)	CPU-only
+Auto-Reparo AST v4 + Diff Unificado	6,6–27,7 ms por mutação validada em sandbox	CPU-only
+QuantumBrain QUBO Max-Cut	4,3–5,2 ms por partição	CPU-only
+ARC-AGI-1 (Motor Simbólico v13)	22,8% Treino (91/400) | 7,25% Eval (29/400) | ~10,9 ms/tarefa	CPU-only
+Code
+---
+
+### Como subir no seu GitHub (`Ahavahdev1/Mea_coder`) agora:
+
+1. Decida se `Mea_coder` será **Privado** (se for subir tudo) ou **Público** (subindo apenas o cliente CI/CD + `MEA_ARCHITECTURE_SPEC.md` + demos, mantendo o núcleo em repositório privado).
+2. Crie o `.gitignore` acima na pasta raiz e salve o texto acima como `MEA_ARCHITECTURE_SPEC.md`.
+3. No PowerShell, confira o que vai entrar antes de dar push (`git status`) para garantir que nenhum `.db`, `.pkl`, `.bak` ou cache gigante vá junto:
+   ```powershell
+   git init
+   git remote add origin https://github.com/Ahavahdev1/Mea_coder.git
+   git status
+Estando limpo, faça o commit e push normalmente! Se quiser, posso gerar um script PowerShell para criar esse .gitignore e o MEA_ARCHITECTURE_SPEC.md na sua pasta com segurança agora mesmo.

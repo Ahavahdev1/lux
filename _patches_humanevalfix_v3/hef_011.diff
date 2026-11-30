@@ -1,0 +1,22 @@
+# MEA Patch Audit: hef_011
+# Classificacao: GENUINO_EQUIVALENTE
+# Descricao: Python/11 | distill
+# Data/Hora: 2026-11-27 19:33:08
+
+--- a/python_programs/hef_011.py
++++ b/python_programs/hef_011.py
+@@ -1,11 +1,10 @@
+ from typing import List
+ 
++def string_xor(a: str, b: str) -> str:
+ 
+-def string_xor(a: str, b: str) -> str:
+     def xor(i, j):
+-        if i == j:
++        if not i == j:
+             return '1'
+         else:
+             return '0'
+-
+-    return ''.join(xor(x, y) for x, y in zip(a, b))
++    return ''.join((xor(x, y) for x, y in zip(a, b)))
