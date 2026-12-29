@@ -1,0 +1,5 @@
+--- buggy/hef_071.py
++++ patch/hef_071.py
+@@ ... @@
+- a + b + c
++ (a + b + c) / 2

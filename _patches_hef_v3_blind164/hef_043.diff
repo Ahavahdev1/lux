@@ -1,0 +1,5 @@
+--- buggy/hef_043.py
++++ patch/hef_043.py
+@@ ... @@
+- def pairs_sum_to_zero(l):     for i, l1 in enumerate(l):    
++ def pairs_sum_to_zero(l):     seen = set()     for num in l:

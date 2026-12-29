@@ -1,0 +1,74 @@
+[
+  {
+    "tokens": [
+      "err_bool_flip",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_noteq",
+      "ast_bin_sub",
+      "ast_cmp_lt",
+      "ast_subscript",
+      "type_float",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "dyn:wrap_builtin"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_struct_nesting",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_attribute",
+      "ast_cmp_lt",
+      "ast_subscript",
+      "ast_aug_add",
+      "ast_aug_sub",
+      "type_int",
+      "type_list",
+      "type_str"
+    ],
+    "rule_ids": [
+      "cmp:Lt",
+      "LtE"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_off_by_one",
+      "ast_bin_add",
+      "ast_bin_mod",
+      "type_float"
+    ],
+    "rule_ids": [
+      "expr:drop_term"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_bool_flip",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_aug_add",
+      "ast_subscript",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "const:0",
+      "1"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  }
+]

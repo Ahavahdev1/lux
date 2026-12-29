@@ -1,0 +1,12 @@
+# MEA Patch Audit: hef_152
+# Classificacao: GENUINO_EQUIVALENTE
+# Descricao: Python/152 | L2: var 'x' -> 'y'
+# Data/Hora: 2026-11-30 21:07:14
+
+--- a/python_programs/hef_152.py
++++ b/python_programs/hef_152.py
+@@ -1,2 +1,2 @@
+-def compare(game,guess):
+-    return [abs(x-y)+abs(y-x) for x,y in zip(game,guess)]
++def compare(game, guess):
++    return [abs(y - y) + abs(y - x) for x, y in zip(game, guess)]

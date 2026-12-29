@@ -1,0 +1,5 @@
+--- buggy/hef_016.py
++++ patch/hef_016.py
+@@ ... @@
+- set(string)
++ set(string.lower())

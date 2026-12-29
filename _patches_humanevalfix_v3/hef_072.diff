@@ -1,0 +1,25 @@
+# MEA Patch Audit: hef_072
+# Classificacao: GENUINO_EQUIVALENTE
+# Descricao: Python/72 | L7: add not
+# Data/Hora: 2026-11-30 20:41:01
+
+--- a/python_programs/hef_072.py
++++ b/python_programs/hef_072.py
+@@ -1,11 +1,10 @@
+-def will_it_fly(q,w):
++def will_it_fly(q, w):
+     if sum(q) > w:
+         return False
+-
+-    i, j = 0, len(q)-1
+-    while i<j:
+-        if q[i] == q[j]:
++    i, j = (0, len(q) - 1)
++    while i < j:
++        if not q[i] == q[j]:
+             return False
+-        i+=1
+-        j-=1
++        i += 1
++        j -= 1
+     return True

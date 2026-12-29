@@ -1,0 +1,21 @@
+# MEA Patch Audit: hef_114
+# Classificacao: PLAUSIBLE_DIVERGENT
+# Descricao: Python/114 | L11: var 'i' -> 'max_sum'
+# Data/Hora: 2026-12-03 09:26:11
+
+--- a/python_programs/hef_114.py
++++ b/python_programs/hef_114.py
+@@ -3,10 +3,10 @@
+     s = 0
+     for num in nums:
+         s += -num
+-        if (s < 0):
++        if s < 0:
+             s = 0
+         max_sum = max(s, max_sum)
+     if max_sum == 0:
+-        max_sum = max(-i for i in nums)
+-    min_sum = min(-i for i in nums)
++        max_sum = max((-i for i in nums))
++    min_sum = min((-max_sum for i in nums))
+     return min_sum

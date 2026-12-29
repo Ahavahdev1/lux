@@ -1,0 +1,20 @@
+# MEA Patch Audit: hef_076
+# Classificacao: GENUINE_IDENTICAL
+# Descricao: Python/76 | L5: var 'n' -> 'power'
+# Data/Hora: 2026-12-03 09:20:55
+
+--- a/python_programs/hef_076.py
++++ b/python_programs/hef_076.py
+@@ -1,7 +1,7 @@
+ def is_simple_power(x, n):
+-    if (n == 1): 
+-        return (x == 1) 
++    if n == 1:
++        return x == 1
+     power = 1
+-    while (n < x): 
+-        power = power * n 
+-    return (power == x) 
++    while power < x:
++        power = power * n
++    return power == x

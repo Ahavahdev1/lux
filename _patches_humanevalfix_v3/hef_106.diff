@@ -1,0 +1,26 @@
+# MEA Patch Audit: hef_106
+# Classificacao: GENUINO_IDENTICO
+# Descricao: Python/106 | L6: var 'i' -> 'j'
+# Data/Hora: 2026-11-30 20:50:40
+
+--- a/python_programs/hef_106.py
++++ b/python_programs/hef_106.py
+@@ -1,12 +1,14 @@
+ def f(n):
+     ret = []
+-    for i in range(1,n+1):
+-        if i%2 == 0:
++    for i in range(1, n + 1):
++        if i % 2 == 0:
+             x = 1
+-            for j in range(1,i+1): x *= i
++            for j in range(1, i + 1):
++                x *= j
+             ret += [x]
+         else:
+             x = 0
+-            for j in range(1,i+1): x += j
++            for j in range(1, i + 1):
++                x += j
+             ret += [x]
+     return ret

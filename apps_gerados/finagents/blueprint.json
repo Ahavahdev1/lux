@@ -1,0 +1,49 @@
+{
+  "app": "finagents",
+  "stack": {
+    "backend": "python",
+    "db": "sqlite",
+    "frontend": "ts",
+    "auth": "pbkdf2_hmac"
+  },
+  "entities": [
+    {
+      "name": "NotaFiscal",
+      "table": "notafiscals",
+      "fields": [
+        {
+          "name": "numero",
+          "type": "str",
+          "required": true
+        },
+        {
+          "name": "cfop",
+          "type": "str",
+          "required": true
+        },
+        {
+          "name": "valor",
+          "type": "float",
+          "required": true
+        },
+        {
+          "name": "status",
+          "type": "str",
+          "required": true
+        }
+      ],
+      "roles_read": [
+        "admin",
+        "user"
+      ],
+      "roles_write": [
+        "admin",
+        "user"
+      ],
+      "roles_delete": [
+        "admin"
+      ]
+    }
+  ],
+  "rules": []
+}

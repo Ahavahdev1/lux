@@ -1,0 +1,5 @@
+--- buggy/hef_107.py
++++ patch/hef_107.py
+@@ ... @@
+- range(1, n)
++ range(1, n + 1)

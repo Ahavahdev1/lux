@@ -1,0 +1,308 @@
+{
+  "acertos": 1,
+  "total": 30,
+  "accuracy": 3.3333333333333335,
+  "tempo_ms": 94.69420000004902,
+  "detalhes": [
+    {
+      "idx": 1,
+      "gold": "277",
+      "pred": null,
+      "passou": false,
+      "ms_recall": 0.6364000000758097,
+      "ms_sandbox": 0.0,
+      "modulo": "vault_math/kinematics_three_bodies",
+      "status": "PARAM_EXTRACTION_FAIL (24.5%)"
+    },
+    {
+      "idx": 2,
+      "gold": "62",
+      "pred": null,
+      "passou": false,
+      "ms_recall": 0.3372000001036213,
+      "ms_sandbox": 0.0,
+      "modulo": "vault_math/palindromes_digit_sum",
+      "status": "PARAM_EXTRACTION_FAIL (13.8%)"
+    },
+    {
+      "idx": 3,
+      "gold": "79",
+      "pred": null,
+      "passou": false,
+      "ms_recall": 0.34330000016780104,
+      "ms_sandbox": 0.0,
+      "modulo": "-",
+      "status": "OOD_FAIL_CLOSED"
+    },
+    {
+      "idx": 4,
+      "gold": "70",
+      "pred": "70",
+      "passou": true,
+      "ms_recall": 0.2519999998185085,
+      "ms_sandbox": 71.70810000025085,
+      "modulo": "vault_math/set_generator_distinct",
+      "status": "RESOLVIDO (49.6%)"
+    },
+    {
+      "idx": 5,
+      "gold": "65",
+      "pred": null,
+      "passou": false,
+      "ms_recall": 0.41979999969044,
+      "ms_sandbox": 0.0,
+      "modulo": "-",
+      "status": "OOD_FAIL_CLOSED"
+    },
+    {
+      "idx": 6,
+      "gold": "441",
+      "pred": null,
+      "passou": false,
+      "ms_recall": 0.13829999988956843,
+      "ms_sandbox": 0.0,
+      "modulo": "-",
+      "status": "OOD_FAIL_CLOSED"
+    },
+    {
+      "idx": 7,
+      "gold": "396",
+      "pred": null,
+      "passou": false,
+      "ms_recall": 0.17690000004222384,
+      "ms_sandbox": 0.0,
+      "modulo": "-",
+      "status": "OOD_FAIL_CLOSED"
+    },
+    {
+      "idx": 8,
+      "gold": "244",
+      "pred": null,
+      "passou": false,
+      "ms_recall": 0.3708000003825873,
+      "ms_sandbox": 0.0,
+      "modulo": "vault_math/divisors_modular",
+      "status": "PARAM_EXTRACTION_FAIL (15.0%)"
+    },
+    {
+      "idx": 9,
+      "gold": "29",
+      "pred": null,
+      "passou": false,
+      "ms_recall": 0.6639000002905959,
+      "ms_sandbox": 0.0,
+      "modulo": "-",
+      "status": "OOD_FAIL_CLOSED"
+    },
+    {
+      "idx": 10,
+      "gold": "156",
+      "pred": null,
+      "passou": false,
+      "ms_recall": 0.3606999998737592,
+      "ms_sandbox": 0.0,
+      "modulo": "-",
+      "status": "OOD_FAIL_CLOSED"
+    },
+    {
+      "idx": 11,
+      "gold": "896",
+      "pred": null,
+      "passou": false,
+      "ms_recall": 0.404299999900104,
+      "ms_sandbox": 0.0,
+      "modulo": "vault_math/bipartite_grid_maxcut",
+      "status": "PARAM_EXTRACTION_FAIL (12.7%)"
+    },
+    {
+      "idx": 12,
+      "gold": "161",
+      "pred": null,
+      "passou": false,
+      "ms_recall": 0.3815000000031432,
+      "ms_sandbox": 0.0,
+      "modulo": "-",
+      "status": "OOD_FAIL_CLOSED"
+    },
+    {
+      "idx": 13,
+      "gold": "39",
+      "pred": null,
+      "passou": false,
+      "ms_recall": 0.7008000002315384,
+      "ms_sandbox": 0.0,
+      "modulo": "-",
+      "status": "OOD_FAIL_CLOSED"
+    },
+    {
+      "idx": 14,
+      "gold": "681",
+      "pred": null,
+      "passou": false,
+      "ms_recall": 0.3286000001025968,
+      "ms_sandbox": 0.0,
+      "modulo": "-",
+      "status": "OOD_FAIL_CLOSED"
+    },
+    {
+      "idx": 15,
+      "gold": "83",
+      "pred": null,
+      "passou": false,
+      "ms_recall": 0.5950000004304457,
+      "ms_sandbox": 0.0,
+      "modulo": "-",
+      "status": "OOD_FAIL_CLOSED"
+    },
+    {
+      "idx": 16,
+      "gold": "178",
+      "pred": null,
+      "passou": false,
+      "ms_recall": 0.2604000001156237,
+      "ms_sandbox": 0.0,
+      "modulo": "-",
+      "status": "OOD_FAIL_CLOSED"
+    },
+    {
+      "idx": 17,
+      "gold": "243",
+      "pred": null,
+      "passou": false,
+      "ms_recall": 0.8102000001599663,
+      "ms_sandbox": 0.0,
+      "modulo": "-",
+      "status": "OOD_FAIL_CLOSED"
+    },
+    {
+      "idx": 18,
+      "gold": "503",
+      "pred": null,
+      "passou": false,
+      "ms_recall": 0.38529999983438756,
+      "ms_sandbox": 0.0,
+      "modulo": "-",
+      "status": "OOD_FAIL_CLOSED"
+    },
+    {
+      "idx": 19,
+      "gold": "279",
+      "pred": null,
+      "passou": false,
+      "ms_recall": 0.43060000007244525,
+      "ms_sandbox": 0.0,
+      "modulo": "-",
+      "status": "OOD_FAIL_CLOSED"
+    },
+    {
+      "idx": 20,
+      "gold": "190",
+      "pred": null,
+      "passou": false,
+      "ms_recall": 0.44489999982033623,
+      "ms_sandbox": 0.0,
+      "modulo": "-",
+      "status": "OOD_FAIL_CLOSED"
+    },
+    {
+      "idx": 21,
+      "gold": "50",
+      "pred": null,
+      "passou": false,
+      "ms_recall": 0.28499999916675733,
+      "ms_sandbox": 0.0,
+      "modulo": "-",
+      "status": "OOD_FAIL_CLOSED"
+    },
+    {
+      "idx": 22,
+      "gold": "754",
+      "pred": null,
+      "passou": false,
+      "ms_recall": 0.452400000540365,
+      "ms_sandbox": 0.0,
+      "modulo": "-",
+      "status": "OOD_FAIL_CLOSED"
+    },
+    {
+      "idx": 23,
+      "gold": "245",
+      "pred": null,
+      "passou": false,
+      "ms_recall": 0.45760000011796365,
+      "ms_sandbox": 0.0,
+      "modulo": "-",
+      "status": "OOD_FAIL_CLOSED"
+    },
+    {
+      "idx": 24,
+      "gold": "669",
+      "pred": null,
+      "passou": false,
+      "ms_recall": 0.3224000001864624,
+      "ms_sandbox": 0.0,
+      "modulo": "-",
+      "status": "OOD_FAIL_CLOSED"
+    },
+    {
+      "idx": 25,
+      "gold": "850",
+      "pred": null,
+      "passou": false,
+      "ms_recall": 0.3335999999762862,
+      "ms_sandbox": 0.0,
+      "modulo": "-",
+      "status": "OOD_FAIL_CLOSED"
+    },
+    {
+      "idx": 26,
+      "gold": "132",
+      "pred": null,
+      "passou": false,
+      "ms_recall": 0.24029999985941686,
+      "ms_sandbox": 0.0,
+      "modulo": "-",
+      "status": "OOD_FAIL_CLOSED"
+    },
+    {
+      "idx": 27,
+      "gold": "223",
+      "pred": null,
+      "passou": false,
+      "ms_recall": 0.25009999990288634,
+      "ms_sandbox": 0.0,
+      "modulo": "-",
+      "status": "OOD_FAIL_CLOSED"
+    },
+    {
+      "idx": 28,
+      "gold": "107",
+      "pred": null,
+      "passou": false,
+      "ms_recall": 0.2875000000130967,
+      "ms_sandbox": 0.0,
+      "modulo": "-",
+      "status": "OOD_FAIL_CLOSED"
+    },
+    {
+      "idx": 29,
+      "gold": "157",
+      "pred": null,
+      "passou": false,
+      "ms_recall": 0.40079999962472357,
+      "ms_sandbox": 0.0,
+      "modulo": "-",
+      "status": "OOD_FAIL_CLOSED"
+    },
+    {
+      "idx": 30,
+      "gold": "393",
+      "pred": null,
+      "passou": false,
+      "ms_recall": 0.11659999927360332,
+      "ms_sandbox": 0.0,
+      "modulo": "-",
+      "status": "OOD_FAIL_CLOSED"
+    }
+  ]
+}

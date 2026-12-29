@@ -1,0 +1,11 @@
+# MEA Patch Audit: hef_121
+# Classificacao: PLAUSIBLE_DIVERGENT
+# Descricao: Python/121 | L2: == -> !=
+# Data/Hora: 2026-12-03 09:27:00
+
+--- a/python_programs/hef_121.py
++++ b/python_programs/hef_121.py
+@@ -1,2 +1,2 @@
+ def solution(lst):
+-    return sum([x for idx, x in enumerate(lst) if idx%2==1 and x%2==1])
++    return sum([x for idx, x in enumerate(lst) if idx % 2 != 1 and x % 2 == 1])

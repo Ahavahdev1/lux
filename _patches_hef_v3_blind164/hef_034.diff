@@ -1,0 +1,5 @@
+--- buggy/hef_034.py
++++ patch/hef_034.py
+@@ ... @@
+- sorted(l)
++ sorted(set(l))

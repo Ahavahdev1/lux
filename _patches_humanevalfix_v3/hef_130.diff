@@ -1,0 +1,14 @@
+# MEA Patch Audit: hef_130
+# Classificacao: GENUINO_EQUIVALENTE
+# Descricao: Python/130 | L9: + -> - -> L9: swap operands
+# Data/Hora: 2026-11-30 21:00:11
+
+--- a/python_programs/hef_130.py
++++ b/python_programs/hef_130.py
+@@ -6,5 +6,5 @@
+         if i % 2 == 0:
+             my_tri.append(i / 2 + 1)
+         else:
+-            my_tri.append(my_tri[i - 1] + my_tri[i - 2] + i + (i + 3) / 2)
++            my_tri.append(my_tri[i - 1] + my_tri[i - 2] + i + (3 - i) / 2)
+     return my_tri

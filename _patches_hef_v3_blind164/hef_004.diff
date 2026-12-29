@@ -1,0 +1,5 @@
+--- buggy/hef_004.py
++++ patch/hef_004.py
+@@ ... @@
+- sum((abs(x - mean) for x in numbers)) / mean
++ sum((abs(x - mean) for x in numbers)) / len(numbers)

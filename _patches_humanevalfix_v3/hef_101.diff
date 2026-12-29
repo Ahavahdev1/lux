@@ -1,0 +1,24 @@
+# MEA Patch Audit: hef_101
+# Classificacao: GENUINO_EQUIVALENTE
+# Descricao: Python/101 | distill
+# Data/Hora: 2026-11-30 20:48:39
+
+--- a/python_programs/hef_101.py
++++ b/python_programs/hef_101.py
+@@ -1,14 +1,11 @@
+ def words_string(s):
+     if not s:
+         return []
+-
+     s_list = []
+-
+     for letter in s:
+         if letter == ',':
+-            s_list.append(',')
++            s_list.count(',')
+         else:
+             s_list.append(letter)
+-
+-    s_list = "".join(s_list)
++    s_list = ''.join(s_list)
+     return s_list.split()

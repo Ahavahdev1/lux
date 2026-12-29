@@ -1,0 +1,5 @@
+--- buggy/hef_009.py
++++ patch/hef_009.py
+@@ ... @@
+- max(numbers)
++ max(running_max, n)

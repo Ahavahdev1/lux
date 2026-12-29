@@ -1,0 +1,30 @@
+# MEA Patch Audit: hef_001
+# Classificacao: PLAUSIBLE_DIVERGENT
+# Descricao: Python/1 | L17: < -> <=
+# Data/Hora: 2026-12-03 09:03:58
+
+--- a/python_programs/hef_001.py
++++ b/python_programs/hef_001.py
+@@ -1,11 +1,9 @@
+ from typing import List
+-
+ 
+ def separate_paren_groups(paren_string: str) -> List[str]:
+     result = []
+     current_string = []
+     current_depth = 0
+-
+     for c in paren_string:
+         if c == '(':
+             current_depth += 1
+@@ -13,9 +11,7 @@
+         elif c == ')':
+             current_depth -= 1
+             current_string.append(c)
+-
+-            if current_depth < 0:
++            if current_depth <= 0:
+                 result.append(''.join(current_string))
+                 current_string.clear()
+-
+     return result

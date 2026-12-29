@@ -1,0 +1,11 @@
+# MEA Patch Audit: hef_086
+# Classificacao: GENUINE_IDENTICAL
+# Descricao: Python/86 | L2: '' -> ' '
+# Data/Hora: 2026-12-03 09:21:54
+
+--- a/python_programs/hef_086.py
++++ b/python_programs/hef_086.py
+@@ -1,2 +1,2 @@
+ def anti_shuffle(s):
+-    return ''.join([''.join(sorted(list(i))) for i in s.split(' ')])
++    return ' '.join([''.join(sorted(list(i))) for i in s.split(' ')])

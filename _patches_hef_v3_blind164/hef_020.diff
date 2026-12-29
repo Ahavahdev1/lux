@@ -1,0 +1,5 @@
+--- buggy/hef_020.py
++++ patch/hef_020.py
+@@ ... @@
+- if distance is None:     distance = abs(elem - elem2)     cl
++ if distance is None or abs(elem - elem2) < distance:     dis

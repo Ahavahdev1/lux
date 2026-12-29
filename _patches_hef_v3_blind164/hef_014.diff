@@ -1,0 +1,19 @@
+# MEA Patch Audit: hef_014
+# Classificacao: GENUINE_IDENTICAL
+# Descricao: Python/14 | L7: arg[0] drop right
+# Data/Hora: 2026-12-03 09:06:11
+
+--- a/python_programs/hef_014.py
++++ b/python_programs/hef_014.py
+@@ -1,9 +1,7 @@
+ from typing import List
+-
+ 
+ def all_prefixes(string: str) -> List[str]:
+     result = []
+-
+-    for i in range(len(string)-1):
+-        result.append(string[:i+1])
++    for i in range(len(string)):
++        result.append(string[:i + 1])
+     return result

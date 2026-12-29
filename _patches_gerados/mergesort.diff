@@ -1,0 +1,41 @@
+# MEA Patch Audit: mergesort
+# Classificacao: GENUINE_IDENTICAL
+# Descricao: L17: == 0 -> <= 1
+# Data/Hora: 2026-12-02 13:15:33
+
+--- a/python_programs/mergesort.py
++++ b/python_programs/mergesort.py
+@@ -1,5 +1,5 @@
++def mergesort(arr):
+ 
+-def mergesort(arr):
+     def merge(left, right):
+         result = []
+         i = 0
+@@ -13,24 +13,11 @@
+                 j += 1
+         result.extend(left[i:] or right[j:])
+         return result
+-
+-    if len(arr) == 0:
++    if len(arr) <= 1:
+         return arr
+     else:
+         middle = len(arr) // 2
+         left = mergesort(arr[:middle])
+         right = mergesort(arr[middle:])
+         return merge(left, right)
+-
+-
+-
+-"""
+-Merge Sort
+-
+-
+-Input:
+-    arr: A list of ints
+-
+-Output:
+-    The elements of arr in sorted order
+-"""
++'\nMerge Sort\n\n\nInput:\n    arr: A list of ints\n\nOutput:\n    The elements of arr in sorted order\n'

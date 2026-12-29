@@ -1,0 +1,13 @@
+# MEA Patch Audit: hef_047
+# Classificacao: GENUINO_EQUIVALENTE
+# Descricao: Python/47 | distill
+# Data/Hora: 2026-11-30 20:16:05
+
+--- a/python_programs/hef_047.py
++++ b/python_programs/hef_047.py
+@@ -3,4 +3,4 @@
+     if len(l) % 2 == 1:
+         return l[len(l) // 2]
+     else:
+-        return (l[len(l) - 1 // 2] + l[len(l) // 2]) / 2.0
++        return (l[2 // 1 - len(l)] + l[len(l) // 2]) / 2.0

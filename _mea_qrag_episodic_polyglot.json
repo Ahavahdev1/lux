@@ -1,0 +1,90 @@
+[
+  {
+    "tokens": [
+      "err_cannot_borrow_collected_iterator_as_mutable_as_it_is_not_declared_as_mutable",
+      "type_rust"
+    ],
+    "rule_ids": [
+      "poly:rust_add_mut"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_index_out_of_bounds",
+      "type_rust"
+    ],
+    "rule_ids": [
+      "poly:rust_guard_oob_panic"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_undefined",
+      "type_go"
+    ],
+    "rule_ids": [
+      "poly:go_add_missing_import"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_cannot_assign_twice_to_immutable_variable_x",
+      "type_rust"
+    ],
+    "rule_ids": [
+      "poly:rust_add_mut"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_cannot_find_type_hashmap_in_this_scope",
+      "type_rust"
+    ],
+    "rule_ids": [
+      "poly:rust_add_use_from_vault"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_cannot_find_symbol_symbol",
+      "type_java"
+    ],
+    "rule_ids": [
+      "poly:java_add_import_from_vault"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_ts7006",
+      "type_ts"
+    ],
+    "rule_ids": [
+      "poly:ts_annotate_any_param"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_cannot_assign_twice_to_immutable_variable_total",
+      "type_rust"
+    ],
+    "rule_ids": [
+      "poly:rust_add_mut"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  }
+]

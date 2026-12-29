@@ -1,0 +1,17 @@
+# MEA Patch Audit: hef_092
+# Classificacao: GENUINO_EQUIVALENTE
+# Descricao: Python/92 | L4: var 'y' -> 'z'
+# Data/Hora: 2026-11-30 20:45:59
+
+--- a/python_programs/hef_092.py
++++ b/python_programs/hef_092.py
+@@ -1,7 +1,6 @@
+ def any_int(x, y, z):
+-    
+-    if isinstance(x,int) and isinstance(y,int) and isinstance(z,int):
+-        if (x+y==z) or (y+z==x):
++    if isinstance(x, int) and isinstance(y, int) and isinstance(z, int):
++        if x + y == z or z + z == x:
+             return True
+         return False
+     return False

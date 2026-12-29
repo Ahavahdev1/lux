@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>estoque — MEA Zero-LLM</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>estoque</h1>
+      <span class="badge">MEA v10.1 Zero-LLM</span>
+    </header>
+    <section id="auth-box" class="card">
+      <h2>Login</h2>
+      <input id="u" placeholder="usuario (admin / operador)" value="admin" />
+      <input id="p" type="password" placeholder="senha" value="Admin@123" />
+      <button id="btn-login">Entrar</button>
+      <p id="auth-msg" class="msg"></p>
+    </section>
+    <section id="app-box" class="card hidden">
+      <nav id="tabs" class="tabs"></nav>
+      <h2 id="ent-title"></h2>
+      <form id="frm"></form>
+      <p id="app-msg" class="msg"></p>
+      <table>
+        <thead><tr id="thead"></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </section>
+  </main>
+  <script type="module">
+    import { MeaApiClient } from "/api_client.js";
+    const api = new MeaApiClient();
+    const ENTITIES = [{"name": "Produto", "table": "produtos", "fields": [{"name": "nome", "type": "str", "required": true}, {"name": "preco", "type": "float", "required": true}, {"name": "qtd", "type": "int", "required": true}], "auto_fields": [], "state_field": "", "transitions": {}}];
+    let activeIdx = 0;
+    const cache = {};
+    const msg = (id, t, err=false) => { const el = document.getElementById(id); el.textContent = t; el.className = err ? "msg err" : "msg ok"; };
+
+    async function refreshCache() {
+      await Promise.all(ENTITIES.map(async (e) => {
+        cache[e.table] = await api.listTable(e.table);
+      }));
+    }
+
+    function resolveFK(f, val) {
+      const rows = cache[f.references] || [];
+      const found = rows.find(r => r.id === val);
+      if (!found) return String(val ?? "");
+      const label = found[f.display_field] ?? found.id;
+      return `${label} (#${found.id})`;
+    }
+
+    function renderTabs() {
+      const nav = document.getElementById("tabs");
+      if (ENTITIES.length <= 1) { nav.innerHTML = ""; return; }
+      nav.innerHTML = ENTITIES.map((e, idx) =>
+        `<button type="button" class="tab ${idx === activeIdx ? "active" : ""}" data-tab="${idx}">${e.name}</button>`
+      ).join("");
+      nav.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
+        activeIdx = Number(b.dataset.tab);
+        msg("app-msg", "");
+        renderActive();
+      });
+    }
+
+    function renderForm(ent) {
+      const frm = document.getElementById("frm");
+      const inputs = ent.fields.filter(f => !ent.auto_fields.includes(f.name)).map(f => {
+        if (f.type === "fk") {
+          const opts = (cache[f.references] || []).map(r => {
+            const label = r[f.display_field] ?? r.id;
+            return `<option value="${r.id}">#${r.id} · ${label}</option>`;
+          }).join("");
+          return `<select id="f_${f.name}" required><option value="">-- ${f.name} --</option>${opts}</select>`;
+        }
+        const itype = (f.type === "int" || f.type === "float") ? "number" : "text";
+        const step = f.type === "float" ? ' step="0.01"' : "";
+        return `<input id="f_${f.name}" type="${itype}"${step} placeholder="${f.name}" required />`;
+      }).join("");
+      frm.innerHTML = inputs + '<button type="submit">Criar</button>';
+      frm.onsubmit = async (ev) => {
+        ev.preventDefault();
+        const payload = {};
+        for (const f of ent.fields) {
+          if (ent.auto_fields.includes(f.name)) continue;
+          payload[f.name] = document.getElementById("f_" + f.name).value;
+        }
+        try {
+          await api.createRow(ent.table, payload);
+          msg("app-msg", `${ent.name} criado com sucesso!`);
+          await refreshCache();
+          renderActive();
+        } catch (e) { msg("app-msg", e.message, true); }
+      };
+    }
+
+    function renderTable(ent) {
+      const rows = cache[ent.table] || [];
+      document.getElementById("thead").innerHTML = "<th>id</th>" + ent.fields.map(f => `<th>${f.name}</th>`).join("") + "<th>acoes</th>";
+      document.getElementById("tbody").innerHTML = rows.map(r => {
+        const acts = [];
+        if (ent.state_field && ent.transitions[r[ent.state_field]]) {
+          for (const nx of ent.transitions[r[ent.state_field]]) acts.push(`<button data-tr="${r.id}|${nx}">-> ${nx}</button>`);
+        }
+        acts.push(`<button class="danger" data-del="${r.id}">Excluir</button>`);
+        const tds = ent.fields.map(f => `<td>${f.type === "fk" ? resolveFK(f, r[f.name]) : (r[f.name] ?? "")}</td>`).join("");
+        return `<tr><td>${r.id}</td>${tds}<td>${acts.join(" ")}</td></tr>`;
+      }).join("");
+      document.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => {
+        try { await api.deleteRow(ent.table, Number(b.dataset.del)); await refreshCache(); renderActive(); msg("app-msg", "Excluido."); }
+        catch (e) { msg("app-msg", e.message, true); }
+      });
+      document.querySelectorAll("[data-tr]").forEach(b => b.onclick = async () => {
+        const [id, nx] = b.dataset.tr.split("|");
+        try { await api.transitionRow(ent.table, Number(id), nx); await refreshCache(); renderActive(); }
+        catch (e) { msg("app-msg", e.message, true); }
+      });
+    }
+
+    function renderActive() {
+      const ent = ENTITIES[activeIdx];
+      renderTabs();
+      document.getElementById("ent-title").textContent = ent.name;
+      renderForm(ent);
+      renderTable(ent);
+    }
+
+    document.getElementById("btn-login").onclick = async () => {
+      try {
+        const d = await api.login(document.getElementById("u").value, document.getElementById("p").value);
+        msg("auth-msg", `Logado como ${d.user} (${d.role})`);
+        document.getElementById("auth-box").classList.add("hidden");
+        document.getElementById("app-box").classList.remove("hidden");
+        await refreshCache();
+        renderActive();
+      } catch (e) { msg("auth-msg", e.message, true); }
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# MEA Patch Audit: hef_098
+# Classificacao: GENUINO_IDENTICO
+# Descricao: Python/98 | L5: 2 -> 1
+# Data/Hora: 2026-11-30 20:48:02
+
+--- a/python_programs/hef_098.py
++++ b/python_programs/hef_098.py
+@@ -1,6 +1,6 @@
+ def count_upper(s):
+     count = 0
+-    for i in range(0,len(s),2):
+-        if s[i] in "AEIOU":
+-            count += 2
++    for i in range(0, len(s), 2):
++        if s[i] in 'AEIOU':
++            count += 1
+     return count

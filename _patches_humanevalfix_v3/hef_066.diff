@@ -1,0 +1,14 @@
+# MEA Patch Audit: hef_066
+# Classificacao: GENUINO_IDENTICO
+# Descricao: Python/66 | L3: .islower() -> .isupper()
+# Data/Hora: 2026-11-30 20:19:24
+
+--- a/python_programs/hef_066.py
++++ b/python_programs/hef_066.py
+@@ -1,3 +1,4 @@
+ def digitSum(s):
+-    if s == "": return 0
+-    return sum(ord(char) if char.islower() else 0 for char in s)
++    if s == '':
++        return 0
++    return sum((ord(char) if char.isupper() else 0 for char in s))

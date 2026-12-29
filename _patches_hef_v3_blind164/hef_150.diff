@@ -1,0 +1,16 @@
+# MEA Patch Audit: hef_150
+# Classificacao: PLAUSIBLE_DIVERGENT
+# Descricao: Python/150 | L5: 0 -> -1
+# Data/Hora: 2026-12-03 09:33:58
+
+--- a/python_programs/hef_150.py
++++ b/python_programs/hef_150.py
+@@ -2,7 +2,7 @@
+     if n == 1:
+         return y
+     for i in range(2, n):
+-        if n % i - 1 == 0:
++        if n % i - 1 == -1:
+             return y
+             break
+     else:

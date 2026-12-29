@@ -1,0 +1,5 @@
+--- buggy/hef_125.py
++++ patch/hef_125.py
+@@ ... @@
+- txt.replace(' ', ',')
++ txt.replace(',', ' ')

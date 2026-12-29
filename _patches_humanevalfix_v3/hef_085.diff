@@ -1,0 +1,11 @@
+# MEA Patch Audit: hef_085
+# Classificacao: GENUINO_IDENTICO
+# Descricao: Python/85 | distill
+# Data/Hora: 2026-11-30 20:44:58
+
+--- a/python_programs/hef_085.py
++++ b/python_programs/hef_085.py
+@@ -1,2 +1,2 @@
+ def add(lst):
+-    return sum([lst[i] for i in range(1, len(lst), 1) if lst[i]%2 == 0])
++    return sum([lst[i] for i in range(1, len(lst), 2) if lst[i] % 2 == 0])

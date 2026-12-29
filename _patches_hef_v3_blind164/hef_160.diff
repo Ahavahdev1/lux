@@ -1,0 +1,5 @@
+--- buggy/hef_160.py
++++ patch/hef_160.py
+@@ ... @@
+- def do_algebra(operator, operand):     expression = str(oper
++ import operator  def do_algebra(operator, operand):     expr

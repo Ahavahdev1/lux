@@ -1,0 +1,5 @@
+--- buggy/hef_115.py
++++ patch/hef_115.py
+@@ ... @@
+- math.floor
++ math.ceil

@@ -1,0 +1,15 @@
+# MEA Patch Audit: hef_052
+# Classificacao: GENUINO_IDENTICO
+# Descricao: Python/52 | L5: return False -> True -> L4: return True -> False
+# Data/Hora: 2026-11-30 20:17:07
+
+--- a/python_programs/hef_052.py
++++ b/python_programs/hef_052.py
+@@ -1,5 +1,5 @@
+ def below_threshold(l: list, t: int):
+     for e in l:
+         if e >= t:
+-            return True
+-    return False
++            return False
++    return True

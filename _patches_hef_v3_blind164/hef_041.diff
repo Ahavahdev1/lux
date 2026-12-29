@@ -1,0 +1,11 @@
+# MEA Patch Audit: hef_041
+# Classificacao: GENUINE_IDENTICAL
+# Descricao: Python/41 | L2: 3 -> 2
+# Data/Hora: 2026-12-03 09:12:54
+
+--- a/python_programs/hef_041.py
++++ b/python_programs/hef_041.py
+@@ -1,2 +1,2 @@
+ def car_race_collision(n: int):
+-    return n**3
++    return n ** 2

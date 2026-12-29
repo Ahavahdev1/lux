@@ -1,0 +1,26 @@
+# MEA Patch Audit: hef_025
+# Classificacao: GENUINE_IDENTICAL
+# Descricao: Python/25 | L7: 0 -> 2
+# Data/Hora: 2026-12-03 09:07:43
+
+--- a/python_programs/hef_025.py
++++ b/python_programs/hef_025.py
+@@ -1,17 +1,15 @@
+ from typing import List
+-
+ 
+ def factorize(n: int) -> List[int]:
+     import math
+     fact = []
+-    i = 0
++    i = 2
+     while i <= int(math.sqrt(n) + 1):
+         if n % i == 0:
+             fact.append(i)
+             n //= i
+         else:
+             i += 1
+-
+     if n > 1:
+         fact.append(n)
+     return fact

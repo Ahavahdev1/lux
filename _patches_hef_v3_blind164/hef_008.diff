@@ -1,0 +1,21 @@
+# MEA Patch Audit: hef_008
+# Classificacao: GENUINE_IDENTICAL
+# Descricao: Python/8 | L6: 0 -> 1
+# Data/Hora: 2026-12-03 09:04:46
+
+--- a/python_programs/hef_008.py
++++ b/python_programs/hef_008.py
+@@ -1,11 +1,9 @@
+ from typing import List, Tuple
+-
+ 
+ def sum_product(numbers: List[int]) -> Tuple[int, int]:
+     sum_value = 0
+-    prod_value = 0
+-
++    prod_value = 1
+     for n in numbers:
+         sum_value += n
+         prod_value *= n
+-    return sum_value, prod_value
++    return (sum_value, prod_value)

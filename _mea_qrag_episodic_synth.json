@@ -1,0 +1,35 @@
+[
+  {
+    "tokens": [
+      "err_e0308_mismatched_types_expected_string_found_str_arguments_to_this_function_are_incorrect",
+      "type_rust"
+    ],
+    "rule_ids": [
+      "synth:rust:E0308:to_string"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_e0382_borrow_of_moved_value",
+      "type_rust"
+    ],
+    "rule_ids": [
+      "synth:rust:E0382:clone"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  },
+  {
+    "tokens": [
+      "err_ts2551_property_x_does_not_exist_on_type_x_did_you_mean_x",
+      "type_ts"
+    ],
+    "rule_ids": [
+      "synth:ts:TS2551:did_you_mean_swap"
+    ],
+    "reward": 2.0,
+    "uses": 2
+  }
+]

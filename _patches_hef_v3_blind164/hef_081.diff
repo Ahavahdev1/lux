@@ -1,0 +1,5 @@
+--- buggy/hef_081.py
++++ patch/hef_081.py
+@@ ... @@
+- letter_grade.append('E+')
++ letter_grade.append('E')

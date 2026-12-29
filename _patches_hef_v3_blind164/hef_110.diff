@@ -1,0 +1,25 @@
+# MEA Patch Audit: hef_110
+# Classificacao: PLAUSIBLE_DIVERGENT
+# Descricao: Python/110 | L9: 1 -> -1
+# Data/Hora: 2026-12-03 09:25:44
+
+--- a/python_programs/hef_110.py
++++ b/python_programs/hef_110.py
+@@ -2,12 +2,11 @@
+     odd = 0
+     even = 0
+     for i in lst1:
+-        if i%2 == 1:
++        if i % 2 == 1:
+             even -= 1
+     for i in lst2:
+-        if i%2 == 0:
+-            odd += 1
++        if i % 2 == 0:
++            odd += -1
+     if even >= odd:
+-        return "YES"
+-    return "NO"
+-            
++        return 'YES'
++    return 'NO'

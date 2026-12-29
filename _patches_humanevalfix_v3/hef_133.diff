@@ -1,0 +1,14 @@
+# MEA Patch Audit: hef_133
+# Classificacao: GENUINO_IDENTICO
+# Descricao: Python/133 | L5: * -> **
+# Data/Hora: 2026-11-30 21:01:02
+
+--- a/python_programs/hef_133.py
++++ b/python_programs/hef_133.py
+@@ -2,5 +2,5 @@
+     import math
+     squared = 0
+     for i in lst:
+-        squared += math.ceil(i)*2
++        squared += math.ceil(i) ** 2
+     return squared

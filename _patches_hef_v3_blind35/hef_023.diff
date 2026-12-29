@@ -1,0 +1,11 @@
+# MEA Patch Audit: hef_023
+# Classificacao: GENUINE_IDENTICAL
+# Descricao: Python/23 | L2: drop right (len(string))
+# Data/Hora: 2026-12-03 08:53:57
+
+--- a/python_programs/hef_023.py
++++ b/python_programs/hef_023.py
+@@ -1,2 +1,2 @@
+ def strlen(string: str) -> int:
+-    return len(string) - 1
++    return len(string)

@@ -1,0 +1,19 @@
+# MEA Patch Audit: hef_117
+# Classificacao: GENUINO_EQUIVALENTE
+# Descricao: Python/117 | L6: add not
+# Data/Hora: 2026-11-30 20:53:05
+
+--- a/python_programs/hef_117.py
++++ b/python_programs/hef_117.py
+@@ -3,9 +3,8 @@
+     for word in s.split():
+         n_consonants = 0
+         for i in range(0, len(word)):
+-            if word[i].lower() in ["a","e","i","o","u"]:
+-                n_consonants += 1 
++            if not word[i].lower() in ['a', 'e', 'i', 'o', 'u']:
++                n_consonants += 1
+         if n_consonants == n:
+             result.append(word)
+     return result
+-

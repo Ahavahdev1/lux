@@ -1,0 +1,17 @@
+# MEA Patch Audit: hef_037
+# Classificacao: PLAUSIBLE_DIVERGENT
+# Descricao: Python/37 | L4: .sort() -> .copy() -> L2: wrap sorted(..)
+# Data/Hora: 2026-12-03 09:09:44
+
+--- a/python_programs/hef_037.py
++++ b/python_programs/hef_037.py
+@@ -1,7 +1,7 @@
+ def sort_even(l: list):
+-    evens = l[::2]
++    evens = sorted(l[::2])
+     odds = l[1::2]
+-    odds.sort()
++    odds.copy()
+     ans = []
+     for e, o in zip(evens, odds):
+         ans.extend([e, o])

@@ -1,0 +1,33 @@
+# MEA Patch Audit: depth_first_search
+# Classificacao: GENUINE_IDENTICAL
+# Descricao: L7: orelse nodesvisited.add(node)
+# Data/Hora: 2026-12-02 13:13:07
+
+--- a/python_programs/depth_first_search.py
++++ b/python_programs/depth_first_search.py
+@@ -7,22 +7,7 @@
+         elif node is goalnode:
+             return True
+         else:
+-            return any(
+-                search_from(nextnode) for nextnode in node.successors
+-            )
+-
++            nodesvisited.add(node)
++            return any((search_from(nextnode) for nextnode in node.successors))
+     return search_from(startnode)
+-
+-
+-
+-"""
+-Depth-first Search
+-
+-
+-Input:
+-    startnode: A digraph node
+-    goalnode: A digraph node
+-
+-Output:
+-    Whether goalnode is reachable from startnode
+-"""
++'\nDepth-first Search\n\n\nInput:\n    startnode: A digraph node\n    goalnode: A digraph node\n\nOutput:\n    Whether goalnode is reachable from startnode\n'

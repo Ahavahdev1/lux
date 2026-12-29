@@ -1,0 +1,11 @@
+# MEA Patch Audit: hef_088
+# Classificacao: PLAUSIBLE_DIVERGENT
+# Descricao: Python/88 | L2: 0 -> 1
+# Data/Hora: 2026-12-03 09:22:03
+
+--- a/python_programs/hef_088.py
++++ b/python_programs/hef_088.py
+@@ -1,2 +1,2 @@
+ def sort_array(array):
+-    return [] if len(array) == 0 else sorted(array, reverse= (array[0]+array[-1]) % 2 != 0) 
++    return [] if len(array) == 0 else sorted(array, reverse=(array[0] + array[-1]) % 2 != 1)

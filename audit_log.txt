@@ -1,0 +1,141 @@
+====================================================================================================
+1. AUDITORIA DO CACHE Q-RAG
+====================================================================================================
+[+] Cache ativo encontrado: _mea_qrag_repair_cache_v2 | arquivos=['arrays.npz', 'meta_regras.json', 'vault_index.pkl']
+    meta_regras.json -> chaves/itens: ['regras', 'insercoes', 'total']
+      * regras: {"var:swap": 503, "bin:Add->Mod": 27, "bin:Mult->Mod": 21, "cmp:In->Eq": 20, "bin:Sub->Mod": 19, "bool:And->Or": 18, "bin:Mult->Add": 15, "bin:Mod->Add": 15, "bin:Div->Add": 14, "bool:Or->And": 14, "bin:Sub->Add": 13, "c
+      * insercoes: 0
+      * total: 1031
+    vault_index.pkl -> tipo=dict | strings extraídas=2289
+    Entradas com ||RULE=...||: 1104
+    Top 15 RULEs no vault: [('var:swap', 503), ('bin:Add->Mod', 27), ('bin:Mult->Mod', 21), ('cmp:In->Eq', 20), ('bin:Sub->Mod', 19), ('bool:And->Or', 18), ('bin:Mod->Add', 15), ('bin:Mult->Add', 15), ('bool:Or->And', 14), ('bin:Div->Add', 14), ('bin:Sub->Add', 13), ('cmp:GtE->Eq', 12), ('cmp:Gt->Eq', 12), ('bin:Div->Mod', 12), ('cmp:Is->Eq', 11)]
+    [OK] Nenhum nome de arquivo do QuixBugs encontrado nas strings do vault.
+    Amostra de 5 entradas do vault:
+      - ast_call ast_bin ast_cmp err_value_misuse ||RULE=contrast:value misuse:Python_163||
+      - ast_call err_function_misuse ||RULE=contrast:function misuse:Python_162||
+      - ast_call ast_for_loop ast_if_branch ast_cmp err_missing_logic ||RULE=contrast:missing logic:Python_161||
+      - ast_call ast_for_loop ast_bin err_excess_logic ||RULE=contrast:excess logic:Python_160||
+      - ast_bin ast_if_branch ast_cmp err_excess_logic ||RULE=contrast:excess logic:Python_159||
+
+====================================================================================================
+2. EXECUÇÃO REAL ORIGINAL (COM Q-RAG)
+====================================================================================================
+🧠 [Q-RAG 1M] Snapshot carregado com sucesso de `_mea_qrag_repair_cache_v2`.
+==========================================================================================================================
+🚀 BENCHMARK QUIXBUGS OFICIAL UNIFICADO — 100% ZERO-LLM (40 CASOS)
+==========================================================================================================================
+[01/40] [bitcount                 ] ✅ QUBO_1P    | 11358.2 ms | Ann:  3 | QRAG: 4.4ms | [TIMEOUT       ] `L5: ^ -> &=`
+[02/40] [breadth_first_search     ] ✅ QUBO_1P    |  3647.8 ms | Ann:  6 | QRAG: 1.7ms | [RUNTIME_EXC   ] `L11: while True -> while queue`
+[03/40] [bucketsort               ] ✅ QUBO_1P    |  3607.8 ms | Ann:  6 | QRAG: 2.4ms | [STRUCT_NESTING] `L7: var 'arr' -> 'counts'`
+[04/40] [depth_first_search       ] ✅ QUBO_1P    |  3936.5 ms | Ann:  1 | QRAG: 2.2ms | [RUNTIME_EXC   ] `L5: orelse nodesvisited.add(node)`
+[05/40] [detect_cycle             ] ✅ CRASH      |  2531.3 ms | Ann:  0 | QRAG: ---  | [RUNTIME_EXC   ] `Crash AST`
+[06/40] [find_first_in_sorted     ] ✅ QUBO_1P    | 21837.7 ms | Ann:  8 | QRAG: 3.4ms | [RUNTIME_EXC   ] `L5: <= -> <`
+[07/40] [find_in_sorted           ] ✅ QUBO_1P    | 24223.0 ms | Ann: 49 | QRAG: 3.9ms | [RUNTIME_EXC   ] `L9: binsearch(..mid+1..)`
+[08/40] [flatten                  ] ✅ QUBO_1P    |  4442.1 ms | Ann:  5 | QRAG:10.2ms | [ASSERT_OTHER  ] `L7: yield flatten(x) -> yield x`
+[09/40] [gcd                      ] ✅ QUBO_1P    |  6358.9 ms | Ann:  9 | QRAG: 4.6ms | [RUNTIME_EXC   ] `L5: gcd(swap args 0,1)`
+[10/40] [get_factors              ] ✅ QUBO_1P    |  4623.1 ms | Ann:  7 | QRAG: 6.5ms | [STRUCT_NESTING] `L10: return [] -> [n]`
+[11/40] [hanoi                    ] ✅ QUBO_1P    |  5208.6 ms | Ann:  2 | QRAG:10.6ms | [ASSERT_OTHER  ] `L6: var 'helper' -> 'end'`
+[12/40] [is_valid_parenthesization] ✅ QUBO_1P    |  4415.7 ms | Ann:  3 | QRAG: 7.1ms | [BOOL_FLIP     ] `L12: return depth == 0`
+[13/40] [kheapsort                ] ✅ QUBO_1P    |  4598.6 ms | Ann:  7 | QRAG: 1.4ms | [STRUCT_NESTING] `L7: arr -> arr[k:]`
+[14/40] [knapsack                 ] ✅ QUBO_1P    | 21772.0 ms | Ann: 39 | QRAG: 8.9ms | [ASSERT_OTHER  ] `L12: < -> <=`
+[15/40] [kth                      ] ✅ QUBO_1P    | 13798.0 ms | Ann: 51 | QRAG: 3.5ms | [RUNTIME_EXC   ] `L12: kth(..k-num_lessoreq..)`
+[16/40] [lcs_length               ] ✅ QUBO_1P    |  4762.6 ms | Ann: 15 | QRAG: 4.4ms | [OFF_BY_ONE    ] `L9: idx[1] j+1`
+[17/40] [levenshtein              ] ❌ FALHA      | 188579.4 ms | Ann:169 | QRAG: 9.3ms | [ASSERT_OTHER  ] Fit:5/6 (84%)
+[18/40] [lis                      ] ✅ QUBO_1P    |  7623.9 ms | Ann: 35 | QRAG:10.7ms | [OFF_BY_ONE    ] `L14: longest = max(longest, ..)`
+[19/40] [longest_common_subsequence] ✅ QUBO_1P    | 31722.6 ms | Ann: 18 | QRAG: 6.7ms | [TIMEOUT       ] `L6: longest_common_subsequence(..b[1:]..)`
+[20/40] [max_sublist_sum          ] ✅ QUBO_1P    |  4334.2 ms | Ann:  9 | QRAG: 4.3ms | [OFF_BY_ONE    ] `L7: max_ending_here = max(0, ..)`
+[21/40] [mergesort                ] ✅ QUBO_1P    | 27819.5 ms | Ann: 36 | QRAG: 2.4ms | [RUNTIME_EXC   ] `L17: == 0 -> <= 1`
+[22/40] [minimum_spanning_tree    ] ✅ QUBO_1P    |  6215.1 ms | Ann:  4 | QRAG: 8.7ms | [ASSERT_OTHER  ] `L11: var 'v' -> 'u'`
+[23/40] [next_palindrome          ] ✅ QUBO_1P    |  4319.1 ms | Ann:  3 | QRAG: 3.6ms | [STRUCT_NESTING] `L15: len(digit_list) - 1`
+[24/40] [next_permutation         ] ✅ QUBO_1P    |  7219.9 ms | Ann: 36 | QRAG:12.9ms | [ORDER_MISMATCH] `L6: add 'not'`
+[25/40] [pascal                   ] ❌ FALHA      | 63232.0 ms | Ann:205 | QRAG: 7.5ms | [ASSERT_OTHER  ] Fit:2/5 (48%)
+[26/40] [possible_change          ] ❌ FALHA      | 51219.8 ms | Ann: 77 | QRAG: 6.7ms | [RUNTIME_EXC   ] Fit:3/10 (43%)
+[27/40] [powerset                 ] ✅ QUBO_1P    |  5570.9 ms | Ann:  7 | QRAG: 3.2ms | [STRUCT_NESTING] `L6: return rest_subsets + expr`
+[28/40] [quicksort                ] ✅ QUBO_1P    |  5223.5 ms | Ann: 10 | QRAG:10.0ms | [ASSERT_OTHER  ] `L6: < -> <=`
+[29/40] [reverse_linked_list      ] ✅ QUBO_1P    |  4594.2 ms | Ann:  8 | QRAG: 3.0ms | [ASSERT_OTHER  ] `L6: insert prevnode = node`
+[30/40] [rpn_eval                 ] ✅ QUBO_MULTI |  4435.1 ms | Ann:  4 | QRAG: 8.2ms | [ASSERT_OTHER  ] `L6: swap operands+L8: swap operands`
+[31/40] [shortest_path_length     ] ✅ QUBO_GEN2  | 26272.2 ms | Ann: 89 | QRAG: 8.2ms | [ASSERT_OTHER  ] `L20: min(..distance + arg..) -> L15: var 'nextnode' -> 'startnode'`
+[32/40] [shortest_path_lengths    ] ✅ QUBO_1P    | 17269.9 ms | Ann: 56 | QRAG:13.1ms | [ASSERT_OTHER  ] `L13: swap tuple idx`
+[33/40] [shortest_paths           ] ❌ FALHA      |  6234.8 ms | Ann: 39 | QRAG:12.2ms | [ASSERT_OTHER  ] Fit:0/3 (0%)
+[34/40] [shunting_yard            ] ❌ FALHA      |  7521.7 ms | Ann: 74 | QRAG: 3.1ms | [STRUCT_NESTING] Fit:2/6 (56%)
+[35/40] [sieve                    ] ✅ QUBO_1P    |  4357.0 ms | Ann:  2 | QRAG: 3.8ms | [STRUCT_NESTING] `L4: any -> all`
+[36/40] [sqrt                     ] ✅ QUBO_1P    | 16471.1 ms | Ann:  6 | QRAG: 6.0ms | [TIMEOUT       ] `L4: approx -> approx**2`
+[37/40] [subsequences             ] ✅ QUBO_1P    |  6310.1 ms | Ann: 23 | QRAG: 5.7ms | [STRUCT_NESTING] `L3: return [] -> [[]]`
+[38/40] [to_base                  ] ✅ QUBO_1P    |  5071.1 ms | Ann:  8 | QRAG: 2.3ms | [ORDER_MISMATCH] `L9: swap operands`
+[39/40] [topological_ordering     ] ✅ QUBO_1P    |  8799.0 ms | Ann: 15 | QRAG: 2.5ms | [STRUCT_NESTING] `L6: .outgoing_nodes -> .incoming_nodes`
+[40/40] [wrap                     ] ✅ QUBO_1P    |  4960.2 ms | Ann:  8 | QRAG: 6.2ms | [ASSERT_OTHER  ] `L3: post-loop lines.append(text)`
+
+==========================================================================================================================
+🏆 PLACAR FINAL CONSOLIDADO — QUIXBUGS 100% ZERO-LLM (40 CASOS)
+==========================================================================================================================
+🎯 Taxa de Resolução Oficial : 35/40 (87.5%) ZERO-LLM!
+   ├── 🔧 Crash AST           : 1
+   ├── ⚡ QUBO 1-Passo        : 32
+   ├── 🧬 QUBO Multi-Passos   : 1
+   └── 🔥 QUBO Geração 2 (Beam): 1
+❌ Casos Não Resolvidos       : 5
+⚡ Total de Anneals Utilizados : 1152
+🧠 Latência Média Q-RAG 1M    : 6.04 ms
+==========================================================================================================================
+
+[+] Diffs capturados (35): C:\MEA_Soberano_Clean\_baseline_patches
+
+====================================================================================================
+3. ABLAÇÃO EM MEMÓRIA (SEM Q-RAG — MESMO CÓDIGO)
+====================================================================================================
+==========================================================================================================================
+🚀 BENCHMARK QUIXBUGS OFICIAL UNIFICADO — 100% ZERO-LLM (40 CASOS)
+==========================================================================================================================
+[01/40] [bitcount                 ] ✅ QUBO_1P    |  8495.4 ms | Ann:  1 | QRAG: ---  | [TIMEOUT       ] `L5: ^ -> &=`
+[02/40] [breadth_first_search     ] ✅ QUBO_1P    |  3804.6 ms | Ann:  1 | QRAG: ---  | [RUNTIME_EXC   ] `L11: while True -> while queue`
+[03/40] [bucketsort               ] ✅ QUBO_1P    |  4444.3 ms | Ann:  5 | QRAG: ---  | [STRUCT_NESTING] `L7: enumerate(arr) -> enumerate(counts)`
+[04/40] [depth_first_search       ] ✅ QUBO_1P    |  4270.7 ms | Ann:  1 | QRAG: ---  | [RUNTIME_EXC   ] `L5: orelse nodesvisited.add(node)`
+[05/40] [detect_cycle             ] ✅ CRASH      |  2962.8 ms | Ann:  0 | QRAG: ---  | [RUNTIME_EXC   ] `Crash AST`
+[06/40] [find_first_in_sorted     ] ✅ QUBO_1P    | 16852.3 ms | Ann:  6 | QRAG: ---  | [RUNTIME_EXC   ] `L5: <= -> <`
+[07/40] [find_in_sorted           ] ✅ QUBO_1P    | 19128.5 ms | Ann: 36 | QRAG: ---  | [RUNTIME_EXC   ] `L9: binsearch(..mid+1..)`
+[08/40] [flatten                  ] ✅ QUBO_1P    |  4021.4 ms | Ann:  1 | QRAG: ---  | [ASSERT_OTHER  ] `L7: yield flatten(x) -> yield x`
+[09/40] [gcd                      ] ✅ QUBO_1P    |  4953.9 ms | Ann:  2 | QRAG: ---  | [RUNTIME_EXC   ] `L5: gcd(swap args 0,1)`
+[10/40] [get_factors              ] ✅ QUBO_1P    |  4387.4 ms | Ann:  5 | QRAG: ---  | [STRUCT_NESTING] `L10: return [] -> [n]`
+[11/40] [hanoi                    ] ✅ QUBO_1P    | 11274.6 ms | Ann: 18 | QRAG: ---  | [ASSERT_OTHER  ] `L6: var 'helper' -> 'end'`
+[12/40] [is_valid_parenthesization] ✅ QUBO_1P    |  4045.2 ms | Ann:  2 | QRAG: ---  | [BOOL_FLIP     ] `L12: return depth == 0`
+[13/40] [kheapsort                ] ✅ QUBO_1P    |  3982.9 ms | Ann:  2 | QRAG: ---  | [STRUCT_NESTING] `L7: arr -> arr[k:]`
+[14/40] [knapsack                 ] ✅ QUBO_1P    | 10457.9 ms | Ann: 14 | QRAG: ---  | [ASSERT_OTHER  ] `L12: < -> <=`
+[15/40] [kth                      ] ✅ QUBO_1P    | 12958.0 ms | Ann: 42 | QRAG: ---  | [RUNTIME_EXC   ] `L12: kth(..k-num_lessoreq..)`
+[16/40] [lcs_length               ] ✅ QUBO_1P    |  4191.7 ms | Ann:  4 | QRAG: ---  | [OFF_BY_ONE    ] `L9: idx[1] j-1`
+[17/40] [levenshtein              ] ✅ QUBO_GEN2  | 80091.1 ms | Ann: 53 | QRAG: ---  | [ASSERT_OTHER  ] `L6: 1 -> 0+L12: levenshtein(..target[1:]..) -> L7: levenshtein(swap args 0,1)`
+[18/40] [lis                      ] ✅ QUBO_1P    |  5121.4 ms | Ann: 11 | QRAG: ---  | [OFF_BY_ONE    ] `L14: longest = max(longest, ..)`
+[19/40] [longest_common_subsequence] ✅ QUBO_1P    | 18955.4 ms | Ann:  9 | QRAG: ---  | [TIMEOUT       ] `L6: longest_common_subsequence(..b[1:]..)`
+[20/40] [max_sublist_sum          ] ✅ QUBO_1P    |  4187.4 ms | Ann:  2 | QRAG: ---  | [OFF_BY_ONE    ] `L7: max_ending_here = max(0, ..)`
+[21/40] [mergesort                ] ✅ QUBO_1P    | 13733.7 ms | Ann: 24 | QRAG: ---  | [RUNTIME_EXC   ] `L17: == 0 -> <= 1`
+[22/40] [minimum_spanning_tree    ] ✅ QUBO_1P    |  5862.9 ms | Ann:  1 | QRAG: ---  | [ASSERT_OTHER  ] `L11: var 'v' -> 'u'`
+[23/40] [next_palindrome          ] ✅ QUBO_1P    |  4261.9 ms | Ann:  1 | QRAG: ---  | [STRUCT_NESTING] `L15: len(digit_list) - 1`
+[24/40] [next_permutation         ] ✅ QUBO_1P    |  4343.6 ms | Ann:  1 | QRAG: ---  | [ORDER_MISMATCH] `L6: add 'not'`
+[25/40] [pascal                   ] ✅ QUBO_1P    | 16877.1 ms | Ann: 64 | QRAG: ---  | [ASSERT_OTHER  ] `L6: range(..r+1..)`
+[26/40] [possible_change          ] ❌ FALHA      | 41519.8 ms | Ann: 63 | QRAG: ---  | [RUNTIME_EXC   ] Fit:3/10 (43%)
+[27/40] [powerset                 ] ✅ QUBO_1P    |  4473.7 ms | Ann:  8 | QRAG: ---  | [STRUCT_NESTING] `L6: return rest_subsets + expr`
+[28/40] [quicksort                ] ✅ QUBO_1P    |  4593.8 ms | Ann:  3 | QRAG: ---  | [ASSERT_OTHER  ] `L6: < -> <=`
+[29/40] [reverse_linked_list      ] ✅ QUBO_1P    |  4162.7 ms | Ann:  2 | QRAG: ---  | [ASSERT_OTHER  ] `L6: insert prevnode = node`
+[30/40] [rpn_eval                 ] ✅ QUBO_MULTI |  5295.2 ms | Ann: 17 | QRAG: ---  | [ASSERT_OTHER  ] `L6: swap operands+L8: swap operands`
+[31/40] [shortest_path_length     ] ✅ QUBO_GEN2  | 30274.8 ms | Ann:109 | QRAG: ---  | [ASSERT_OTHER  ] `L20: min(..distance + arg..) -> L15: var 'nextnode' -> 'node'`
+[32/40] [shortest_path_lengths    ] ✅ QUBO_1P    | 14312.3 ms | Ann: 45 | QRAG: ---  | [ASSERT_OTHER  ] `L13: swap tuple idx`
+[33/40] [shortest_paths           ] ❌ FALHA      |  5662.2 ms | Ann: 39 | QRAG: ---  | [ASSERT_OTHER  ] Fit:0/3 (0%)
+[34/40] [shunting_yard            ] ❌ FALHA      |  4873.7 ms | Ann: 39 | QRAG: ---  | [STRUCT_NESTING] Fit:2/6 (56%)
+[35/40] [sieve                    ] ✅ QUBO_1P    |  4428.7 ms | Ann:  1 | QRAG: ---  | [STRUCT_NESTING] `L4: any -> all`
+[36/40] [sqrt                     ] ✅ QUBO_1P    |  8536.7 ms | Ann:  1 | QRAG: ---  | [TIMEOUT       ] `L4: approx -> approx**2`
+[37/40] [subsequences             ] ✅ QUBO_1P    |  4397.7 ms | Ann:  1 | QRAG: ---  | [STRUCT_NESTING] `L3: return [] -> [[]]`
+[38/40] [to_base                  ] ✅ QUBO_1P    |  4506.2 ms | Ann:  5 | QRAG: ---  | [ORDER_MISMATCH] `L9: swap operands`
+[39/40] [topological_ordering     ] ✅ QUBO_1P    |  6159.0 ms | Ann:  6 | QRAG: ---  | [STRUCT_NESTING] `L6: .outgoing_nodes -> .incoming_nodes`
+[40/40] [wrap                     ] ✅ QUBO_1P    |  4377.7 ms | Ann:  1 | QRAG: ---  | [ASSERT_OTHER  ] `L3: post-loop lines.append(text)`
+
+==========================================================================================================================
+🏆 PLACAR FINAL CONSOLIDADO — QUIXBUGS 100% ZERO-LLM (40 CASOS)
+==========================================================================================================================
+🎯 Taxa de Resolução Oficial : 37/40 (92.5%) ZERO-LLM!
+   ├── 🔧 Crash AST           : 1
+   ├── ⚡ QUBO 1-Passo        : 33
+   ├── 🧬 QUBO Multi-Passos   : 1
+   └── 🔥 QUBO Geração 2 (Beam): 2
+❌ Casos Não Resolvidos       : 3
+⚡ Total de Anneals Utilizados : 646
+🧠 Latência Média Q-RAG 1M    : 0.0 ms
+==========================================================================================================================

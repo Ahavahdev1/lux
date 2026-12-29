@@ -1,0 +1,11 @@
+# MEA Patch Audit: hef_045
+# Classificacao: PLAUSIBLE_DIVERGENT
+# Descricao: Python/45 | L2: 0.5 -> 2
+# Data/Hora: 2026-12-03 09:13:21
+
+--- a/python_programs/hef_045.py
++++ b/python_programs/hef_045.py
+@@ -1,2 +1,2 @@
+ def triangle_area(a, h):
+-    return a * h / 0.5
++    return a * h / 2

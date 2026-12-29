@@ -1,0 +1,11 @@
+# MEA Patch Audit: hef_002
+# Classificacao: GENUINE_IDENTICAL
+# Descricao: Python/2 | L2: drop right (number % 1.0)
+# Data/Hora: 2026-11-30 20:05:05
+
+--- a/python_programs/hef_002.py
++++ b/python_programs/hef_002.py
+@@ -1,2 +1,2 @@
+ def truncate_number(number: float) -> float:
+-    return number % 1.0 + 1.0
++    return number % 1.0

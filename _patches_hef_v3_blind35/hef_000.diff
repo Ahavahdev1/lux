@@ -1,0 +1,21 @@
+# MEA Patch Audit: hef_000
+# Classificacao: GENUINE_IDENTICAL
+# Descricao: Python/0 | L8: wrap abs(..)
+# Data/Hora: 2026-12-03 08:50:46
+
+--- a/python_programs/hef_000.py
++++ b/python_programs/hef_000.py
+@@ -1,12 +1,10 @@
+ from typing import List
+-
+ 
+ def has_close_elements(numbers: List[float], threshold: float) -> bool:
+     for idx, elem in enumerate(numbers):
+         for idx2, elem2 in enumerate(numbers):
+             if idx != idx2:
+-                distance = elem - elem2
++                distance = abs(elem - elem2)
+                 if distance < threshold:
+                     return True
+-
+     return False

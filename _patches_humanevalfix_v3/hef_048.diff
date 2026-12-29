@@ -1,0 +1,14 @@
+# MEA Patch Audit: hef_048
+# Classificacao: GENUINO_IDENTICO
+# Descricao: Python/48 | L3: len(..) - 1
+# Data/Hora: 2026-11-30 20:16:14
+
+--- a/python_programs/hef_048.py
++++ b/python_programs/hef_048.py
+@@ -1,5 +1,5 @@
+ def is_palindrome(text: str):
+     for i in range(len(text)):
+-        if text[i] != text[len(text) - i]:
++        if text[i] != text[len(text) - 1 - i]:
+             return False
+     return True

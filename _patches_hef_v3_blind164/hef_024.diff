@@ -1,0 +1,5 @@
+--- buggy/hef_024.py
++++ patch/hef_024.py
+@@ ... @@
+-         if n - i == 0:
++         if n % i == 0:

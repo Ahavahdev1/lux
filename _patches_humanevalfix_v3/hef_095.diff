@@ -1,0 +1,39 @@
+# MEA Patch Audit: hef_095
+# Classificacao: GENUINO_IDENTICO
+# Descricao: Python/95 | L18: and -> or
+# Data/Hora: 2026-11-30 20:47:34
+
+--- a/python_programs/hef_095.py
++++ b/python_programs/hef_095.py
+@@ -2,22 +2,21 @@
+     if len(dict.keys()) == 0:
+         return False
+     else:
+-        state = "start"
++        state = 'start'
+         for key in dict.keys():
+-
+             if isinstance(key, str) == False:
+-                state = "mixed"
++                state = 'mixed'
+                 break
+-            if state == "start":
++            if state == 'start':
+                 if key.isupper():
+-                    state = "upper"
++                    state = 'upper'
+                 elif key.islower():
+-                    state = "lower"
++                    state = 'lower'
+                 else:
+                     break
+-            elif (state == "upper" and not key.isupper()) and (state == "lower" and not key.islower()):
+-                    state = "mixed"
+-                    break
++            elif state == 'upper' and (not key.isupper()) or (state == 'lower' and (not key.islower())):
++                state = 'mixed'
++                break
+             else:
+                 break
+-        return state == "upper" or state == "lower" 
++        return state == 'upper' or state == 'lower'

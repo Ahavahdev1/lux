@@ -1,0 +1,21 @@
+# MEA Patch Audit: hef_146
+# Classificacao: PLAUSIBLE_DIVERGENT
+# Descricao: Python/146 | L6: 2 -> 10
+# Data/Hora: 2026-12-03 09:33:21
+
+--- a/python_programs/hef_146.py
++++ b/python_programs/hef_146.py
+@@ -1,11 +1,9 @@
+ def specialFilter(nums):
+-    
+     count = 0
+     for num in nums:
+         if num > 10:
+-            odd_digits = (1, 2, 3, 5, 7, 9)
++            odd_digits = (1, 10, 3, 5, 7, 9)
+             number_as_string = str(num)
+             if int(number_as_string[0]) in odd_digits and int(number_as_string[-1]) in odd_digits:
+                 count += 1
+-        
+-    return count 
++    return count

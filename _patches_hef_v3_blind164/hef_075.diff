@@ -1,0 +1,5 @@
+--- buggy/hef_075.py
++++ patch/hef_075.py
+@@ ... @@
+- def is_multiply_prime(a):      def is_prime(n):         for 
++ def is_multiply_prime(a):      def is_prime(n):         for 

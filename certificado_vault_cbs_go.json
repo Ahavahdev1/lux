@@ -1,0 +1,17 @@
+{
+  "projeto": "VAULT-CBS (COBOL -> Go)",
+  "motor": "MEA v9 (Zero-LLM) + CobolToGoMotorMEA",
+  "data": "2026-12-26T10:25:33.233615",
+  "modulos_core_go": 24,
+  "copybooks": 18,
+  "suites_aprovadas": "30/30",
+  "testes_aprovados": "612/612",
+  "tempo_execucao_suites_s": 46.55,
+  "hardcodes_de_modulo_restantes": 0,
+  "artefatos": {
+    "pacote_go_unificado": "scripts_gerados/vault_cbs_pkg/",
+    "licoes_episodicas_cobol_go": "_mea_qrag_cobol_go_v1.json",
+    "webdoc_licoes": "meu_cofre_mea/webDoc/cobol_go_licoes_vault_cbs.txt",
+    "chat_v9": "Chat_MEA_v9.py"
+  }
+}

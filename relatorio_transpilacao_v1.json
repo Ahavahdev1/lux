@@ -1,0 +1,128 @@
+[
+  {
+    "module": "ACCTMGMT",
+    "status": "ok",
+    "time": 0.6655685000005178
+  },
+  {
+    "module": "ACHRECV0",
+    "status": "ok",
+    "time": 0.7171086999987892
+  },
+  {
+    "module": "APYCALC0",
+    "status": "ok",
+    "time": 0.7058727999974508
+  },
+  {
+    "module": "AUDTLOG0",
+    "status": "ok",
+    "time": 0.7105671999997867
+  },
+  {
+    "module": "BSACTRO",
+    "status": "ok",
+    "time": 0.7040930000002845
+  },
+  {
+    "module": "CIFMGMT",
+    "status": "ok",
+    "time": 0.7539054000008036
+  },
+  {
+    "module": "CTRFIL0",
+    "status": "ok",
+    "time": 0.7132635000016307
+  },
+  {
+    "module": "DATEUTIL",
+    "status": "fail",
+    "time": 0.4750364999999874,
+    "err": "# command-line-arguments"
+  },
+  {
+    "module": "DISPMGT0",
+    "status": "ok",
+    "time": 0.615676599998551
+  },
+  {
+    "module": "DORMANT0",
+    "status": "ok",
+    "time": 0.7412278000010701
+  },
+  {
+    "module": "EODPROC0",
+    "status": "ok",
+    "time": 0.7212878999998793
+  },
+  {
+    "module": "EOMPROC0",
+    "status": "ok",
+    "time": 0.7446754000011424
+  },
+  {
+    "module": "FEECALC0",
+    "status": "ok",
+    "time": 0.6787219000034383
+  },
+  {
+    "module": "FILEIO0",
+    "status": "ok",
+    "time": 0.7235747999984596
+  },
+  {
+    "module": "GLPOST0",
+    "status": "ok",
+    "time": 0.7161243000009563
+  },
+  {
+    "module": "HELLO",
+    "status": "ok",
+    "time": 0.7692231000000902
+  },
+  {
+    "module": "HOLDCALC0",
+    "status": "ok",
+    "time": 0.7045963999989908
+  },
+  {
+    "module": "INTCALC0",
+    "status": "ok",
+    "time": 0.6781690000025264
+  },
+  {
+    "module": "LOANPMT0",
+    "status": "ok",
+    "time": 0.6693239000014728
+  },
+  {
+    "module": "ODMGMT0",
+    "status": "ok",
+    "time": 0.7172116000001552
+  },
+  {
+    "module": "OFACCHK0",
+    "status": "ok",
+    "time": 0.7278703999982099
+  },
+  {
+    "module": "REGDCHK0",
+    "status": "ok",
+    "time": 0.7132918000024802
+  },
+  {
+    "module": "SARFIL0",
+    "status": "ok",
+    "time": 0.7887960000007297
+  },
+  {
+    "module": "TXNPOST0",
+    "status": "ok",
+    "time": 0.7058887999992294
+  },
+  {
+    "module": "WIREXFR0",
+    "status": "ok",
+    "time": 0.7501554000009492
+  }
+]

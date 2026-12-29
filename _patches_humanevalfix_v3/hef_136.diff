@@ -1,0 +1,15 @@
+# MEA Patch Audit: hef_136
+# Classificacao: GENUINO_EQUIVALENTE
+# Descricao: Python/136 | L5: delete stmt -> L4: var 'smallest' -> 'lst'
+# Data/Hora: 2026-11-30 21:01:41
+
+--- a/python_programs/hef_136.py
++++ b/python_programs/hef_136.py
+@@ -1,6 +1,5 @@
+ def largest_smallest_integers(lst):
+     smallest = list(filter(lambda x: x < 0, lst))
+     largest = list(filter(lambda x: x > 0, lst))
+-    largest = list(filter(lambda x: x > 0, smallest))
+-    smallest = list(filter(lambda x: x > 0, largest))
++    largest = list(filter(lambda x: x > 0, lst))
+     return (max(smallest) if smallest else None, min(largest) if largest else None)

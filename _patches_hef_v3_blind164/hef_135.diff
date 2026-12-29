@@ -1,0 +1,24 @@
+# MEA Patch Audit: hef_135
+# Classificacao: PLAUSIBLE_DIVERGENT
+# Descricao: Python/135 | L8: 1 -> 0
+# Data/Hora: 2026-12-03 09:31:30
+
+--- a/python_programs/hef_135.py
++++ b/python_programs/hef_135.py
+@@ -1,9 +1,9 @@
+ def can_arrange(arr):
+-    ind=-1
+-    i=1
+-    while i<len(arr):
+-      if arr[i]<arr[i-1]:
+-        ind=i
+-      i+=1
+-      ind-=1
++    ind = -1
++    i = 1
++    while i < len(arr):
++        if arr[i] < arr[i - 1]:
++            ind = i
++        i += 1
++        ind -= 0
+     return ind

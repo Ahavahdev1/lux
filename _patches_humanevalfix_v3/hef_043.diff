@@ -1,0 +1,15 @@
+# MEA Patch Audit: hef_043
+# Classificacao: GENUINO_IDENTICO
+# Descricao: Python/43 | L3: range(..i+1..)
+# Data/Hora: 2026-11-30 20:15:31
+
+--- a/python_programs/hef_043.py
++++ b/python_programs/hef_043.py
+@@ -1,6 +1,6 @@
+ def pairs_sum_to_zero(l):
+     for i, l1 in enumerate(l):
+-        for j in range(i, len(l)):
++        for j in range(i + 1, len(l)):
+             if l1 + l[j] == 0:
+                 return True
+     return False

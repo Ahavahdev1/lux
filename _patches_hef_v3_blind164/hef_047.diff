@@ -1,0 +1,13 @@
+# MEA Patch Audit: hef_047
+# Classificacao: PLAUSIBLE_DIVERGENT
+# Descricao: Python/47 | L6: swap operands -> L6: swap operands
+# Data/Hora: 2026-12-03 09:13:44
+
+--- a/python_programs/hef_047.py
++++ b/python_programs/hef_047.py
+@@ -3,4 +3,4 @@
+     if len(l) % 2 == 1:
+         return l[len(l) // 2]
+     else:
+-        return (l[len(l) - 1 // 2] + l[len(l) // 2]) / 2.0
++        return (l[2 // 1 - len(l)] + l[len(l) // 2]) / 2.0

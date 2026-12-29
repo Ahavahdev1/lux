@@ -1,0 +1,12 @@
+# MEA Patch Audit: hef_090
+# Classificacao: GENUINO_IDENTICO
+# Descricao: Python/90 | distill
+# Data/Hora: 2026-11-30 20:45:37
+
+--- a/python_programs/hef_090.py
++++ b/python_programs/hef_090.py
+@@ -1,3 +1,3 @@
+ def next_smallest(lst):
+     lst = sorted(set(lst))
+-    return None if len(lst) < 3 else lst[1]
++    return None if len(lst) < 2 else lst[1]

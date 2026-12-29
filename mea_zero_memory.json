@@ -1,25 +1,25 @@
 {
   "rule_stats": {
     "aug:BitXor->BitAnd": {
-      "hits": 7
+      "hits": 9
     },
     "cmp:LtE->Lt": {
-      "hits": 8
+      "hits": 10
     },
     "call_arg:+1": {
-      "hits": 14
+      "hits": 16
     },
     "cmp:Lt->LtE": {
-      "hits": 10
+      "hits": 12
     },
     "tpl:for_enum_var_swap": {
       "hits": 6
     },
     "crash:runtime_ast": {
-      "hits": 7
+      "hits": 9
     },
     "call_arg:swap": {
-      "hits": 5
+      "hits": 7
     },
     "var:swap": {
       "hits": 6

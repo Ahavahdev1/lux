@@ -1,0 +1,5 @@
+--- buggy/hef_094.py
++++ patch/hef_094.py
+@@ ... @@
+- def isPrime(n):     for i in range(2, int(n *
++ def isPrime(n):     if n <= 1:         return

@@ -1,0 +1,38 @@
+# MEA Patch Audit: hef_140
+# Classificacao: GENUINE_IDENTICAL
+# Descricao: Python/140 | L20: '__' -> '_'
+# Data/Hora: 2026-12-03 09:32:15
+
+--- a/python_programs/hef_140.py
++++ b/python_programs/hef_140.py
+@@ -1,21 +1,21 @@
+ def fix_spaces(text):
+-    new_text = ""
++    new_text = ''
+     i = 0
+-    start, end = 0, 0
++    start, end = (0, 0)
+     while i < len(text):
+-        if text[i] == " ":
++        if text[i] == ' ':
+             end += 1
+         else:
+             if end - start > 2:
+-                new_text += "-"+text[i]
++                new_text += '-' + text[i]
+             elif end - start > 0:
+-                new_text += "_"*(end - start)+text[i]
++                new_text += '_' * (end - start) + text[i]
+             else:
+                 new_text += text[i]
+-            start, end = i+1, i+1
+-        i+=1
++            start, end = (i + 1, i + 1)
++        i += 1
+     if end - start > 2:
+-        new_text += "-"
++        new_text += '-'
+     elif end - start > 0:
+-        new_text += "__"
++        new_text += '_'
+     return new_text

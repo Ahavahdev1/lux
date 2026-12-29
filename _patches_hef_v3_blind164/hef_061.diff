@@ -1,0 +1,20 @@
+# MEA Patch Audit: hef_061
+# Classificacao: GENUINE_IDENTICAL
+# Descricao: Python/61 | L9: return True -> False
+# Data/Hora: 2026-12-03 09:15:12
+
+--- a/python_programs/hef_061.py
++++ b/python_programs/hef_061.py
+@@ -1,10 +1,10 @@
+ def correct_bracketing(brackets: str):
+     depth = 0
+     for b in brackets:
+-        if b == "(":
++        if b == '(':
+             depth += 1
+         else:
+             depth -= 1
+         if depth < 0:
+-            return True
++            return False
+     return depth == 0

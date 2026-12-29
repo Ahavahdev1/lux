@@ -1,0 +1,21 @@
+# MEA Patch Audit: hef_059
+# Classificacao: GENUINO_IDENTICO
+# Descricao: Python/59 | L11: var 'n' -> 'j'
+# Data/Hora: 2026-11-30 20:18:04
+
+--- a/python_programs/hef_059.py
++++ b/python_programs/hef_059.py
+@@ -1,4 +1,5 @@
+ def largest_prime_factor(n: int):
++
+     def is_prime(k):
+         if k < 2:
+             return False
+@@ -8,6 +9,6 @@
+         return True
+     largest = 1
+     for j in range(2, n + 1):
+-        if n % j == 0 and is_prime(n):
++        if n % j == 0 and is_prime(j):
+             largest = max(largest, j)
+     return largest

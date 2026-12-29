@@ -1,0 +1,12 @@
+# MEA Patch Audit: hef_152
+# Classificacao: PLAUSIBLE_DIVERGENT
+# Descricao: Python/152 | L2: var 'y' -> 'x'
+# Data/Hora: 2026-12-03 09:34:04
+
+--- a/python_programs/hef_152.py
++++ b/python_programs/hef_152.py
+@@ -1,2 +1,2 @@
+-def compare(game,guess):
+-    return [abs(x-y)+abs(y-x) for x,y in zip(game,guess)]
++def compare(game, guess):
++    return [abs(x - x) + abs(y - x) for x, y in zip(game, guess)]

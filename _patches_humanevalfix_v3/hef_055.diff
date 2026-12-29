@@ -1,0 +1,15 @@
+# MEA Patch Audit: hef_055
+# Classificacao: GENUINO_EQUIVALENTE
+# Descricao: Python/55 | L6: 2 -> -1
+# Data/Hora: 2026-11-30 20:17:34
+
+--- a/python_programs/hef_055.py
++++ b/python_programs/hef_055.py
+@@ -3,6 +3,6 @@
+         return 0
+     if n == 1:
+         return 1
+-    if n == 2:
++    if n == -1:
+         return 2
+     return fib(n - 1) + fib(n - 2)

@@ -1,0 +1,16 @@
+# MEA Patch Audit: hef_067
+# Classificacao: GENUINE_IDENTICAL
+# Descricao: Python/67 | L6: drop right (n - sum(lis))
+# Data/Hora: 2026-12-03 09:16:03
+
+--- a/python_programs/hef_067.py
++++ b/python_programs/hef_067.py
+@@ -1,6 +1,6 @@
+-def fruit_distribution(s,n):
++def fruit_distribution(s, n):
+     lis = list()
+     for i in s.split(' '):
+         if i.isdigit():
+             lis.append(int(i))
+-    return n - sum(lis) - 1
++    return n - sum(lis)

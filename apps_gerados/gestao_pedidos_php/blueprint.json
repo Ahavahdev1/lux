@@ -1,0 +1,100 @@
+{
+  "app": "gestao_pedidos_php",
+  "stack": {
+    "backend": "php",
+    "db": "sqlite",
+    "frontend": "ts",
+    "auth": "pbkdf2_hmac"
+  },
+  "entities": [
+    {
+      "name": "Pedido",
+      "table": "pedidos",
+      "fields": [
+        {
+          "name": "cliente",
+          "type": "str",
+          "required": true
+        },
+        {
+          "name": "total",
+          "type": "float",
+          "required": true
+        },
+        {
+          "name": "desconto",
+          "type": "float",
+          "required": false
+        },
+        {
+          "name": "total_liquido",
+          "type": "float",
+          "required": false
+        },
+        {
+          "name": "status",
+          "type": "str",
+          "required": false
+        }
+      ],
+      "roles_read": [
+        "admin",
+        "user"
+      ],
+      "roles_write": [
+        "admin",
+        "user"
+      ],
+      "roles_delete": [
+        "admin"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "type": "validate",
+      "entity": "Pedido",
+      "field": "total",
+      "op": ">",
+      "value": 0,
+      "message": "Total deve ser maior que zero"
+    },
+    {
+      "type": "compute_if",
+      "entity": "Pedido",
+      "when_field": "total",
+      "op": ">",
+      "threshold": 500,
+      "target_field": "desconto",
+      "formula": "percent_of",
+      "source_field": "total",
+      "factor": 0.1,
+      "else_value": 0.0
+    },
+    {
+      "type": "derive",
+      "entity": "Pedido",
+      "target_field": "total_liquido",
+      "expr": "sub",
+      "left": "total",
+      "right": "desconto"
+    },
+    {
+      "type": "state_transition",
+      "entity": "Pedido",
+      "field": "status",
+      "initial": "criado",
+      "transitions": {
+        "criado": [
+          "pago",
+          "cancelado"
+        ],
+        "pago": [
+          "enviado"
+        ],
+        "enviado": [],
+        "cancelado": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# MEA Patch Audit: hef_102
+# Classificacao: GENUINE_IDENTICAL
+# Descricao: Python/102 | L8: var 'x' -> 'y'
+# Data/Hora: 2026-12-03 09:24:16
+
+--- a/python_programs/hef_102.py
++++ b/python_programs/hef_102.py
+@@ -5,4 +5,4 @@
+         return y
+     if x == y:
+         return -1
+-    return x - 1
++    return y - 1

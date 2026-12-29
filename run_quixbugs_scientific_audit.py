@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-====================================================================================================
- MEA v14.5.4 ? AUDITORIA CIENT?FICA OFICIAL DO BENCHMARK QUIXBUGS (40 CASOS)
+=================================================================================================== M MEA v14.5.4 ? AUDITORIA CIENT?FICA OFICIAL DO BENCHMARK QUIXBUGS (40 CASOS)
 ====================================================================================================
  ? Metodologia de Rigor APR: Plaus?vel vs. Genu?no (Equival?ncia Sem?ntica com Gabarito)
  ? Grava??o At?mica e Higienizada em `_patches_gerados/` (Limpeza a cada execu??o)
@@ -141,17 +140,21 @@ def escrever_seguro(caminho: Path, conteudo: str, tentativas: int = 8) -> None:
 # AUDITOR DE EQUIVAL?NCIA COM O GABARITO (PLAUS?VEL vs. GENU?NO)
 # ==============================================================================
 def normalizar_ast(codigo: str) -> str:
-    """Remove docstrings e formata??es superficiais para compara??o estrutural pura."""
+    """Remove docstrings anywhere in body and superficial formatting for pure structural comparison."""
     try:
         tree = ast.parse(codigo)
     except SyntaxError:
         return codigo.strip()
     for node in ast.walk(tree):
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Module)):
-            if (node.body and isinstance(node.body[0], ast.Expr) and
-                    isinstance(node.body[0].value, ast.Constant) and
-                    isinstance(node.body[0].value.value, str)):
-                node.body.pop(0)
+            node.body = [
+                st for st in node.body
+                if not (
+                    isinstance(st, ast.Expr)
+                    and isinstance(st.value, ast.Constant)
+                    and isinstance(st.value.value, str)
+                )
+            ]
     return ast.unparse(tree).strip()
 
 
@@ -1395,10 +1398,10 @@ def limpar_memoria_isolada():
 
 def main():
     if not PROGS_DIR.exists() or not TESTS_DIR.exists():
-        print("? Pasta _bench_quixbugs n?o encontrada.")
+        print("[ERROR] Directory _bench_quixbugs not found.")
         return
 
-    # Limpeza higi?nica de execu??es anteriores em _patches_gerados/
+    # Clean previous runs in _patches_gerados/
     if PATCHES_OUT_DIR.exists():
         shutil.rmtree(PATCHES_OUT_DIR, ignore_errors=True)
     PATCHES_OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -1409,12 +1412,12 @@ def main():
         qrag = QuantumFractalMemory1M(memory_file=None, n_qubits=64)
         qrag.load_snapshot(str(cache_dir))
         qrag.warmup()
-        print(f"?? [Q-RAG 1M] Snapshot carregado com sucesso de `{cache_dir}`.")
+        print(f"[OK] [Q-RAG 1M] Snapshot successfully loaded from `{cache_dir}`.")
 
     testes = [tf for tf in sorted(TESTS_DIR.glob("test_*.py")) if (PROGS_DIR / f"{tf.stem.replace('test_', '', 1)}.py").exists()]
 
     print("=" * 125)
-    print("???? AUDITORIA CIENT?FICA OFICIAL QUIXBUGS (40 CASOS) ? METODOLOGIA APR RIGOROSA")
+    print("OFFICIAL QUIXBUGS SCIENTIFIC AUDIT (40 CASES) - RIGOROUS APR METHODOLOGY")
     print("=" * 125, flush=True)
 
     ok_plausivel = 0
@@ -1442,28 +1445,28 @@ def main():
                 classif, motivo = auditar_contra_gabarito(prog, res["fixed_code"])
                 if classif.startswith("GENUINE"):
                     ok_genuino += 1
-                    status_icon = "?? GENU?NO"
+                    status_icon = "[OK] GENUINE"
                 else:
                     ok_divergente += 1
-                    status_icon = "?? DIVERGENTE"
+                    status_icon = "[!] DIVERGENT"
 
                 salvar_artefatos(prog, res["orig_code"], res["fixed_code"], classif, res["desc"])
-                print(f"[{idx:02d}/{len(testes)}] [{prog:<25}] ? {res['tipo']:<10} | {status_icon:<13} | Ann:{res['anneals']:3d} | {q_txt} | `{res['desc']}`", flush=True)
+                print(f"[{idx:02d}/{len(testes)}] [{prog:<25}] PASS {res['tipo']:<10} | {status_icon:<13} | Ann:{res['anneals']:3d} | {q_txt} | `{res['desc']}`", flush=True)
             else:
-                print(f"[{idx:02d}/{len(testes)}] [{prog:<25}] ? FALHA      | {'---':<13} | Ann:{res['anneals']:3d} | {q_txt} | [{res['sintoma']:<14}] Fit:{res['fit']}", flush=True)
+                print(f"[{idx:02d}/{len(testes)}] [{prog:<25}] FAIL {'':<10} | {'---':<13} | Ann:{res['anneals']:3d} | {q_txt} | [{res['sintoma']:<14}] Fit:{res['fit']}", flush=True)
 
     med_rec = round(sum(recalls) / max(1, len(recalls)), 2) if recalls else 0.0
 
     print("\n" + "=" * 125)
-    print("?? RELAT?RIO FINAL DE AUDITORIA CIENT?FICA APR (QUIXBUGS 40 CASOS)")
+    print("FINAL SCIENTIFIC APR AUDIT REPORT (QUIXBUGS 40 CASES)")
     print("=" * 125)
-    print(f"?? 1. Patches Plaus?veis (Passaram no Pytest Oficial) : {ok_plausivel}/{len(testes)} ({(ok_plausivel/len(testes))*100:.1f}%)")
-    print(f"?? 2. Patches Genu?nos (Equivalentes ao Gabarito Oficial): {ok_genuino}/{len(testes)} ({(ok_genuino/len(testes))*100:.1f}%)")
-    print(f"?? 3. Patches Plaus?veis Divergentes (Potencial Overfit) : {ok_divergente}/{len(testes)} ({(ok_divergente/len(testes))*100:.1f}%)")
-    print(f"? 4. N?o Resolvidos (Rollback At?mico Garantido)      : {len(testes) - ok_plausivel}/{len(testes)}")
-    print(f"? Total de Anneals Utilizados                         : {tot_ann}")
-    print(f"?? Lat?ncia M?dia de Consulta ao Q-RAG 1M              : {med_rec} ms")
-    print(f"?? Todos os patches salvos e audit?veis em              : `{PATCHES_OUT_DIR.resolve()}`")
+    print(f"1. Plausible Patches (Passed Official Pytest)     : {ok_plausivel}/{len(testes)} ({(ok_plausivel/len(testes))*100:.1f}%)")
+    print(f"2. Genuine Patches (Equivalent to Official Oracle): {ok_genuino}/{len(testes)} ({(ok_genuino/len(testes))*100:.1f}%)")
+    print(f"3. Divergent Plausible Patches (Potential Overfit): {ok_divergente}/{len(testes)} ({(ok_divergente/len(testes))*100:.1f}%)")
+    print(f"4. Unresolved (Atomic Rollback Guaranteed)        : {len(testes) - ok_plausivel}/{len(testes)}")
+    print(f"Total Anneals Used                                : {tot_ann}")
+    print(f"Average Q-RAG 1M Lookup Latency                   : {med_rec} ms")
+    print(f"All patches saved and auditable at                : `{PATCHES_OUT_DIR.resolve()}`")
     print("=" * 125)
 
 

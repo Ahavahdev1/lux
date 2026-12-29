@@ -1,0 +1,73 @@
+{
+  "app": "clinica_pet",
+  "stack": {
+    "backend": "rust",
+    "db": "sqlite",
+    "frontend": "ts",
+    "auth": "pbkdf2_hmac"
+  },
+  "entities": [
+    {
+      "name": "Consulta",
+      "table": "consultas",
+      "fields": [
+        {
+          "name": "tutor",
+          "type": "str",
+          "required": true
+        },
+        {
+          "name": "pet",
+          "type": "str",
+          "required": true
+        },
+        {
+          "name": "valor",
+          "type": "float",
+          "required": true
+        },
+        {
+          "name": "status",
+          "type": "str",
+          "required": true
+        }
+      ],
+      "roles_read": [
+        "admin",
+        "user"
+      ],
+      "roles_write": [
+        "admin",
+        "user"
+      ],
+      "roles_delete": [
+        "admin"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "type": "validate",
+      "entity": "Consulta",
+      "field": "valor",
+      "op": ">",
+      "value": 0,
+      "message": "valor deve satisfazer > 0"
+    },
+    {
+      "type": "state_transition",
+      "entity": "Consulta",
+      "field": "status",
+      "initial": "agendada",
+      "transitions": {
+        "agendada": [
+          "em_atendimento"
+        ],
+        "em_atendimento": [
+          "concluida"
+        ],
+        "concluida": []
+      }
+    }
+  ]
+}

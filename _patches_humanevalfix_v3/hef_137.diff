@@ -1,0 +1,22 @@
+# MEA Patch Audit: hef_137
+# Classificacao: GENUINO_EQUIVALENTE
+# Descricao: Python/137 | distill
+# Data/Hora: 2026-11-30 21:01:51
+
+--- a/python_programs/hef_137.py
++++ b/python_programs/hef_137.py
+@@ -1,6 +1,9 @@
+ def compare_one(a, b):
+-    temp_a, temp_b = a, b
+-    if isinstance(temp_a, str): temp_a = temp_a.replace(',','.').replace('.',',')
+-    if isinstance(temp_b, str): temp_b = temp_b.replace(',','.')
+-    if float(temp_a) == float(temp_b): return None
+-    return a if float(temp_a) > float(temp_b) else b 
++    temp_a, temp_b = (a, b)
++    if isinstance(temp_a, str):
++        temp_a = temp_a.replace(',', '.').replace(',', '.')
++    if isinstance(temp_b, str):
++        temp_b = temp_b.replace(',', '.')
++    if float(temp_a) == float(temp_b):
++        return None
++    return a if float(temp_a) > float(temp_b) else b

@@ -1083,8 +1083,8 @@
       "const:2",
       "1"
     ],
-    "reward": 4.2,
-    "uses": 3
+    "reward": 5.0,
+    "uses": 4
   },
   {
     "tokens": [
@@ -1515,8 +1515,8 @@
     "rule_ids": [
       "var:swap"
     ],
-    "reward": 4.0,
-    "uses": 4
+    "reward": 5.0,
+    "uses": 5
   },
   {
     "tokens": [
@@ -2127,8 +2127,8 @@
     "rule_ids": [
       "ret:zero_check"
     ],
-    "reward": 3.0,
-    "uses": 3
+    "reward": 4.0,
+    "uses": 4
   },
   {
     "tokens": [
@@ -2628,7 +2628,7 @@
       "unary:add_not"
     ],
     "reward": 5.0,
-    "uses": 6
+    "uses": 7
   },
   {
     "tokens": [
@@ -2654,7 +2654,7 @@
       "var:swap"
     ],
     "reward": 5.0,
-    "uses": 5
+    "uses": 6
   },
   {
     "tokens": [
@@ -2741,8 +2741,8 @@
     "rule_ids": [
       "var:swap"
     ],
-    "reward": 3.0,
-    "uses": 3
+    "reward": 4.0,
+    "uses": 4
   },
   {
     "tokens": [
@@ -2963,8 +2963,8 @@
       "aug:Sub",
       "FloorDiv"
     ],
-    "reward": 2.8,
-    "uses": 2
+    "reward": 4.2,
+    "uses": 3
   },
   {
     "tokens": [
@@ -3055,8 +3055,8 @@
       "const:True",
       "False"
     ],
-    "reward": 2.8,
-    "uses": 2
+    "reward": 4.2,
+    "uses": 3
   },
   {
     "tokens": [
@@ -3097,8 +3097,8 @@
     "rule_ids": [
       "var:swap"
     ],
-    "reward": 2.0,
-    "uses": 2
+    "reward": 3.0,
+    "uses": 3
   },
   {
     "tokens": [
@@ -3136,8 +3136,8 @@
     "rule_ids": [
       "dyn:method_swap"
     ],
-    "reward": 2.0,
-    "uses": 2
+    "reward": 3.0,
+    "uses": 3
   },
   {
     "tokens": [
@@ -3166,8 +3166,8 @@
     "rule_ids": [
       "mine:const_num"
     ],
-    "reward": 2.0,
-    "uses": 2
+    "reward": 3.0,
+    "uses": 3
   },
   {
     "tokens": [
@@ -3194,8 +3194,8 @@
     "rule_ids": [
       "unary:add_not"
     ],
-    "reward": 2.0,
-    "uses": 2
+    "reward": 3.0,
+    "uses": 3
   },
   {
     "tokens": [
@@ -3207,8 +3207,8 @@
     "rule_ids": [
       "unary:add_not"
     ],
-    "reward": 2.0,
-    "uses": 2
+    "reward": 3.0,
+    "uses": 3
   },
   {
     "tokens": [
@@ -3235,8 +3235,8 @@
     "rule_ids": [
       "var:swap"
     ],
-    "reward": 3.0,
-    "uses": 3
+    "reward": 4.0,
+    "uses": 4
   },
   {
     "tokens": [
@@ -3253,8 +3253,8 @@
       "const:1",
       "0"
     ],
-    "reward": 2.8,
-    "uses": 2
+    "reward": 4.2,
+    "uses": 3
   },
   {
     "tokens": [
@@ -3269,8 +3269,8 @@
       "bool:And",
       "Or"
     ],
-    "reward": 2.8,
-    "uses": 2
+    "reward": 4.2,
+    "uses": 3
   },
   {
     "tokens": [
@@ -3364,8 +3364,8 @@
     "rule_ids": [
       "var:swap"
     ],
-    "reward": 2.0,
-    "uses": 2
+    "reward": 3.0,
+    "uses": 3
   },
   {
     "tokens": [
@@ -3377,8 +3377,8 @@
       "bool:And",
       "Or"
     ],
-    "reward": 2.8,
-    "uses": 2
+    "reward": 4.2,
+    "uses": 3
   },
   {
     "tokens": [
@@ -3390,8 +3390,8 @@
     "rule_ids": [
       "bin:swap_operands"
     ],
-    "reward": 2.0,
-    "uses": 2
+    "reward": 3.0,
+    "uses": 3
   },
   {
     "tokens": [
@@ -3404,8 +3404,8 @@
     "rule_ids": [
       "unary:add_not"
     ],
-    "reward": 2.0,
-    "uses": 2
+    "reward": 3.0,
+    "uses": 3
   },
   {
     "tokens": [
@@ -3444,8 +3444,8 @@
     "rule_ids": [
       "var:swap"
     ],
-    "reward": 2.0,
-    "uses": 2
+    "reward": 3.0,
+    "uses": 3
   },
   {
     "tokens": [
@@ -3495,8 +3495,8 @@
     "rule_ids": [
       "var:swap"
     ],
-    "reward": 2.0,
-    "uses": 2
+    "reward": 3.0,
+    "uses": 3
   },
   {
     "tokens": [
@@ -3529,8 +3529,8 @@
     "rule_ids": [
       "expr:drop_term"
     ],
-    "reward": 2.0,
-    "uses": 2
+    "reward": 3.0,
+    "uses": 3
   },
   {
     "tokens": [
@@ -3545,8 +3545,8 @@
       "aug:Add",
       "Sub"
     ],
-    "reward": 2.8,
-    "uses": 2
+    "reward": 4.2,
+    "uses": 3
   },
   {
     "tokens": [
@@ -3573,8 +3573,8 @@
       "cmp:NotEq",
       "Eq"
     ],
-    "reward": 2.8,
-    "uses": 2
+    "reward": 4.2,
+    "uses": 3
   },
   {
     "tokens": [
@@ -3589,8 +3589,8 @@
     "rule_ids": [
       "var:swap"
     ],
-    "reward": 2.0,
-    "uses": 2
+    "reward": 3.0,
+    "uses": 3
   },
   {
     "tokens": [
@@ -3603,8 +3603,8 @@
     "rule_ids": [
       "unary:add_not"
     ],
-    "reward": 2.0,
-    "uses": 2
+    "reward": 3.0,
+    "uses": 3
   },
   {
     "tokens": [
@@ -3629,8 +3629,8 @@
     "rule_ids": [
       "mine:const_num"
     ],
-    "reward": 2.0,
-    "uses": 2
+    "reward": 3.0,
+    "uses": 3
   },
   {
     "tokens": [
@@ -3671,8 +3671,8 @@
       "bin:Mult",
       "Pow"
     ],
-    "reward": 2.8,
-    "uses": 2
+    "reward": 4.2,
+    "uses": 3
   },
   {
     "tokens": [
@@ -3714,8 +3714,8 @@
       "stmt:delete",
       "var:swap"
     ],
-    "reward": 2.8,
-    "uses": 2
+    "reward": 4.2,
+    "uses": 3
   },
   {
     "tokens": [
@@ -3752,8 +3752,8 @@
     "rule_ids": [
       "stmt:delete"
     ],
-    "reward": 2.0,
-    "uses": 2
+    "reward": 3.0,
+    "uses": 3
   },
   {
     "tokens": [
@@ -3771,8 +3771,8 @@
     "rule_ids": [
       "mine:const_str"
     ],
-    "reward": 2.0,
-    "uses": 2
+    "reward": 3.0,
+    "uses": 3
   },
   {
     "tokens": [
@@ -3792,8 +3792,8 @@
     "rule_ids": [
       "mine:const_num"
     ],
-    "reward": 2.0,
-    "uses": 2
+    "reward": 3.0,
+    "uses": 3
   },
   {
     "tokens": [
@@ -3822,8 +3822,8 @@
     "rule_ids": [
       "var:swap"
     ],
-    "reward": 2.0,
-    "uses": 2
+    "reward": 3.0,
+    "uses": 3
   },
   {
     "tokens": [
@@ -3965,8 +3965,8 @@
       "call_arg:",
       "1"
     ],
-    "reward": 1.4,
-    "uses": 1
+    "reward": 2.8,
+    "uses": 2
   },
   {
     "tokens": [
@@ -4016,8 +4016,8 @@
     "rule_ids": [
       "expr:len_adj"
     ],
-    "reward": 1.0,
-    "uses": 1
+    "reward": 2.0,
+    "uses": 2
   },
   {
     "tokens": [
@@ -4060,8 +4060,8 @@
     "rule_ids": [
       "mine:const_num"
     ],
-    "reward": 1.0,
-    "uses": 1
+    "reward": 2.0,
+    "uses": 2
   },
   {
     "tokens": [
@@ -4116,8 +4116,8 @@
       "const:False",
       "True"
     ],
-    "reward": 1.4,
-    "uses": 1
+    "reward": 2.8,
+    "uses": 2
   },
   {
     "tokens": [
@@ -4131,8 +4131,8 @@
     "rule_ids": [
       "mine:const_num"
     ],
-    "reward": 1.0,
-    "uses": 1
+    "reward": 2.0,
+    "uses": 2
   },
   {
     "tokens": [
@@ -4189,8 +4189,8 @@
       "const:2",
       "1"
     ],
-    "reward": 1.4,
-    "uses": 1
+    "reward": 2.8,
+    "uses": 2
   },
   {
     "tokens": [
@@ -4232,8 +4232,8 @@
       "call_arg:",
       "1"
     ],
-    "reward": 1.4,
-    "uses": 1
+    "reward": 2.8,
+    "uses": 2
   },
   {
     "tokens": [
@@ -4275,8 +4275,8 @@
       "const:0",
       "1"
     ],
-    "reward": 1.4,
-    "uses": 1
+    "reward": 2.8,
+    "uses": 2
   },
   {
     "tokens": [
@@ -4296,8 +4296,8 @@
       "Sub",
       "bin:swap_operands"
     ],
-    "reward": 1.4,
-    "uses": 1
+    "reward": 2.8,
+    "uses": 2
   },
   {
     "tokens": [
@@ -4313,8 +4313,8 @@
       "aug:Sub",
       "FloorDiv"
     ],
-    "reward": 1.4,
-    "uses": 1
+    "reward": 2.8,
+    "uses": 2
   },
   {
     "tokens": [
@@ -4331,8 +4331,8 @@
     "rule_ids": [
       "mine:const_num"
     ],
-    "reward": 1.0,
-    "uses": 1
+    "reward": 2.0,
+    "uses": 2
   },
   {
     "tokens": [
@@ -4346,8 +4346,8 @@
       "bin:Sub",
       "FloorDiv"
     ],
-    "reward": 1.4,
-    "uses": 1
+    "reward": 2.8,
+    "uses": 2
   },
   {
     "tokens": [
@@ -4361,8 +4361,8 @@
     "rule_ids": [
       "bd245ff0a2"
     ],
-    "reward": 2.0,
-    "uses": 2
+    "reward": 3.0,
+    "uses": 3
   },
   {
     "tokens": [
@@ -4384,8 +4384,8 @@
     "rule_ids": [
       "3814a534e7"
     ],
-    "reward": 2.0,
-    "uses": 2
+    "reward": 3.0,
+    "uses": 3
   },
   {
     "tokens": [
@@ -4398,7 +4398,7 @@
       "704b937d3c"
     ],
     "reward": 5.0,
-    "uses": 7
+    "uses": 8
   },
   {
     "tokens": [
@@ -4411,8 +4411,8 @@
     "rule_ids": [
       "67b202571d"
     ],
-    "reward": 2.0,
-    "uses": 2
+    "reward": 3.0,
+    "uses": 3
   },
   {
     "tokens": [
@@ -4422,8 +4422,8 @@
     "rule_ids": [
       "be9838972e"
     ],
-    "reward": 4.0,
-    "uses": 4
+    "reward": 5.0,
+    "uses": 5
   },
   {
     "tokens": [
@@ -4433,8 +4433,8 @@
     "rule_ids": [
       "d6ba5f6c1d"
     ],
-    "reward": 2.0,
-    "uses": 2
+    "reward": 3.0,
+    "uses": 3
   },
   {
     "tokens": [
@@ -4444,8 +4444,8 @@
     "rule_ids": [
       "6de61242ed"
     ],
-    "reward": 3.0,
-    "uses": 3
+    "reward": 4.0,
+    "uses": 4
   },
   {
     "tokens": [
@@ -4454,8 +4454,8 @@
     "rule_ids": [
       "9512c35a0d"
     ],
-    "reward": 3.0,
-    "uses": 3
+    "reward": 4.0,
+    "uses": 4
   },
   {
     "tokens": [
@@ -4464,8 +4464,8 @@
     "rule_ids": [
       "e7ecf35144"
     ],
-    "reward": 3.0,
-    "uses": 3
+    "reward": 4.0,
+    "uses": 4
   },
   {
     "tokens": [
@@ -4476,8 +4476,8 @@
     "rule_ids": [
       "12e33142af"
     ],
-    "reward": 1.0,
-    "uses": 1
+    "reward": 2.0,
+    "uses": 2
   },
   {
     "tokens": [
@@ -4489,8 +4489,8 @@
     "rule_ids": [
       "8e6f9a07c7"
     ],
-    "reward": 1.0,
-    "uses": 1
+    "reward": 2.0,
+    "uses": 2
   },
   {
     "tokens": [
@@ -4502,8 +4502,8 @@
     "rule_ids": [
       "3888d9a00b"
     ],
-    "reward": 1.0,
-    "uses": 1
+    "reward": 2.0,
+    "uses": 2
   },
   {
     "tokens": [
@@ -4514,8 +4514,8 @@
     "rule_ids": [
       "ba8979fc31"
     ],
-    "reward": 1.0,
-    "uses": 1
+    "reward": 2.0,
+    "uses": 2
   },
   {
     "tokens": [
@@ -4528,8 +4528,8 @@
     "rule_ids": [
       "f03cdd2d91"
     ],
-    "reward": 1.0,
-    "uses": 1
+    "reward": 2.0,
+    "uses": 2
   },
   {
     "tokens": [
@@ -4543,8 +4543,8 @@
     "rule_ids": [
       "faef2b6a6b"
     ],
-    "reward": 1.0,
-    "uses": 1
+    "reward": 2.0,
+    "uses": 2
   },
   {
     "tokens": [
@@ -4557,8 +4557,8 @@
     "rule_ids": [
       "67b202571d"
     ],
-    "reward": 1.0,
-    "uses": 1
+    "reward": 2.0,
+    "uses": 2
   },
   {
     "tokens": [
@@ -4570,8 +4570,8 @@
     "rule_ids": [
       "a86082437a"
     ],
-    "reward": 1.0,
-    "uses": 1
+    "reward": 2.0,
+    "uses": 2
   },
   {
     "tokens": [
@@ -4585,8 +4585,8 @@
     "rule_ids": [
       "6de61242ed"
     ],
-    "reward": 1.0,
-    "uses": 1
+    "reward": 2.0,
+    "uses": 2
   },
   {
     "tokens": [
@@ -4615,8 +4615,8 @@
     "rule_ids": [
       "c91444fa63"
     ],
-    "reward": 1.0,
-    "uses": 1
+    "reward": 2.0,
+    "uses": 2
   },
   {
     "tokens": [
@@ -4626,8 +4626,8 @@
     "rule_ids": [
       "46640e76c6"
     ],
-    "reward": 1.0,
-    "uses": 1
+    "reward": 2.0,
+    "uses": 2
   },
   {
     "tokens": [
@@ -4644,8 +4644,8 @@
     "rule_ids": [
       "f03cdd2d91"
     ],
-    "reward": 1.0,
-    "uses": 1
+    "reward": 2.0,
+    "uses": 2
   },
   {
     "tokens": [
@@ -4680,8 +4680,8 @@
     "rule_ids": [
       "4f3f6fc7cc"
     ],
-    "reward": 1.0,
-    "uses": 1
+    "reward": 2.0,
+    "uses": 2
   },
   {
     "tokens": [
@@ -6939,6 +6939,472 @@
       "GtE"
     ],
     "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_cmp"
+    ],
+    "rule_ids": [
+      "cmp:Gt",
+      "GtE"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_bin_sub",
+      "ast_cmp",
+      "ast_aug_add",
+      "ast_subscript",
+      "ast_slice",
+      "ast_bin_add"
+    ],
+    "rule_ids": [
+      "4f3f6fc7cc"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_subscript",
+      "ast_cmp",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "f0939adda3"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "39bdb225f6"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_zerodivisionerror",
+      "ast_while",
+      "ast_subscript",
+      "ast_cmp",
+      "ast_aug_floordiv",
+      "ast_aug_add",
+      "ast_bin_add",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "6cf4c618b3"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_listcomp",
+      "ast_cmp"
+    ],
+    "rule_ids": [
+      "5c1c9f3ded"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_bin_sub",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "3d672ea0eb"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_subscript",
+      "ast_cmp"
+    ],
+    "rule_ids": [
+      "e83007c039"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_aug_add",
+      "ast_cmp",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "97aee99c84"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_subscript",
+      "ast_cmp",
+      "ast_slice"
+    ],
+    "rule_ids": [
+      "55e1749817"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_bin_add",
+      "ast_cmp",
+      "ast_subscript"
+    ],
+    "rule_ids": [
+      "810a985b2b"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_bin_pow"
+    ],
+    "rule_ids": [
+      "37024377a8"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_listcomp",
+      "ast_bin_add"
+    ],
+    "rule_ids": [
+      "3aa39e8a98"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_bin_div",
+      "ast_bin_mult"
+    ],
+    "rule_ids": [
+      "db40fc76a2"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_subscript",
+      "ast_bin_add"
+    ],
+    "rule_ids": [
+      "f30e8a4be6"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_indexerror",
+      "ast_cmp",
+      "ast_bin_mod",
+      "ast_subscript",
+      "ast_bin_div",
+      "ast_bin_floordiv",
+      "ast_bin_add",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "eacf061872"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_bin_mod",
+      "ast_bin_mult"
+    ],
+    "rule_ids": [
+      "67b202571d"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_listcomp",
+      "ast_cmp"
+    ],
+    "rule_ids": [
+      "00e397421c"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_aug_add",
+      "ast_aug_sub"
+    ],
+    "rule_ids": [
+      "5c1c9f3ded"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror"
+    ],
+    "rule_ids": [
+      "d6ba5f6c1d"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_cmp",
+      "ast_subscript",
+      "ast_bin_add",
+      "ast_slice",
+      "ast_bin_sub"
+    ],
+    "rule_ids": [
+      "6dd963f4c7"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_bin_add",
+      "ast_subscript",
+      "ast_slice"
+    ],
+    "rule_ids": [
+      "1cd86e79ac"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_listcomp",
+      "ast_subscript",
+      "ast_cmp",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "81aaf849a9"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_listcomp"
+    ],
+    "rule_ids": [
+      "e02c9a91df"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_cmp",
+      "ast_bin_mod",
+      "ast_bin_add",
+      "ast_subscript"
+    ],
+    "rule_ids": [
+      "f3148b9a00"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_cmp",
+      "ast_subscript"
+    ],
+    "rule_ids": [
+      "099e7c205d"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_cmp"
+    ],
+    "rule_ids": [
+      "3888d9a00b"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_for",
+      "ast_cmp",
+      "ast_subscript"
+    ],
+    "rule_ids": [
+      "04960257d7"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_listcomp",
+      "ast_cmp",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "5bedd76d3c"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_cmp",
+      "ast_listcomp",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "2364cf3c37"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_valueerror",
+      "ast_cmp"
+    ],
+    "rule_ids": [
+      "40caa2ca1e"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_cmp",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "be9c841b99"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror",
+      "ast_listcomp",
+      "ast_cmp",
+      "ast_bin_mod"
+    ],
+    "rule_ids": [
+      "call_arg:",
+      "1"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror_assert_search_rotated_4_5_6_7_0_1_2_0_4",
+      "ast_while",
+      "ast_cmp",
+      "ast_bin_sub",
+      "ast_bin_floordiv",
+      "ast_bin_add",
+      "ast_subscript"
+    ],
+    "rule_ids": [
+      "unary:add_not"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assertionerror_assert_soma_pares_1_2_3_4_6_12",
+      "ast_for",
+      "ast_cmp",
+      "ast_bin_mod",
+      "ast_bin_add"
+    ],
+    "rule_ids": [
+      "5bedd76d3c"
+    ],
+    "reward": 1.0,
     "uses": 1
   }
 ]

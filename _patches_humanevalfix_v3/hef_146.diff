@@ -1,0 +1,21 @@
+# MEA Patch Audit: hef_146
+# Classificacao: GENUINO_EQUIVALENTE
+# Descricao: Python/146 | L6: 2 -> 0
+# Data/Hora: 2026-11-30 21:04:59
+
+--- a/python_programs/hef_146.py
++++ b/python_programs/hef_146.py
+@@ -1,11 +1,9 @@
+ def specialFilter(nums):
+-    
+     count = 0
+     for num in nums:
+         if num > 10:
+-            odd_digits = (1, 2, 3, 5, 7, 9)
++            odd_digits = (1, 0, 3, 5, 7, 9)
+             number_as_string = str(num)
+             if int(number_as_string[0]) in odd_digits and int(number_as_string[-1]) in odd_digits:
+                 count += 1
+-        
+-    return count 
++    return count

@@ -1,0 +1,1 @@
+python -c "import sys; sys.path.insert(0, 'scripts_gerados'); import mea_lib_teste_poly as lib; print('Funcoes Python exportadas:', len(lib.__all__))"

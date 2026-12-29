@@ -1,0 +1,19 @@
+# MEA Patch Audit: hef_096
+# Classificacao: GENUINO_IDENTICO
+# Descricao: Python/96 | L6: swap operands
+# Data/Hora: 2026-11-30 20:47:42
+
+--- a/python_programs/hef_096.py
++++ b/python_programs/hef_096.py
+@@ -3,10 +3,9 @@
+     for i in range(2, n):
+         is_prime = True
+         for j in range(2, i):
+-            if j % i == 0:
++            if i % j == 0:
+                 is_prime = False
+                 break
+         if is_prime:
+             primes.append(i)
+     return primes
+-

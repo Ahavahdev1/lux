@@ -137,18 +137,46 @@ def _avaliar_inline_ou_par(codigo_prog: str, codigo_tests: str | None = None) ->
     if asserts_t and not outros_t:
         ns = {"__name__": "__main__"}
         buf = io.StringIO()
+        t_start = time.perf_counter()
+        budget_total = 1.5
+
+        def _exec_com_budget(code_str: str, tag: str, timeout_s: float):
+            deadline = min(t_start + budget_total, time.perf_counter() + timeout_s)
+            ticks = 0
+            def tracer(frame, event, arg):
+                nonlocal ticks
+                if event in ("line", "call"):
+                    ticks += 1
+                    if ticks & 2047 == 0 and time.perf_counter() > deadline:
+                        raise SBPRTimeout()
+                return tracer
+            try:
+                sys.settrace(tracer)
+                with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+                    exec(compile(code_str, tag, "exec"), ns)
+            finally:
+                sys.settrace(None)
+
         try:
-            with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
-                exec(compile(base_code, "<mea_prog>", "exec"), ns)
+            _exec_com_budget(base_code, "<mea_prog>", 0.8)
+        except SBPRTimeout:
+            return False, 0, len(asserts_t), "SBPRTimeout"
         except Exception as e:
             return False, 0, len(asserts_t), f"{type(e).__name__}: {e}"
         ok_c, err0 = 0, ""
         for a in asserts_t:
+            if (time.perf_counter() - t_start) > budget_total:
+                if not err0:
+                    err0 = "SBPRTimeout"
+                break
             ac = ast.unparse(a)
             try:
-                with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
-                    exec(compile(ac, "<mea_assert>", "exec"), ns)
+                _exec_com_budget(ac, "<mea_assert>", 0.35)
                 ok_c += 1
+            except SBPRTimeout:
+                if not err0:
+                    err0 = f"SBPRTimeout ({ac})"
+                break
             except Exception as e:
                 if not err0:
                     err0 = f"{type(e).__name__} ({ac}): {e}"

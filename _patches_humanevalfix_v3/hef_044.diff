@@ -1,0 +1,16 @@
+# MEA Patch Audit: hef_044
+# Classificacao: GENUINO_IDENTICO
+# Descricao: Python/44 | L5: - -> //
+# Data/Hora: 2026-11-30 20:15:38
+
+--- a/python_programs/hef_044.py
++++ b/python_programs/hef_044.py
+@@ -1,6 +1,6 @@
+ def change_base(x: int, base: int):
+-    ret = ""
++    ret = ''
+     while x > 0:
+         ret = str(x % base) + ret
+-        x -= base
++        x //= base
+     return ret

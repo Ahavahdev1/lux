@@ -1,0 +1,640 @@
+====================================================================================================
+AUDITORIA DE CORRETUDE SEMÂNTICA (37 patches em _baseline_patches)
+Gabarito disponível: SIM (_bench_quixbugs\correct_python_programs)
+====================================================================================================
+✅ [EXATO     ] bitcount
+✅ [EXATO     ] breadth_first_search
+✅ [EXATO     ] bucketsort
+⚠️ [DIVERGENTE] depth_first_search
+⚠️ [DIVERGENTE] detect_cycle
+✅ [EXATO     ] find_first_in_sorted
+✅ [EXATO     ] find_in_sorted
+✅ [EXATO     ] flatten
+✅ [EXATO     ] gcd
+✅ [EXATO     ] get_factors
+✅ [EXATO     ] hanoi
+✅ [EXATO     ] is_valid_parenthesization
+✅ [EXATO     ] kheapsort
+✅ [EXATO     ] knapsack
+✅ [EXATO     ] kth
+✅ [EXATO     ] lcs_length
+⚠️ [DIVERGENTE] levenshtein
+✅ [EXATO     ] lis
+✅ [EXATO     ] longest_common_subsequence
+✅ [EXATO     ] max_sublist_sum
+✅ [EXATO     ] mergesort
+⚠️ [DIVERGENTE] minimum_spanning_tree
+✅ [EXATO     ] next_palindrome
+⚠️ [DIVERGENTE] next_permutation
+✅ [EXATO     ] pascal
+✅ [EXATO     ] powerset
+⚠️ [DIVERGENTE] quicksort
+✅ [EXATO     ] reverse_linked_list
+⚠️ [DIVERGENTE] rpn_eval
+⚠️ [DIVERGENTE] shortest_path_length
+✅ [EXATO     ] shortest_path_lengths
+✅ [EXATO     ] sieve
+✅ [EXATO     ] sqrt
+✅ [EXATO     ] subsequences
+✅ [EXATO     ] to_base
+✅ [EXATO     ] topological_ordering
+✅ [EXATO     ] wrap
+
+====================================================================================================
+RESUMO FINAL
+====================================================================================================
+✅ Patches Exatos (AST idêntica ao gabarito) : 29/37
+⚠️ Patches Divergentes (inspecionar abaixo)  : 8/37
+
+====================================================================================================
+DETALHE DOS PATCHES DIVERGENTES (PATCH GERADO vs. GABARITO)
+====================================================================================================
+
+--- depth_first_search ---
+[PATCH GERADO]:
+  --- buggy/depth_first_search.py
+  +++ patch/depth_first_search.py
+  @@ -6,23 +6,9 @@
+               return False
+  -        elif node is goalnode:
+  -            return True
+           else:
+  -            return any(
+  -                search_from(nextnode) for nextnode in node.successors
+  -            )
+  -
+  +            nodesvisited.add(node)
+  +            if node is goalnode:
+  +                return True
+  +            else:
+  +                return any((search_from(nextnode) for nextnode in node.successors))
+       return search_from(startnode)
+  -
+  -
+  -
+  -"""
+  -Depth-first Search
+  -
+  -
+  -Input:
+  -    startnode: A digraph node
+  -    goalnode: A digraph node
+  -
+  -Output:
+  -    Whether goalnode is reachable from startnode
+  -"""
+  +'\nDepth-first Search\n\n\nInput:\n    startnode: A digraph node\n    goalnode: A digraph node\n\nOutput:\n    Whether goalnode is reachable from startnode\n'
+[GABARITO OFICIAL]:
+  --- buggy/depth_first_search.py
+  +++ correct/depth_first_search.py
+  @@ -1 +1,2 @@
+  +
+   def depth_first_search(startnode, goalnode):
+  @@ -9,2 +10,3 @@
+           else:
+  +            nodesvisited.add(node)
+               return any(
+  @@ -14,15 +16 @@
+       return search_from(startnode)
+  -
+  -
+  -
+  -"""
+  -Depth-first Search
+  -
+  -
+  -Input:
+  -    startnode: A digraph node
+  -    goalnode: A digraph node
+  -
+  -Output:
+  -    Whether goalnode is reachable from startnode
+  -"""
+
+--- detect_cycle ---
+[PATCH GERADO]:
+  --- buggy/detect_cycle.py
+  +++ patch/detect_cycle.py
+  @@ -2,26 +2,9 @@
+       hare = tortoise = node
+  -
+       while True:
+  -        if hare.successor is None:
+  +        if (hare.successor if hare is not None else None) is None:
+               return False
+  -
+           tortoise = tortoise.successor
+           hare = hare.successor.successor
+  -
+           if hare is tortoise:
+               return True
+  -
+  -
+  -
+  -"""
+  -Linked List Cycle Detection
+  -tortoise-hare
+  -
+  -Implements the tortoise-and-hare method of cycle detection.
+  -
+  -Input:
+  -    node: The head node of a linked list
+  -
+  -Output:
+  -    Whether the linked list is cyclic
+  -"""
+  +'\nLinked List Cycle Detection\ntortoise-hare\n\nImplements the tortoise-and-hare method of cycle detection.\n\nInput:\n    node: The head node of a linked list\n\nOutput:\n    Whether the linked list is cyclic\n'
+[GABARITO OFICIAL]:
+  --- buggy/detect_cycle.py
+  +++ correct/detect_cycle.py
+  @@ -4,3 +4,3 @@
+       while True:
+  -        if hare.successor is None:
+  +        if hare is None or hare.successor is None:
+               return False
+  @@ -14,14 +14,15 @@
+   
+  +"""
+  +def detect_cycle(node):
+  +    hare = tortoise = node
+   
+  +    while True:
+  +        if hare.successor is None or hare.successor.successor is None:
+  +            return False
+  +
+  +        tortoise = tortoise.successor
+  +        hare = hare.successor.successor
+  +
+  +        if hare is tortoise:
+  +            return True
+   """
+  -Linked List Cycle Detection
+  -tortoise-hare
+  -
+  -Implements the tortoise-and-hare method of cycle detection.
+  -
+  -Input:
+  -    node: The head node of a linked list
+  -
+  -Output:
+  -    Whether the linked list is cyclic
+  -"""
+
+--- levenshtein ---
+[PATCH GERADO]:
+  --- buggy/levenshtein.py
+  +++ patch/levenshtein.py
+  @@ -3,30 +3,6 @@
+           return len(source) or len(target)
+  -
+       elif source[0] == target[0]:
+  -        return 1 + levenshtein(source[1:], target[1:])
+  -
+  +        return 0 + levenshtein(source[1:], target[1:])
+       else:
+  -        return 1 + min(
+  -            levenshtein(source,     target[1:]),
+  -            levenshtein(source[1:], target[1:]),
+  -            levenshtein(source[1:], target)
+  -        )
+  -
+  -"""
+  -Levenshtein Distance
+  -
+  -
+  -Calculates the Levenshtein distance between two strings.  The Levenshtein distance is defined as the minimum amount of single-character edits (either removing a character, adding a character, or changing a character) necessary to transform a source string into a target string.
+  -
+  -Input:
+  -    source: The string you begin with.
+  -    target: The string to transform into.
+  -
+  -Output:
+  -    The Levenshtein distance between the source and target.
+  -
+  -Example:
+  -    electron can be transformed into neutron by removing the e, turning the l into n, and turning the c into u.
+  -    >>> levenshtein(electron, neutron)
+  -    3
+  -"""
+  +        return 1 + min(levenshtein(source, target[1:]), levenshtein(source[1:], target[1:]), levenshtein(target[1:], source[1:]))
+  +'\nLevenshtein Distance\n\n\nCalculates the Levenshtein distance between two strings.  The Levenshtein distance is defined as the minimum amount of single-character edits (either removing a character, adding a character, or changing a character) necessary to transform a source string into a target string.\n\nInput:\n    source: The string you begin with.\n    target: The string to transform into.\n\nOutput:\n    The Levenshtein distance between the source and target.\n\nExample:\n    electron can be transformed into neutron by removing the e, turning the l into n, and turning the c into u.\n    >>> levenshtein(electron, neutron)\n    3\n'
+[GABARITO OFICIAL]:
+  --- buggy/levenshtein.py
+  +++ correct/levenshtein.py
+  @@ -1 +1,2 @@
+  +
+   def levenshtein(source, target):
+  @@ -5,3 +6,3 @@
+       elif source[0] == target[0]:
+  -        return 1 + levenshtein(source[1:], target[1:])
+  +        return levenshtein(source[1:], target[1:])
+   
+  @@ -14,19 +15 @@
+   
+  -"""
+  -Levenshtein Distance
+  -
+  -
+  -Calculates the Levenshtein distance between two strings.  The Levenshtein distance is defined as the minimum amount of single-character edits (either removing a character, adding a character, or changing a character) necessary to transform a source string into a target string.
+  -
+  -Input:
+  -    source: The string you begin with.
+  -    target: The string to transform into.
+  -
+  -Output:
+  -    The Levenshtein distance between the source and target.
+  -
+  -Example:
+  -    electron can be transformed into neutron by removing the e, turning the l into n, and turning the c into u.
+  -    >>> levenshtein(electron, neutron)
+  -    3
+  -"""
+
+--- minimum_spanning_tree ---
+[PATCH GERADO]:
+  --- buggy/minimum_spanning_tree.py
+  +++ patch/minimum_spanning_tree.py
+  @@ -1,2 +1 @@
+  -
+   def minimum_spanning_tree(weight_by_edge):
+  @@ -4,3 +3,2 @@
+       mst_edges = set()
+  -
+       for edge in sorted(weight_by_edge, key=weight_by_edge.__getitem__):
+  @@ -10,33 +8,5 @@
+               group_by_node[u].update(group_by_node[v])
+  -            for node in group_by_node[v]:
+  +            for node in group_by_node[u]:
+                   group_by_node[node].update(group_by_node[u])
+  -
+       return mst_edges
+  -
+  -
+  -
+  -
+  -"""
+  -Minimum Spanning Tree
+  -
+  -
+  -Kruskal's algorithm implementation.
+  -
+  -Input:
+  -    weight_by_edge: A dict of the form {(u, v): weight} for every undirected graph edge {u, v}
+  -
+  -Precondition:
+  -    The input graph is connected
+  -
+  -Output:
+  -    A set of edges that connects all the vertices of the input graph and has the least possible total weight.
+  -
+  -Example:
+  -    >>> minimum_spanning_tree({
+  -    ...     (1, 2): 10,
+  -    ...     (2, 3): 15,
+  -    ...     (3, 4): 10,
+  -    ...     (1, 4): 10
+  -    ... })
+  -    {(1, 2), (3, 4), (1, 4)}
+  -"""
+  +"\nMinimum Spanning Tree\n\n\nKruskal's algorithm implementation.\n\nInput:\n    weight_by_edge: A dict of the form {(u, v): weight} for every undirected graph edge {u, v}\n\nPrecondition:\n    The input graph is connected\n\nOutput:\n    A set of edges that connects all the vertices of the input graph and has the least possible total weight.\n\nExample:\n    >>> minimum_spanning_tree({\n    ...     (1, 2): 10,\n    ...     (2, 3): 15,\n    ...     (3, 4): 10,\n    ...     (1, 4): 10\n    ... })\n    {(1, 2), (3, 4), (1, 4)}\n"
+[GABARITO OFICIAL]:
+  --- buggy/minimum_spanning_tree.py
+  +++ correct/minimum_spanning_tree.py
+  @@ -11,3 +11,3 @@
+               for node in group_by_node[v]:
+  -                group_by_node[node].update(group_by_node[u])
+  +                group_by_node[node] = group_by_node[u]
+   
+  @@ -15,28 +15 @@
+   
+  -
+  -
+  -
+  -"""
+  -Minimum Spanning Tree
+  -
+  -
+  -Kruskal's algorithm implementation.
+  -
+  -Input:
+  -    weight_by_edge: A dict of the form {(u, v): weight} for every undirected graph edge {u, v}
+  -
+  -Precondition:
+  -    The input graph is connected
+  -
+  -Output:
+  -    A set of edges that connects all the vertices of the input graph and has the least possible total weight.
+  -
+  -Example:
+  -    >>> minimum_spanning_tree({
+  -    ...     (1, 2): 10,
+  -    ...     (2, 3): 15,
+  -    ...     (3, 4): 10,
+  -    ...     (1, 4): 10
+  -    ... })
+  -    {(1, 2), (3, 4), (1, 4)}
+  -"""
+
+--- next_permutation ---
+[PATCH GERADO]:
+  --- buggy/next_permutation.py
+  +++ patch/next_permutation.py
+  @@ -1,2 +1 @@
+  -
+   def next_permutation(perm):
+  @@ -5,27 +4,7 @@
+               for j in range(len(perm) - 1, i, -1):
+  -                if perm[j] < perm[i]:
+  +                if not perm[j] < perm[i]:
+                       next_perm = list(perm)
+  -                    next_perm[i], next_perm[j] = perm[j], perm[i]
+  +                    next_perm[i], next_perm[j] = (perm[j], perm[i])
+                       next_perm[i + 1:] = reversed(next_perm[i + 1:])
+                       return next_perm
+  -
+  -
+  -
+  -"""
+  -Next Permutation
+  -next-perm
+  -
+  -
+  -Input:
+  -    perm: A list of unique ints
+  -
+  -Precondition:
+  -    perm is not sorted in reverse order
+  -
+  -Output:
+  -    The lexicographically next permutation of the elements of perm
+  -
+  -Example:
+  -    >>> next_permutation([3, 2, 4, 1])
+  -    [3, 4, 1, 2]
+  -"""
+  +'\nNext Permutation\nnext-perm\n\n\nInput:\n    perm: A list of unique ints\n\nPrecondition:\n    perm is not sorted in reverse order\n\nOutput:\n    The lexicographically next permutation of the elements of perm\n\nExample:\n    >>> next_permutation([3, 2, 4, 1])\n    [3, 4, 1, 2]\n'
+[GABARITO OFICIAL]:
+  --- buggy/next_permutation.py
+  +++ correct/next_permutation.py
+  @@ -5,3 +5,3 @@
+               for j in range(len(perm) - 1, i, -1):
+  -                if perm[j] < perm[i]:
+  +                if perm[i] < perm[j]:
+                       next_perm = list(perm)
+  @@ -11,21 +11,12 @@
+   
+  -
+  -
+   """
+  -Next Permutation
+  -next-perm
+  -
+  -
+  -Input:
+  -    perm: A list of unique ints
+  -
+  -Precondition:
+  -    perm is not sorted in reverse order
+  -
+  -Output:
+  -    The lexicographically next permutation of the elements of perm
+  -
+  -Example:
+  -    >>> next_permutation([3, 2, 4, 1])
+  -    [3, 4, 1, 2]
+  +def next_permutation(perm):
+  +    for i in range(len(perm) - 2, -1, -1):
+  +        if perm[i] < perm[i + 1]:
+  +            for j in range(len(perm) - 1, i, -1):
+  +                if perm[j] > perm[i]:
+  +                    next_perm = list(perm)
+  +                    next_perm[i], next_perm[j] = perm[j], perm[i]
+  +                    next_perm[i + 1:] = reversed(next_perm[i + 1:])
+  +                    return next_perm
+   """
+
+--- quicksort ---
+[PATCH GERADO]:
+  --- buggy/quicksort.py
+  +++ patch/quicksort.py
+  @@ -3,17 +3,6 @@
+           return []
+  -
+       pivot = arr[0]
+  -    lesser = quicksort([x for x in arr[1:] if x < pivot])
+  +    lesser = quicksort([x for x in arr[1:] if x <= pivot])
+       greater = quicksort([x for x in arr[1:] if x > pivot])
+       return lesser + [pivot] + greater
+  -
+  -"""
+  -QuickSort
+  -
+  -
+  -Input:
+  -    arr: A list of ints
+  -
+  -Output:
+  -    The elements of arr in sorted order
+  -"""
+  +'\nQuickSort\n\n\nInput:\n    arr: A list of ints\n\nOutput:\n    The elements of arr in sorted order\n'
+[GABARITO OFICIAL]:
+  --- buggy/quicksort.py
+  +++ correct/quicksort.py
+  @@ -1 +1,2 @@
+  +
+   def quicksort(arr):
+  @@ -6,3 +7,3 @@
+       lesser = quicksort([x for x in arr[1:] if x < pivot])
+  -    greater = quicksort([x for x in arr[1:] if x > pivot])
+  +    greater = quicksort([x for x in arr[1:] if x >= pivot])
+       return lesser + [pivot] + greater
+  @@ -10,10 +11,10 @@
+   """
+  -QuickSort
+  +def quicksort(arr):
+  +    if not arr:
+  +        return []
+   
+  -
+  -Input:
+  -    arr: A list of ints
+  -
+  -Output:
+  -    The elements of arr in sorted order
+  +    pivot = arr[0]
+  +    lesser = quicksort([x for x in arr[1:] if x <= pivot])
+  +    greater = quicksort([x for x in arr[1:] if x > pivot])
+  +    return lesser + [pivot] + greater
+   """
+
+--- rpn_eval ---
+[PATCH GERADO]:
+  --- buggy/rpn_eval.py
+  +++ patch/rpn_eval.py
+  @@ -1,13 +1,6 @@
+  +def rpn_eval(tokens):
+   
+  -def rpn_eval(tokens):
+       def op(symbol, a, b):
+  -        return {
+  -            '+': lambda a, b: a + b,
+  -            '-': lambda a, b: a - b,
+  -            '*': lambda a, b: a * b,
+  -            '/': lambda a, b: a / b
+  -        }[symbol](a, b)
+  -
+  +        return {'+': lambda a, b: a + b, '-': lambda a, b: b - a, '*': lambda a, b: a * b, '/': lambda a, b: b / a}[symbol](a, b)
+       stack = []
+  -
+       for token in tokens:
+  @@ -18,26 +11,4 @@
+               b = stack.pop()
+  -            stack.append(
+  -                op(token, a, b)
+  -            )
+  -
+  +            stack.append(op(token, a, b))
+       return stack.pop()
+  -
+  -
+  -
+  -"""
+  -Reverse Polish Notation
+  -
+  -Four-function calculator with input given in Reverse Polish Notation (RPN).
+  -
+  -Input:
+  -    A list of values and operators encoded as floats and strings
+  -
+  -Precondition:
+  -    all(
+  -        isinstance(token, float) or token in ('+', '-', '*', '/') for token in tokens
+  -    )
+  -
+  -Example:
+  -    >>> rpn_eval([3.0, 5.0, '+', 2.0, '/'])
+  -    4.0
+  -"""
+  +"\nReverse Polish Notation\n\nFour-function calculator with input given in Reverse Polish Notation (RPN).\n\nInput:\n    A list of values and operators encoded as floats and strings\n\nPrecondition:\n    all(\n        isinstance(token, float) or token in ('+', '-', '*', '/') for token in tokens\n    )\n\nExample:\n    >>> rpn_eval([3.0, 5.0, '+', 2.0, '/'])\n    4.0\n"
+[GABARITO OFICIAL]:
+  --- buggy/rpn_eval.py
+  +++ correct/rpn_eval.py
+  @@ -19,2 +19,26 @@
+               stack.append(
+  +                op(token, b, a)
+  +            )
+  +
+  +    return stack.pop()
+  +
+  +"""
+  +def rpn_eval(tokens):
+  +    def op(symbol, a, b):
+  +        return {
+  +            '+': lambda a, b: a + b,
+  +            '-': lambda a, b: a - b,
+  +            '*': lambda a, b: a * b,
+  +            '/': lambda a, b: a / b
+  +        }[symbol](b, a)
+  +
+  +    stack = Stack()
+  +
+  +    for token in tokens:
+  +        if isinstance(token, float):
+  +            stack.push(token)
+  +        else:
+  +            a = stack.pop()
+  +            b = stack.pop()
+  +            stack.push(
+                   op(token, a, b)
+  @@ -23,21 +47,2 @@
+       return stack.pop()
+  -
+  -
+  -
+   """
+  -Reverse Polish Notation
+  -
+  -Four-function calculator with input given in Reverse Polish Notation (RPN).
+  -
+  -Input:
+  -    A list of values and operators encoded as floats and strings
+  -
+  -Precondition:
+  -    all(
+  -        isinstance(token, float) or token in ('+', '-', '*', '/') for token in tokens
+  -    )
+  -
+  -Example:
+  -    >>> rpn_eval([3.0, 5.0, '+', 2.0, '/'])
+  -    4.0
+  -"""
+
+--- shortest_path_length ---
+[PATCH GERADO]:
+  --- buggy/shortest_path_length.py
+  +++ patch/shortest_path_length.py
+  @@ -3,6 +3,5 @@
+   def shortest_path_length(length_by_edge, startnode, goalnode):
+  -    unvisited_nodes = [] # FibHeap containing (node, distance) pairs
+  +    unvisited_nodes = []
+       heappush(unvisited_nodes, (0, startnode))
+       visited_nodes = set()
+  -
+       while len(unvisited_nodes) > 0:
+  @@ -11,5 +10,3 @@
+               return distance
+  -
+           visited_nodes.add(node)
+  -
+           for nextnode in node.successors:
+  @@ -17,13 +14,4 @@
+                   continue
+  -
+  -            insert_or_update(unvisited_nodes,
+  -                (min(
+  -                    get(unvisited_nodes, nextnode) or float('inf'),
+  -                    get(unvisited_nodes, nextnode) + length_by_edge[node, nextnode]
+  -                ),
+  -                nextnode)
+  -            )
+  -
+  +            insert_or_update(unvisited_nodes, (min(get(unvisited_nodes, nextnode) or float('inf'), distance + (get(unvisited_nodes, node) + length_by_edge[node, nextnode])), nextnode))
+       return float('inf')
+  -
+   
+  @@ -40,25 +28,6 @@
+           if b == node:
+  -            node_heap[i] = dist_node #heapq retains sorted property
+  +            node_heap[i] = dist_node
+               return None
+  -
+       heappush(node_heap, dist_node)
+       return None
+  -
+  -"""
+  -Shortest Path
+  -
+  -dijkstra
+  -
+  -Implements Dijkstra's algorithm for finding a shortest path between two nodes in a directed graph.
+  -
+  -Input:
+  -   length_by_edge: A dict with every directed graph edge's length keyed by its corresponding ordered pair of nodes
+  -   startnode: A node
+  -   goalnode: A node
+  -
+  -Precondition:
+  -    all(length > 0 for length in length_by_edge.values())
+  -
+  -Output:
+  -    The length of the shortest path from startnode to goalnode in the input graph
+  -"""
+  +"\nShortest Path\n\ndijkstra\n\nImplements Dijkstra's algorithm for finding a shortest path between two nodes in a directed graph.\n\nInput:\n   length_by_edge: A dict with every directed graph edge's length keyed by its corresponding ordered pair of nodes\n   startnode: A node\n   goalnode: A node\n\nPrecondition:\n    all(length > 0 for length in length_by_edge.values())\n\nOutput:\n    The length of the shortest path from startnode to goalnode in the input graph\n"
+[GABARITO OFICIAL]:
+  --- buggy/shortest_path_length.py
+  +++ correct/shortest_path_length.py
+  @@ -21,3 +21,3 @@
+                       get(unvisited_nodes, nextnode) or float('inf'),
+  -                    get(unvisited_nodes, nextnode) + length_by_edge[node, nextnode]
+  +                    distance + length_by_edge[node, nextnode]
+                   ),

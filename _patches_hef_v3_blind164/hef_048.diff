@@ -1,0 +1,5 @@
+--- buggy/hef_048.py
++++ patch/hef_048.py
+@@ ... @@
+- for i in range(len(text)):     if text[i] != text[len(text) 
++ for i in range(len(text) // 2):     if text[i] != text[-(i +

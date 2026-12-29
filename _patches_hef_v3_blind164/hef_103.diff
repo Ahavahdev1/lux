@@ -1,0 +1,5 @@
+--- buggy/hef_103.py
++++ patch/hef_103.py
+@@ ... @@
+- m - n
++ m - n + 1

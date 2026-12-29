@@ -1,0 +1,15 @@
+# MEA Patch Audit: hef_078
+# Classificacao: GENUINE_IDENTICAL
+# Descricao: Python/78 | L3: 1 -> 0
+# Data/Hora: 2026-12-03 09:21:02
+
+--- a/python_programs/hef_078.py
++++ b/python_programs/hef_078.py
+@@ -1,6 +1,6 @@
+ def hex_key(num):
+     primes = ('2', '3', '5', '7', 'B', 'D')
+-    total = 1
++    total = 0
+     for i in range(0, len(num)):
+         if num[i] in primes:
+             total += 1

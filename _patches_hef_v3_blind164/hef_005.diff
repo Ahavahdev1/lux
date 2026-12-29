@@ -1,0 +1,5 @@
+--- buggy/hef_005.py
++++ patch/hef_005.py
+@@ ... @@
+- def intersperse(numbers: List[int], delimeter: int) -> List[
++ def intersperse(numbers: List[int], delimeter: int) -> List[

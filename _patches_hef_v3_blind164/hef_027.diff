@@ -1,0 +1,11 @@
+# MEA Patch Audit: hef_027
+# Classificacao: GENUINE_IDENTICAL
+# Descricao: Python/27 | L2: .lower() -> .swapcase()
+# Data/Hora: 2026-12-03 09:07:49
+
+--- a/python_programs/hef_027.py
++++ b/python_programs/hef_027.py
+@@ -1,2 +1,2 @@
+ def flip_case(string: str) -> str:
+-    return string.lower()
++    return string.swapcase()

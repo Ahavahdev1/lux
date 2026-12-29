@@ -1,0 +1,19 @@
+# MEA Patch Audit: hef_154
+# Classificacao: GENUINO_EQUIVALENTE
+# Descricao: Python/154 | L5: var 'b' -> 'pat'
+# Data/Hora: 2026-11-30 21:08:04
+
+--- a/python_programs/hef_154.py
++++ b/python_programs/hef_154.py
+@@ -1,8 +1,8 @@
+-def cycpattern_check(a , b):
++def cycpattern_check(a, b):
+     l = len(b)
+     pat = b + b
+     for i in range(len(a) - l + 1):
+-        for j in range(len(b) - l + 1):
+-            if a[i:i+l] == pat[j:j+l]:
++        for j in range(len(pat) - l + 1):
++            if a[i:i + l] == pat[j:j + l]:
+                 return True
+     return False

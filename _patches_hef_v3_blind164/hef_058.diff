@@ -1,0 +1,5 @@
+--- buggy/hef_058.py
++++ patch/hef_058.py
+@@ ... @@
+- for e2 in l2:     ret.add(e1)
++ if e1 in l2:     ret.add(e1)

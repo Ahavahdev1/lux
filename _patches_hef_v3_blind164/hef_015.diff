@@ -1,0 +1,11 @@
+# MEA Patch Audit: hef_015
+# Classificacao: GENUINE_IDENTICAL
+# Descricao: Python/15 | L2: range(..n+1..)
+# Data/Hora: 2026-12-03 09:06:15
+
+--- a/python_programs/hef_015.py
++++ b/python_programs/hef_015.py
+@@ -1,2 +1,2 @@
+ def string_sequence(n: int) -> str:
+-    return ' '.join([str(x) for x in range(n)])
++    return ' '.join([str(x) for x in range(n + 1)])

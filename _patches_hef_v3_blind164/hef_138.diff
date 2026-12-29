@@ -1,0 +1,11 @@
+# MEA Patch Audit: hef_138
+# Classificacao: GENUINE_IDENTICAL
+# Descricao: Python/138 | L2: drop bool clause #2
+# Data/Hora: 2026-12-03 09:31:53
+
+--- a/python_programs/hef_138.py
++++ b/python_programs/hef_138.py
+@@ -1,2 +1,2 @@
+ def is_equal_to_sum_even(n):
+-    return n%2 == 0 and n >= 8 and n <= 8
++    return n % 2 == 0 and n >= 8

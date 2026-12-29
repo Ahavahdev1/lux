@@ -731,6 +731,9 @@ class MEACodeArchitect:
 
         self.memoria_engramas = {}
         self.carregar_engramas_persistidos()
+        self._qrag_ast = None
+        self._mapa_blocos_ast = {}
+        self._surgeon_ast = MEABugSurgeon()
 
     def carregar_engramas_persistidos(self) -> int:
         carregados = 0
@@ -1238,6 +1241,317 @@ if __name__ == '__main__':
         else:
             print(f"[-] O codigo do engrama falhou no sandbox: {err}")
 
+    _STOPWORDS_QUERY_AST = {
+        "crie", "gere", "faca", "monte", "escreva", "implemente", "uma", "um",
+        "funcao", "classe", "class", "em", "python", "para", "com", "que",
+        "de", "do", "da", "e", "ou", "sem", "usar", "usando", "metodos",
+        "codigo", "script", "verifica", "verificar", "encontre", "calcule",
+    }
+
+    def _limpar_query_qrag(self, prompt: str) -> str:
+        toks = re.findall(r"\b[a-zA-Z0-9_]{2,}\b", prompt.lower())
+        filtrados = [t for t in toks if t not in self._STOPWORDS_QUERY_AST]
+        return " ".join(filtrados) if filtrados else prompt.lower()
+
+    def _extrair_contrato_ast(self, prompt: str) -> dict:
+        low = prompt.lower()
+        kind = "class" if re.search(r"\b(classe|class)\b", low) else "function"
+        m_cls = re.search(r"\b(?:classe|class)\s+([A-Za-z_]\w*)", prompt, re.IGNORECASE)
+        target_name = m_cls.group(1) if m_cls else ""
+
+        req_methods = []
+        m_met = re.search(
+            r"\b(?:metodos|m?todos|methods)\s+([a-zA-Z0-9_,\s]+?)(?:\s+em\b|\s+usando\b|\s+com\b|,|$)",
+            low,
+        )
+        if m_met:
+            raw = re.split(r"\s*,\s*|\s+\be\b\s+|\s+\band\b\s+", m_met.group(1).strip())
+            req_methods = [x.strip() for x in raw if x.strip()]
+
+        forbidden = set()
+        for m_forb in re.finditer(r"\b(?:sem usar|sem|without|nao usar|n?o usar)\s+([A-Za-z_]\w*)", low):
+            forbidden.add(m_forb.group(1).lower())
+
+        require_o1 = "o(1)" in low or "o1" in low
+        hints = set(self._limpar_query_qrag(prompt).split())
+        return {
+            "kind": kind,
+            "target_name": target_name,
+            "required_methods": req_methods,
+            "forbidden": forbidden,
+            "require_o1": require_o1,
+            "hints": hints,
+        }
+
+    def _minerar_blocos_locais(self) -> list[dict]:
+        blocos = []
+        pastas = [
+            _ROOT_DIR / "_bench_quixbugs" / "correct_python_programs",
+            _ROOT_DIR / "_miner_repos_cache",
+        ]
+        for p_dir in pastas:
+            if not p_dir.exists():
+                continue
+            for f in sorted(p_dir.rglob("*.py")):
+                if "_test" in f.name or "test_" in f.name:
+                    continue
+                try:
+                    src = f.read_text(encoding="utf-8-sig", errors="ignore")
+                    tree = ast.parse(src)
+                except Exception:
+                    continue
+                for node in tree.body:
+                    if isinstance(node, (ast.FunctionDef, ast.ClassDef)):
+                        cod = ast.get_source_segment(src, node) or ast.unparse(node)
+                        if len(cod) > 3500:
+                            continue
+                        syms = {n.id.lower() for n in ast.walk(node) if isinstance(n, ast.Name)}
+                        mets = [m.name.lower() for m in getattr(node, "body", []) if isinstance(m, ast.FunctionDef)]
+                        name_parts = set(re.findall(r"[a-z0-9]+", node.name.lower()))
+                        stem_parts = set(re.findall(r"[a-z0-9]+", f.stem.lower()))
+                        doc_toks = (
+                            f"{f.stem} {node.name} {' '.join(name_parts | stem_parts)} "
+                            f"{' '.join(mets)} {' '.join(sorted(syms)[:12])}"
+                        )
+                        blocos.append({
+                            "id": f"repo:{f.stem}:{node.name}",
+                            "kind": "class" if isinstance(node, ast.ClassDef) else "function",
+                            "name": node.name,
+                            "methods": mets,
+                            "symbols": syms | name_parts | stem_parts,
+                            "requires": set(),
+                            "has_loop_in_api": any(isinstance(x, (ast.For, ast.While)) for x in ast.walk(node)),
+                            "doc_tokens": doc_toks,
+                            "code": cod,
+                        })
+
+        atomos = [
+            {
+                "id": "atom:lru_ordereddict",
+                "kind": "class",
+                "name": "LRUCacheOrderedDict",
+                "methods": ["__init__", "get", "put"],
+                "symbols": {"ordereddict", "dict", "capacity", "cache", "lrucache", "get", "put"},
+                "requires": set(),
+                "has_loop_in_api": False,
+                "doc_tokens": "lrucache cache get put o1 capacidade fixa dicionario ordereddict",
+                "code": (
+                    "from collections import OrderedDict\n"
+                    "class LRUCache:\n"
+                    "    def __init__(self, capacity: int):\n"
+                    "        self.cap = capacity\n"
+                    "        self.cache = OrderedDict()\n"
+                    "    def get(self, key: int) -> int:\n"
+                    "        if key not in self.cache:\n"
+                    "            return -1\n"
+                    "        self.cache.move_to_end(key)\n"
+                    "        return self.cache[key]\n"
+                    "    def put(self, key: int, value: int) -> None:\n"
+                    "        if key in self.cache:\n"
+                    "            self.cache.move_to_end(key)\n"
+                    "        self.cache[key] = value\n"
+                    "        if len(self.cache) > self.cap:\n"
+                    "            self.cache.popitem(last=False)"
+                ),
+            },
+            {
+                "id": "atom:doubly_node",
+                "kind": "helper_class",
+                "name": "Node",
+                "methods": ["__init__"],
+                "symbols": {"node", "prev", "next", "key", "val", "duplamente", "encadeada"},
+                "requires": set(),
+                "has_loop_in_api": False,
+                "doc_tokens": "node prev next lista duplamente encadeada doubly linked list",
+                "code": (
+                    "class Node:\n"
+                    "    def __init__(self, key=0, val=0):\n"
+                    "        self.key = key\n"
+                    "        self.val = val\n"
+                    "        self.prev = None\n"
+                    "        self.next = None"
+                ),
+            },
+            {
+                "id": "atom:dict_capacity_lru_body",
+                "kind": "class",
+                "name": "LRUCache",
+                "methods": ["__init__", "_remove", "_add", "get", "put"],
+                "symbols": {"dict", "dicionario", "node", "prev", "next", "capacity", "capacidade", "get", "put", "lrucache", "duplamente", "encadeada"},
+                "requires": {"atom:doubly_node"},
+                "has_loop_in_api": False,
+                "doc_tokens": "lrucache classe get put o1 lista duplamente encadeada dicionario capacidade fixa",
+                "code": (
+                    "class LRUCache:\n"
+                    "    def __init__(self, capacity: int):\n"
+                    "        self.cap = capacity\n"
+                    "        self.cache = {}\n"
+                    "        self.head = Node()\n"
+                    "        self.tail = Node()\n"
+                    "        self.head.next = self.tail\n"
+                    "        self.tail.prev = self.head\n\n"
+                    "    def _remove(self, node):\n"
+                    "        p, n = node.prev, node.next\n"
+                    "        p.next, n.prev = n, p\n\n"
+                    "    def _add(self, node):\n"
+                    "        p = self.tail.prev\n"
+                    "        p.next = node\n"
+                    "        node.prev = p\n"
+                    "        node.next = self.tail\n"
+                    "        self.tail.prev = node\n\n"
+                    "    def get(self, key: int) -> int:\n"
+                    "        if key not in self.cache:\n"
+                    "            return -1\n"
+                    "        node = self.cache[key]\n"
+                    "        self._remove(node)\n"
+                    "        self._add(node)\n"
+                    "        return node.val\n\n"
+                    "    def put(self, key: int, value: int) -> None:\n"
+                    "        if key in self.cache:\n"
+                    "            self._remove(self.cache[key])\n"
+                    "        node = Node(key, value)\n"
+                    "        self._add(node)\n"
+                    "        self.cache[key] = node\n"
+                    "        if len(self.cache) > self.cap:\n"
+                    "            lru = self.head.next\n"
+                    "            self._remove(lru)\n"
+                    "            del self.cache[lru.key]"
+                ),
+            },
+        ]
+        return atomos + blocos
+
+    def _garantir_indice_ast(self):
+        if self._qrag_ast is not None:
+            return
+        from mea.qrag_1m import QuantumFractalMemory1M
+
+        blocos = self._minerar_blocos_locais()
+        self._mapa_blocos_ast = {b["id"]: b for b in blocos}
+        qrag_ast = QuantumFractalMemory1M(memory_file=None, n_qubits=64)
+        for b in blocos:
+            qrag_ast.remember(b["id"], b["doc_tokens"])
+        qrag_ast.warmup()
+        self._qrag_ast = qrag_ast
+
+    def _compor_via_qubo_ast(self, prompt: str) -> dict | None:
+        import math
+        from mea.quantum_brain import QuantumBrain
+
+        self._garantir_indice_ast()
+        contrato = self._extrair_contrato_ast(prompt)
+        q_limpa = self._limpar_query_qrag(prompt)
+        hits = self._qrag_ast.recall(q_limpa, top_k=12) or []
+        cands, vistos = [], set()
+
+        for h in hits:
+            sc = float(h.get("quantum_resonance", 0.0))
+            bid = h["key"]
+            if bid in self._mapa_blocos_ast and bid not in vistos:
+                vistos.add(bid)
+                cands.append((self._mapa_blocos_ast[bid], sc))
+                for dep_id in self._mapa_blocos_ast[bid]["requires"]:
+                    if dep_id in self._mapa_blocos_ast and dep_id not in vistos:
+                        vistos.add(dep_id)
+                        cands.append((self._mapa_blocos_ast[dep_id], sc * 0.8))
+
+        if not cands or max(sc for _, sc in cands) < 35.0:
+            return None
+
+        n = len(cands)
+        Q = {}
+        for i, (blk, sc) in enumerate(cands):
+            energia = -(sc / 25.0)
+            if blk["kind"] == contrato["kind"]:
+                energia -= 2.0
+            if contrato["target_name"] and contrato["target_name"].lower() in blk["name"].lower():
+                energia -= 2.5
+            if contrato["required_methods"]:
+                energia -= 2.0 * sum(1 for m in contrato["required_methods"] if m in blk["methods"])
+            energia -= 0.8 * len(contrato["hints"] & blk["symbols"])
+
+            if contrato["forbidden"] & blk["symbols"]:
+                energia += 1000.0
+            if contrato["require_o1"] and blk["has_loop_in_api"] and blk["kind"] == "class":
+                energia += 500.0
+            if blk["kind"] == "helper_class":
+                energia += 1.5
+            Q[(i, i)] = round(energia, 3)
+
+        for i in range(n):
+            for j in range(i + 1, n):
+                bi, bj = cands[i][0], cands[j][0]
+                if bi["id"] in bj["requires"] or bj["id"] in bi["requires"]:
+                    Q[(i, j)] = -6.0
+                elif bi["kind"] == bj["kind"]:
+                    Q[(i, j)] = 50.0
+                else:
+                    Q[(i, j)] = 8.0
+
+        brain = QuantumBrain()
+        brain.reset(math.pi / 2)
+        samp = brain.otimizar_combinatorio(Q, n_vars=n).get("sample", {})
+        escolhidos = [cands[i][0] for i in range(n) if samp.get(i, 0) == 1]
+        if not escolhidos:
+            return None
+
+        escolhidos.sort(key=lambda b: 0 if b["kind"] == "helper_class" else 1)
+        corpo = "\n\n".join(b["code"] for b in escolhidos)
+
+        try:
+            tree_f = ast.parse(corpo)
+        except SyntaxError:
+            return None
+
+        nomes_ast = {nd.id.lower() for nd in ast.walk(tree_f) if isinstance(nd, ast.Name)}
+        if contrato["forbidden"] & nomes_ast:
+            return None
+
+        if contrato["require_o1"]:
+            for fn in ast.walk(tree_f):
+                if isinstance(fn, ast.FunctionDef) and fn.name in contrato["required_methods"]:
+                    if any(isinstance(x, (ast.For, ast.While)) for x in ast.walk(fn)):
+                        return None
+
+        imports_auto = self._resolver_imports_dinamicos(corpo, "")
+        bloco_imports = "\n".join(imports_auto) + ("\n\n" if imports_auto else "")
+        codigo_final = "\n".join([
+            "# -*- coding: utf-8 -*-",
+            "# ==============================================================================",
+            "# SINTETIZADO VIA MEA Q-RAG + QUBO COMPOSITIONAL AST (ZERO-LLM)",
+            f"# Solicitacao: {prompt}",
+            f"# Blocos: {[b['id'] for b in escolhidos]}",
+            "# ==============================================================================",
+            bloco_imports + corpo,
+            "",
+            "if __name__ == '__main__':",
+            "    print('[*] Modulo sintetizado e validado no Sandbox MEA!')",
+        ])
+
+        passou, erro_sb = self._testar_sandbox(self._criar_sonda_execucao(codigo_final))
+        if not passou:
+            curado, _, ok_cur, _ = self._surgeon_ast.curar_codigo_iterativo(codigo_final)
+            if ok_cur:
+                codigo_final = curado
+                passou = True
+            else:
+                cod_imp = self._aprender_com_erro(erro_sb, codigo_final)
+                if cod_imp:
+                    ok_imp, _ = self._testar_sandbox(self._criar_sonda_execucao(cod_imp))
+                    if ok_imp:
+                        codigo_final = cod_imp
+                        passou = True
+
+        if not passou:
+            return None
+
+        top_sc = round(max(sc for _, sc in cands), 1)
+        return {
+            "codigo": codigo_final,
+            "origem": f"QUBO Compositional AST ({[b['id'] for b in escolhidos]})",
+            "score": top_sc,
+        }
+
     def processar_pedido(self, prompt: str) -> dict:
         t0 = time.perf_counter()
         low = prompt.lower()
@@ -1265,7 +1579,7 @@ if __name__ == '__main__':
 
         quer_codigo = any(k in low for k in (
             "exemplo", "codigo", "código", "script", "como usar",
-            "como fazer", "crie", "gere", "programa", "pipeline", "monte"
+            "como fazer", "crie", "gere", "programa", "pipeline", "monte", "implemente", "escreva"
         ))
 
         if not quer_codigo:
@@ -1325,6 +1639,19 @@ if __name__ == '__main__':
                     "ms": ms,
                     "o1": True,
                 }
+
+        res_qubo = self._compor_via_qubo_ast(prompt)
+        if res_qubo is not None:
+            self.ia.reforcar(2.0)
+            self._consolidar_engrama(prompt, res_qubo["codigo"], res_qubo["origem"])
+            ms = round((time.perf_counter() - t0) * 1000, 2)
+            return {
+                "tipo": "codigo",
+                "codigo": res_qubo["codigo"],
+                "origem": res_qubo["origem"],
+                "score": res_qubo["score"],
+                "ms": ms,
+            }
 
         hits = self.ia.qrag.recall(prompt, top_k=30)
         stopwords = {

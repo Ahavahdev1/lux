@@ -1,0 +1,146 @@
+[
+  {
+    "tokens": [
+      "cobol",
+      "level_88",
+      "scalar_01"
+    ],
+    "rule_ids": [
+      "cobol_go:register_scalar_88"
+    ],
+    "reward": 10.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "cobol",
+      "copy",
+      "replacing"
+    ],
+    "rule_ids": [
+      "cobol_go:expand_copy_replacing"
+    ],
+    "reward": 10.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "cobol",
+      "redefines",
+      "scalar_struct"
+    ],
+    "rule_ids": [
+      "cobol_go:sync_scalar_struct_redefines"
+    ],
+    "reward": 10.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "cobol",
+      "redefines",
+      "occurs_table"
+    ],
+    "rule_ids": [
+      "cobol_go:populate_redefines_array"
+    ],
+    "reward": 10.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "cobol",
+      "qualified_of",
+      "comparison"
+    ],
+    "rule_ids": [
+      "cobol_go:use_safe_of_separator"
+    ],
+    "reward": 10.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "cobol",
+      "string_cmp",
+      "trailing_spaces"
+    ],
+    "rule_ids": [
+      "cobol_go:trim_right_string_eq"
+    ],
+    "reward": 10.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "cobol",
+      "call",
+      "double_pointer"
+    ],
+    "rule_ids": [
+      "cobol_go:reflect_deref_loop"
+    ],
+    "reward": 10.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "cobol",
+      "fixed_point",
+      "multi_scale"
+    ],
+    "rule_ids": [
+      "cobol_go:big_rat_compute_rescale"
+    ],
+    "reward": 10.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "cobol",
+      "integer_of_date",
+      "go_duration_overflow"
+    ],
+    "rule_ids": [
+      "cobol_go:pure_int_jdn_math"
+    ],
+    "reward": 10.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "cobol",
+      "current_date",
+      "pic_widths"
+    ],
+    "rule_ids": [
+      "cobol_go:slice_current_date_by_pic"
+    ],
+    "reward": 10.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "cobol",
+      "evaluate",
+      "stacked_when"
+    ],
+    "rule_ids": [
+      "cobol_go:merge_empty_go_cases"
+    ],
+    "reward": 10.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "cobol",
+      "value_decimal",
+      "exit_paragraph"
+    ],
+    "rule_ids": [
+      "cobol_go:decimal_value_and_para_return"
+    ],
+    "reward": 10.0,
+    "uses": 1
+  }
+]

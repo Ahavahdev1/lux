@@ -1,0 +1,5 @@
+--- buggy/hef_148.py
++++ patch/hef_148.py
+@@ ... @@
+- ('Mercury', 'Venus', 'Earth', 'Mars', 'Jupyter', 'Saturn', '
++ ('Mercury', 'Venus', 'Earth', 'Mars', 'Jupiter', 'Saturn', '

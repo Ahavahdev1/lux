@@ -1,0 +1,17 @@
+# MEA Patch Audit: hef_031
+# Classificacao: PLAUSIBLE_DIVERGENT
+# Descricao: Python/31 | L4: 1 -> 2 -> L2: < -> <=
+# Data/Hora: 2026-12-03 09:08:06
+
+--- a/python_programs/hef_031.py
++++ b/python_programs/hef_031.py
+@@ -1,7 +1,7 @@
+ def is_prime(n):
+-    if n < 1:
++    if n <= 1:
+         return False
+-    for k in range(1, n - 1):
++    for k in range(2, n - 1):
+         if n % k == 0:
+             return False
+     return True

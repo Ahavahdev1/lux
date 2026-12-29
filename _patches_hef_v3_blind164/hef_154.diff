@@ -1,0 +1,19 @@
+# MEA Patch Audit: hef_154
+# Classificacao: PLAUSIBLE_DIVERGENT
+# Descricao: Python/154 | L5: var 'l' -> 'i'
+# Data/Hora: 2026-12-03 09:34:35
+
+--- a/python_programs/hef_154.py
++++ b/python_programs/hef_154.py
+@@ -1,8 +1,8 @@
+-def cycpattern_check(a , b):
++def cycpattern_check(a, b):
+     l = len(b)
+     pat = b + b
+     for i in range(len(a) - l + 1):
+-        for j in range(len(b) - l + 1):
+-            if a[i:i+l] == pat[j:j+l]:
++        for j in range(len(b) - i + 1):
++            if a[i:i + l] == pat[j:j + l]:
+                 return True
+     return False

@@ -1,0 +1,5 @@
+--- buggy/hef_073.py
++++ patch/hef_073.py
+@@ ... @@
+- ans != arr[len(arr) - i - 1]
++ arr[i] != arr[len(arr) - i - 1]

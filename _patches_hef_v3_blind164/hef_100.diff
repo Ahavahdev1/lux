@@ -1,0 +1,11 @@
+# MEA Patch Audit: hef_100
+# Classificacao: PLAUSIBLE_DIVERGENT
+# Descricao: Python/100 | L2: 2 -> 1
+# Data/Hora: 2026-12-03 09:24:09
+
+--- a/python_programs/hef_100.py
++++ b/python_programs/hef_100.py
+@@ -1,2 +1,2 @@
+ def make_a_pile(n):
+-    return [n + 2*i + i for i in range(n)]
++    return [n + 1 * i + i for i in range(n)]

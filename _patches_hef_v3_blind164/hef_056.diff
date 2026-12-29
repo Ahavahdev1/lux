@@ -1,0 +1,16 @@
+# MEA Patch Audit: hef_056
+# Classificacao: PLAUSIBLE_DIVERGENT
+# Descricao: Python/56 | L4: add 'not'
+# Data/Hora: 2026-12-03 09:14:42
+
+--- a/python_programs/hef_056.py
++++ b/python_programs/hef_056.py
+@@ -1,7 +1,7 @@
+ def correct_bracketing(brackets: str):
+     depth = 0
+     for b in brackets:
+-        if b == ">":
++        if not b == '>':
+             depth += 1
+         else:
+             depth -= 1

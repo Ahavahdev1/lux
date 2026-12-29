@@ -1,0 +1,14 @@
+# MEA Patch Audit: hef_013
+# Classificacao: GENUINE_IDENTICAL
+# Descricao: Python/13 | L4: var 'b' -> 'a'
+# Data/Hora: 2026-12-03 09:06:07
+
+--- a/python_programs/hef_013.py
++++ b/python_programs/hef_013.py
+@@ -1,4 +1,4 @@
+ def greatest_common_divisor(a: int, b: int) -> int:
+     while b:
+-        a, b = b, a % b
+-    return b
++        a, b = (b, a % b)
++    return a

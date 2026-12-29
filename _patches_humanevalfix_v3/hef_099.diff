@@ -1,0 +1,31 @@
+# MEA Patch Audit: hef_099
+# Classificacao: GENUINO_EQUIVALENTE
+# Descricao: Python/99 | L11: add not
+# Data/Hora: 2026-11-30 20:48:13
+
+--- a/python_programs/hef_099.py
++++ b/python_programs/hef_099.py
+@@ -1,14 +1,11 @@
+ def closest_integer(value):
+     from math import floor, ceil
+-
+     if value.count('.') == 1:
+-        # remove trailing zeros
+-        while (value[-1] == '0'):
++        while value[-1] == '0':
+             value = value[:-1]
+-
+     num = float(value)
+     if value[-2:] == '.5':
+-        if num > 0:
++        if not num > 0:
+             res = floor(num)
+         else:
+             res = ceil(num)
+@@ -16,6 +13,4 @@
+         res = int(round(num))
+     else:
+         res = 0
+-
+     return res
+-

@@ -1,0 +1,15 @@
+# MEA Patch Audit: hef_055
+# Classificacao: PLAUSIBLE_DIVERGENT
+# Descricao: Python/55 | L6: 2 -> 0
+# Data/Hora: 2026-12-03 09:14:37
+
+--- a/python_programs/hef_055.py
++++ b/python_programs/hef_055.py
+@@ -3,6 +3,6 @@
+         return 0
+     if n == 1:
+         return 1
+-    if n == 2:
++    if n == 0:
+         return 2
+     return fib(n - 1) + fib(n - 2)

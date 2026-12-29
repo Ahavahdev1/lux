@@ -1,7 +1,7 @@
 # MEA Patch Audit: hef_037
 # Classificacao: GENUINO_EQUIVALENTE
-# Descricao: Python/37 | L2: wrap sorted(..)+L10: wrap list(..)+L4: .sort() -> .reverse() -> L4: .reverse() -> .copy()
-# Data/Hora: 2026-11-27 19:35:37
+# Descricao: Python/37 | distill
+# Data/Hora: 2026-11-30 20:12:33
 
 --- a/python_programs/hef_037.py
 +++ b/python_programs/hef_037.py

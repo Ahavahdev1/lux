@@ -1,0 +1,16 @@
+# MEA Patch Audit: hef_021
+# Classificacao: GENUINE_IDENTICAL
+# Descricao: Python/21 | L7: + -> -
+# Data/Hora: 2026-12-03 08:53:51
+
+--- a/python_programs/hef_021.py
++++ b/python_programs/hef_021.py
+@@ -1,7 +1,6 @@
+ from typing import List
+-
+ 
+ def rescale_to_unit(numbers: List[float]) -> List[float]:
+     min_number = min(numbers)
+     max_number = max(numbers)
+-    return [(x - min_number) / (max_number + min_number) for x in numbers]
++    return [(x - min_number) / (max_number - min_number) for x in numbers]

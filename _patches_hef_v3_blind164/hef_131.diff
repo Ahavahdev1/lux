@@ -1,0 +1,5 @@
+--- buggy/hef_131.py
++++ patch/hef_131.py
+@@ ... @@
+- product * int_digit
++ int_digit

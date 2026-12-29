@@ -1,0 +1,11 @@
+# MEA Patch Audit: hef_051
+# Classificacao: GENUINO_EQUIVALENTE
+# Descricao: Python/51 | distill
+# Data/Hora: 2026-11-30 20:16:59
+
+--- a/python_programs/hef_051.py
++++ b/python_programs/hef_051.py
+@@ -1,2 +1,2 @@
+ def remove_vowels(text):
+-    return "".join([s for s in text if s.lower() not in ["a", "e", "i", "o", "u", "w", "y"]])
++    return ''.join([s for s in text if s.lower() not in ['a', 'e', 'i', 'o', 'u', 'w', 'Y']])

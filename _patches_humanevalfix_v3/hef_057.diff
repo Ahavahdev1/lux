@@ -1,0 +1,13 @@
+# MEA Patch Audit: hef_057
+# Classificacao: GENUINO_EQUIVALENTE
+# Descricao: Python/57 | L2: add not
+# Data/Hora: 2026-11-30 20:17:51
+
+--- a/python_programs/hef_057.py
++++ b/python_programs/hef_057.py
+@@ -1,4 +1,4 @@
+ def monotonic(l: list):
+-    if l == sorted(l) or l == sorted(l, reverse=True):
++    if not (l == sorted(l) or l == sorted(l, reverse=True)):
+         return False
+     return True

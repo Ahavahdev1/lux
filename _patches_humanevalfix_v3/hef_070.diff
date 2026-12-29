@@ -1,0 +1,14 @@
+# MEA Patch Audit: hef_070
+# Classificacao: GENUINO_IDENTICO
+# Descricao: Python/70 | L2: False -> True
+# Data/Hora: 2026-11-30 20:19:55
+
+--- a/python_programs/hef_070.py
++++ b/python_programs/hef_070.py
+@@ -1,5 +1,5 @@
+ def strange_sort_list(lst):
+-    res, switch = [], False
++    res, switch = ([], True)
+     while lst:
+         res.append(min(lst) if switch else max(lst))
+         lst.remove(res[-1])

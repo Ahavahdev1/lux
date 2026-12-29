@@ -1,0 +1,20 @@
+# MEA Patch Audit: hef_108
+# Classificacao: GENUINO_IDENTICO
+# Descricao: Python/108 | L6: drop right (n[0] * neg)
+# Data/Hora: 2026-11-30 20:50:59
+
+--- a/python_programs/hef_108.py
++++ b/python_programs/hef_108.py
+@@ -1,8 +1,10 @@
+ def count_nums(arr):
++
+     def digits_sum(n):
+         neg = 1
+-        if n < 0: n, neg = -1 * n, -1 
++        if n < 0:
++            n, neg = (-1 * n, -1)
+         n = [int(i) for i in str(n)]
+-        n[0] = n[0] * neg * -1
++        n[0] = n[0] * neg
+         return sum(n)
+     return len(list(filter(lambda x: x > 0, [digits_sum(i) for i in arr])))

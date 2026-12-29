@@ -1,0 +1,369 @@
+[
+  {
+    "tokens": [
+      "err_bool_flip",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_noteq",
+      "ast_bin_sub",
+      "ast_cmp_lt",
+      "ast_subscript",
+      "type_float",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "dyn:wrap_builtin"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_struct_nesting",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_attribute",
+      "ast_cmp_lt",
+      "ast_subscript",
+      "ast_aug_add",
+      "ast_aug_sub",
+      "type_int",
+      "type_list",
+      "type_str"
+    ],
+    "rule_ids": [
+      "cmp:Lt",
+      "LtE"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_off_by_one",
+      "ast_bin_add",
+      "ast_bin_mod",
+      "type_float"
+    ],
+    "rule_ids": [
+      "expr:drop_term"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_bool_flip",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_aug_add",
+      "ast_subscript",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "const:0",
+      "1"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_for_loop",
+      "ast_subscript",
+      "ast_aug_add",
+      "ast_aug_mult",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "const:0",
+      "1"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_if_branch",
+      "ast_cmp_eq",
+      "ast_attribute",
+      "ast_recursion",
+      "type_function",
+      "type_str",
+      "type_zip"
+    ],
+    "rule_ids": [
+      "cmp:Eq",
+      "NotEq"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_if_branch",
+      "ast_for_loop",
+      "ast_cmp_gt",
+      "ast_subscript",
+      "type_int",
+      "type_list",
+      "type_list_iterator",
+      "type_str"
+    ],
+    "rule_ids": [
+      "cmp:Gt",
+      "GtE"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_off_by_one",
+      "ast_while_loop",
+      "ast_bin_mod",
+      "type_int"
+    ],
+    "rule_ids": [
+      "var:swap"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_struct_nesting",
+      "ast_for_loop",
+      "ast_bin_sub",
+      "ast_attribute",
+      "ast_bin_add",
+      "ast_subscript",
+      "ast_slice",
+      "type_int",
+      "type_list",
+      "type_str"
+    ],
+    "rule_ids": [
+      "expr:drop_term"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_struct_nesting",
+      "ast_attribute",
+      "ast_listcomp",
+      "type_int",
+      "type_range_iterator"
+    ],
+    "rule_ids": [
+      "call_arg:",
+      "1"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_off_by_one",
+      "ast_for_loop",
+      "ast_if_branch",
+      "ast_bin_sub",
+      "ast_cmp_eq",
+      "ast_bin_add",
+      "ast_aug_add",
+      "ast_subscript",
+      "ast_slice",
+      "type_int",
+      "type_str"
+    ],
+    "rule_ids": [
+      "expr:drop_term"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_bin_div",
+      "ast_bin_sub",
+      "ast_bin_add",
+      "ast_subscript",
+      "ast_listcomp",
+      "type_float",
+      "type_list",
+      "type_list_iterator"
+    ],
+    "rule_ids": [
+      "bin:Add",
+      "Sub"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_struct_nesting",
+      "ast_subscript",
+      "ast_listcomp",
+      "type_list",
+      "type_list_iterator",
+      "type_str"
+    ],
+    "rule_ids": [
+      "var:swap"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_off_by_one",
+      "ast_bin_sub",
+      "type_str"
+    ],
+    "rule_ids": [
+      "expr:drop_term"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_runtime_exc",
+      "ast_while_loop",
+      "ast_if_branch",
+      "ast_cmp_lte",
+      "ast_cmp_gt",
+      "ast_cmp_eq",
+      "ast_bin_add",
+      "ast_bin_mod",
+      "ast_attribute",
+      "ast_subscript",
+      "ast_aug_floordiv",
+      "ast_aug_add",
+      "type_int",
+      "type_list",
+      "type_module"
+    ],
+    "rule_ids": [
+      "mine:const_num"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_struct_nesting",
+      "ast_attribute",
+      "ast_cmp_lt",
+      "ast_subscript",
+      "ast_listcomp",
+      "type_Counter",
+      "type_int",
+      "type_list",
+      "type_list_iterator"
+    ],
+    "rule_ids": [
+      "cmp:Lt",
+      "LtE"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_attribute",
+      "type_str"
+    ],
+    "rule_ids": [
+      "dyn:method_swap"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_struct_nesting",
+      "ast_attribute",
+      "ast_subscript",
+      "type_list"
+    ],
+    "rule_ids": [
+      "mine:const_str"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_struct_nesting",
+      "ast_cmp_lt",
+      "ast_listcomp",
+      "type_int",
+      "type_list",
+      "type_list_iterator"
+    ],
+    "rule_ids": [
+      "cmp:Lt",
+      "Gt"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_bool_flip",
+      "ast_if_branch",
+      "ast_for_loop",
+      "ast_cmp_lt",
+      "ast_bin_sub",
+      "ast_cmp_eq",
+      "ast_bin_mod",
+      "type_int"
+    ],
+    "rule_ids": [
+      "mine:const_num",
+      "cmp:Lt",
+      "LtE"
+    ],
+    "reward": 1.4,
+    "uses": 1
+  },
+  {
+    "tokens": [
+      "err_assert_other",
+      "ast_while_loop",
+      "ast_cmp_gt",
+      "ast_if_branch",
+      "ast_bin_mult",
+      "ast_bin_sub",
+      "ast_bin_div",
+      "ast_recursion",
+      "ast_bin_add",
+      "ast_attribute",
+      "ast_aug_mult",
+      "ast_listcomp",
+      "type_enumerate",
+      "type_float",
+      "type_int",
+      "type_list"
+    ],
+    "rule_ids": [
+      "var:swap"
+    ],
+    "reward": 1.0,
+    "uses": 1
+  }
+]

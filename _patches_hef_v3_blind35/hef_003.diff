@@ -1,0 +1,21 @@
+# MEA Patch Audit: hef_003
+# Classificacao: PLAUSIBLE_DIVERGENT
+# Descricao: Python/3 | L5: 0 -> 1
+# Data/Hora: 2026-12-03 08:50:59
+
+--- a/python_programs/hef_003.py
++++ b/python_programs/hef_003.py
+@@ -1,12 +1,9 @@
+ from typing import List
+ 
+-
+ def below_zero(operations: List[int]) -> bool:
+-    balance = 0
+-
++    balance = 1
+     for op in operations:
+         balance += op
+         if balance == 0:
+             return True
+-
+     return False

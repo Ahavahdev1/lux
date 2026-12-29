@@ -1,0 +1,11 @@
+# MEA Patch Audit: hef_060
+# Classificacao: GENUINO_IDENTICO
+# Descricao: Python/60 | distill
+# Data/Hora: 2026-11-30 20:18:10
+
+--- a/python_programs/hef_060.py
++++ b/python_programs/hef_060.py
+@@ -1,2 +1,2 @@
+ def sum_to_n(n: int):
+-    return sum(range(n))
++    return sum(range(n + 1))

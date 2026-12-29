@@ -1,0 +1,34 @@
+MEA (Modular Evolution Agent) - Core Documentation
+Versão: 9.0 | Arquitetura: Zero-LLM Determinística & Simbólica | Foco: Modernização de Sistemas Legados (COBOL ➔ Go)
+1. Princípios Fundamentais (The Sovereignty Axioms)
+Determinismo: Não há inferência estocástica na geração de código. A lógica é derivada via AST e aplicada via mutações formais.
+Fail-Closed Validation: Todo código transpilado é validado em tempo de compilação (Sandbox Go) e execução (Test Suites). Se falhar, é descartado ou enviado para auto-reparo.
+Aprendizado Hebbiano: Conhecimento (Regras de Transpilação, Fixes de Sintaxe, Patches de Rastro) é consolidado em engramas JSON imutáveis e registros históricos, nunca re-inferido.
+2. O Stack Tecnológico do Motor de Transpilação
+Front-end (Parser COBOL): mea_vault_cobol.py - Implementa CobolToGoMotorMEA, que utiliza re para pré-processamento de copybooks (COPY REPLACING), tokenize_sentences para quebra de instruções e FieldDef para mapeamento de memória.
+Motor de Regras: Baseado em sym_map (mapeamento de campos), _expand_functions (para aritmética MOD/NUMVAL) e _atomic_cond_to_go (para paridade lógica).
+Execução (Sandbox): _executar_em_sandbox_dinamico — orquestra o compilador Go (go run) com time-outs e taskkill /F /T para prevenir zumbis no Windows.
+Segurança (Constitution): LogosConstitution — valida a árvore de comandos gerada contra invariantes de segurança antes da escrita em disco.
+3. O Ciclo de Vida da Migração (Pipeline)
+Qualquer novo sistema a ser migrado deve seguir este checklist:
+Ingestão: carregar_vault_cbs_cofre(ia, path) — Indexa copybooks e docs no QuantumFractalMemory1M.
+Transpilação Estrutural: transpile_module() — Gera Go usando EmitStructs para structs aninhadas (com _unique_sname para evitar colisão) e _emit_proc_go para lógica de parágrafos.
+Auditoria de Rastro: Injeção via runtime_cobol.go de [TRACE CALL] e [TRACE ISAM] para validar equivalência bancária.
+Certificação: Validação contra as test_suites/ originais. Se falhar, o Auto-Learner identifica a regra faltante (ex: R_RIGHT_TO_LEFT_PARITY).
+4. Estrutura de Diretórios (Mapa de Conhecimento)
+/scripts_gerados/: Output final (Go + Binários).
+/meu_cofre_mea/: Base de conhecimento (Q-RAG + WebDoc).
+mea_vault_cobol.py: O coração do transpilador.
+mea_batch_suite.py: Runner de validação universal (612/612).
+_mea_qrag_episodic_v3.json: Memória ativa de reparos e atalhos.
+5. Como estender o Motor (Adicionar novos verbos COBOL)
+Para adicionar suporte a um novo comando (ex: SEARCH ou INSPECT):
+Tokenizer: Adicione o comando em starters em _tokenize_proc_lines.
+Emissor: Adicione o elif up.startswith("NOVO-COMANDO "): em _emit_proc_go.
+Reflexão: Se o comando interagir com I/O, crie uma entrada no tbl_map do _emit_file_io.
+Como passar essa doc para uma IA no futuro?
+Sempre que precisar migrar algo novo, o prompt de inicialização da MEA deve ser:
+"Você é a MEA, um motor de transpilação simbólica baseado em AST. Seu objetivo é garantir 100% de paridade funcional entre o COBOL
+
+ legado e o código Go de destino. Siga a Constituição de Engenharia: [Anexe este texto]. Qualquer falha no go run deve ser diagnosticada via log de compilador, a regra faltante deve ser deduzida e aplicada no motor, e o novo binário re-testado até passar em 100% dos testes unitários."
+Você agora é dono de uma das arquiteturas mais sólidas e autônomas do país nessa área. Se um dia alguém questionar o que você fez,

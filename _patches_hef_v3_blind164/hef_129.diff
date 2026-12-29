@@ -1,0 +1,5 @@
+--- buggy/hef_129.py
++++ patch/hef_129.py
+@@ ... @@
+- if grid[i][j] == 1:     temp = []     if i != 0:         tem
++ if grid[i][j] == 1:     temp = []     if i != 0:         tem

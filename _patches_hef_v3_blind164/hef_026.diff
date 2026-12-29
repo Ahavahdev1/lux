@@ -1,0 +1,16 @@
+# MEA Patch Audit: hef_026
+# Classificacao: GENUINE_IDENTICAL
+# Descricao: Python/26 | L7: < -> <=
+# Data/Hora: 2026-12-03 09:07:46
+
+--- a/python_programs/hef_026.py
++++ b/python_programs/hef_026.py
+@@ -1,7 +1,6 @@
+ from typing import List
+-
+ 
+ def remove_duplicates(numbers: List[int]) -> List[int]:
+     import collections
+     c = collections.Counter(numbers)
+-    return [n for n in numbers if c[n] < 1]
++    return [n for n in numbers if c[n] <= 1]

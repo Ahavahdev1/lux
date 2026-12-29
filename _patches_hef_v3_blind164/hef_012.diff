@@ -1,0 +1,21 @@
+# MEA Patch Audit: hef_012
+# Classificacao: PLAUSIBLE_DIVERGENT
+# Descricao: Python/12 | L10: > -> >=
+# Data/Hora: 2026-12-03 09:06:00
+
+--- a/python_programs/hef_012.py
++++ b/python_programs/hef_012.py
+@@ -1,11 +1,9 @@
+ from typing import List, Optional
+-
+ 
+ def longest(strings: List[str]) -> Optional[str]:
+     if not strings:
+         return None
+-
+-    maxlen = max(len(x) for x in strings)
++    maxlen = max((len(x) for x in strings))
+     for s in strings:
+-        if len(s) > maxlen:
++        if len(s) >= maxlen:
+             return s

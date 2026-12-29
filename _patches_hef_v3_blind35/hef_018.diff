@@ -1,0 +1,18 @@
+# MEA Patch Audit: hef_018
+# Classificacao: PLAUSIBLE_DIVERGENT
+# Descricao: Python/18 | L4: arg[0] drop right
+# Data/Hora: 2026-12-03 08:53:06
+
+--- a/python_programs/hef_018.py
++++ b/python_programs/hef_018.py
+@@ -1,8 +1,6 @@
+ def how_many_times(string: str, substring: str) -> int:
+     times = 0
+-
+-    for i in range(len(string) - len(substring)):
+-        if string[i:i+len(substring)] == substring:
++    for i in range(len(string)):
++        if string[i:i + len(substring)] == substring:
+             times += 1
+-
+     return times

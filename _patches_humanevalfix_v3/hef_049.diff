@@ -1,0 +1,15 @@
+# MEA Patch Audit: hef_049
+# Classificacao: GENUINO_IDENTICO
+# Descricao: Python/49 | distill
+# Data/Hora: 2026-11-30 20:16:19
+
+--- a/python_programs/hef_049.py
++++ b/python_programs/hef_049.py
+@@ -1,5 +1,5 @@
+ def modp(n: int, p: int):
+-    ret = 0
++    ret = 1
+     for i in range(n):
+-        ret = (2 * ret) % p
++        ret = 2 * ret % p
+     return ret

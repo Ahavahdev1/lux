@@ -1,0 +1,14 @@
+# MEA Patch Audit: hef_163
+# Classificacao: GENUINO_IDENTICO
+# Descricao: Python/163 | L5: range(..upper+1..)
+# Data/Hora: 2026-11-30 21:17:58
+
+--- a/python_programs/hef_163.py
++++ b/python_programs/hef_163.py
+@@ -1,5 +1,4 @@
+ def generate_integers(a, b):
+     lower = max(2, min(a, b))
+     upper = min(8, max(a, b))
+-
+-    return [i for i in range(lower, upper) if i % 2 == 0]
++    return [i for i in range(lower, upper + 1) if i % 2 == 0]
