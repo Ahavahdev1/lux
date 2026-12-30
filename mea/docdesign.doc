@@ -1,0 +1,143 @@
+🧠 Especificação Técnica Sênior: Cérebro 3D Quântico-Fractal (MEA Web Qrag)
+Propósito: Documentar a topologia, física 3D, contratos de dados REST, pipeline de eventos em tempo real e APIs públicas de JavaScript do motor visual Cérebro Vivo (static/js/graph.js) integrado ao MEA Vault Enterprise (mea_vault_app.py).
+1. Visão Arquitetural & Fluxo de Dados
+O Cérebro 3D não é uma mera animação decorativa; ele é um Grafo Topológico Poliedral Vivo que espelha em tempo real a estrutura AST (Abstract Syntax Tree) e as Relações Semânticas Fractais armazenadas no índice em memória (QuantumFractalMemory1M).
+Text
+[Backend: mea_vault_app.py]
+   ├── sync_cofre()          ──> Indexa AST + Q-RAG 64-Qubits (SimHash + Fase Fractal)
+   ├── GET /api/graph        ──> Extrai até 80 nós + Arestas AST (peso 95) + Arestas Semânticas (>= 25%)
+   └── GET /api/live_feed    ──> Fila Circular (deque maxlen=100) para eventos externos (from_ui=False)
+          │
+          ▼ (JSON REST)
+[Frontend: static/js/graph.js]
+   ├── layoutConcentricPolyhedron() ──> Distribui nós em 3 camadas (Núcleo, Média, Periferia)
+   ├── animate() [60 FPS Canvas 2D] ──> Projeção 3D (Yaw/Pitch), Icosaedro Áureo, Ondas de Choque & Feixes
+   ├── updateGlassHud()             ──> Painel Glassmorphism reativo ao Hover (Mouse ou Árvore/Terminal)
+   └── APIs Globais (window.*)      ──> Pontos de extensão para plugar qualquer módulo externo
+2. Contrato de Dados do Backend (mea_vault_app.py)
+2.1 Endpoint Estrutural: GET /api/graph
+Retorna a topologia atual do cofre indexado.
+Schema de Resposta:
+JSON
+{
+  "nodes": [
+    {
+      "id": "mea/qrag_1m.py",
+      "label": "qrag_1m.py",
+      "group": "py"
+    }
+  ],
+  "edges": [
+    {
+      "source": "mea_vault_app.py",
+      "target": "mea/qrag_1m.py",
+      "weight": 95.0,
+      "type": "ast_dependency"
+    },
+    {
+      "source": "mea/qrag.py",
+      "target": "mea/fractal.py",
+      "weight": 68.4,
+      "type": "semantic"
+    }
+  ]
+}
+Limite Atual: Até 80 arquivos filtrados (INTEL_STATE["arquivos_filtrados"][:80]).
+Tipos de Aresta (type):
+"ast_dependency": Peso fixo 95.0. Extraída deterministicamente por calcular_impacto_arquivo() (imports e referências de código .py/.js/.ts/.html). Desenhada em Ciano (#38bdf8).
+"semantic": Peso variável 25.0 a 100.0. Extraída via qrag.recall(conteudo[:700], top_k=5). Desenhada em Roxo (#a855f7).
+2.2 Endpoint de Telemetria / Excitação Sináptica: GET /api/live_feed?after={seq}
+Qualquer script Python externo, CLI, MCP Server ou teste automatizado que invocar POST /api/ask, POST /api/firewall, POST /api/checklist, POST /api/gitcheck, GET /api/truth ou POST /api/debug_trace com "from_ui": false injeta um evento em LIVE_FEED.
+Consumo pelo Frontend (static/js/vault.js): Um poller consulta /api/live_feed?after=_lastSeq periodicamente e dispara window.triggerGraphPulse(ev.source, ev.status, ev.score) para cada novo evento.
+3. Motor Matemático & Topologia 3D (static/js/graph.js)
+3.1 Geometria Espacial (Layout Poliedral Concêntrico)
+A função layoutConcentricPolyhedron(rawNodes, rawEdges) calcula o grau de conectividade (deg[n.id]) de cada nó e o posiciona em 3 camadas esféricas concêntricas usando distribuição de Espiral de Fibonacci (φ = π * (3 - √5)):
+Camada 0 (Núcleo — layer = 0): Top 20% dos nós com maior grau de conexão (ou deg >= 6). Raio pequeno (próximo ao centro gravitacional).
+Camada 1 (Camada Média — layer = 1): Próximos 35% nós mais conectados. Raio intermediário.
+Camada 2 (Periferia — layer = 2): Nós menos conectados ou isolados. Alocados próximos à casca externa.
+3.2 Casca Externa (Icosaedro Áureo)
+buildIcosahedronShell(radius) constrói os 12 vértices de um icosaedro regular usando a Proporção Áurea 
+t
+=
+1
++
+5
+2
+t= 
+2
+1+ 
+5
+​
+ 
+​
+ 
+, projetando uma malha poliédrica rotativa ao redor do cofre.
+3.3 Projeção 3D e Câmera (project3D & cam)
+Câmera (cam): Mantém ângulos atuais e alvos interpolados (rotX, rotY, targetRotX, targetRotY, zoom, targetZoom) com suavização (lerp) a 60 FPS.
+Projeção Perspectiva: Rotação Euleriana (Yaw no eixo Y, Pitch no eixo X) com distância focal fixa (fov) e atenuação de profundidade (depthAlpha) — rótulos na face traseira (p.z >= 55) ficam ocultos, exceto quando destacados ou em hover.
+4. Paleta Semântica Unificada & Sincronização Visual
+Tanto a árvore lateral (static/js/vault.js ➔ fileItemHtml) quanto os nós do Cérebro 3D (static/js/graph.js ➔ MEA_EXT_COLORS) compartilham estritamente o mesmo mapeamento cromático por extensão:
+Extensão	Cor Hex	Significado / Domínio
+.py	#38bdf8	Código Python / Backend / Motores
+.md	#a855f7	Documentação / Conhecimento / Regras
+.json	#f59e0b	Configurações / Schemas
+.txt	#34d399	Notas / Logs / Especificações
+.html	#fb923c	Templates Web
+.js	#facc15	Lógica Frontend
+.css	#ec4899	Estilização / Temas
+.pdf	#ef4444	Documentos Binários Portáteis
+.docx	#3b82f6	Documentos Corporativos Word
+Ativo / Hover	#ffffff	Nó selecionado ou sob foco
+5. APIs Públicas no Frontend (Pontos de Integração)
+Qualquer módulo JS, plugin, extensão ou automação pode controlar o Cérebro 3D chamando as funções expostas no escopo global window:
+5.1 window.drawGraph() (Assíncrona)
+Quando chamar: Sempre que houver alteração estrutural no cofre (sync_cofre, upload de arquivo, criação/exclusão de nota, toggle de arquivo fantasma).
+Efeito: Faz fetch('/api/graph'), recalcula layoutConcentricPolyhedron e reinicia o loop 3D preservando a câmera.
+5.2 window.triggerGraphPulse(sourceStr, status, score)
+Parâmetros:
+sourceStr (string): String de fontes separadas por " + " ou " :: " (ex: "mea_vault_app.py :: sync_cofre + mea/qrag_1m.py").
+status (string): Status da operação (ex: "APROVADO_DIRETO_MEA", "VETO_NUMERICO_ALUCINACAO", "ABSTENCAO_ACIONADA", "ERROR").
+score (number): Ressonância percentual (0 a 100).
+Efeito:
+Gera ondas de choque (shockwaves) a partir do núcleo central na cor correspondente ao status (Verde/Ciano para aprovado, Vermelho para veto/erro, Âmbar para abstenção).
+Dispara feixes de luz 3D (pulses) com interpolação cúbica (ease-out) do núcleo até os nós citados em sourceStr, acendendo o brilho (glow = 1.0) e registrando lastPulse.
+5.3 window.highlightNodeFromTree(filePath)
+Parâmetros: filePath (string | null) — Caminho relativo completo, nome do arquivo (ex: "qrag_1m.py") ou string com âncora ("mea/qrag_1m.py :: deactivate_prefix"). Passar null limpa o destaque.
+Resolução Inteligente: Limpa sufixos :: * e normaliza barras (\ ➔ /). Busca por match exato (n.id === cleanP), sufixo de diretório (n.id.endsWith('/' + cleanP)) ou nome de arquivo (n.label === cleanP).
+Efeito:
+Define window.MEA_TREE_HOVER_ID = target.id (impedindo que o loop animate() a 60 FPS apague o foco enquanto o mouse estiver fora do canvas).
+Acende target.glow = 1.0 na cor da extensão.
+Chama focusNode3D(target) (rotaciona a câmera suavemente para trazer o nó ao hemisfério frontal).
+Chama updateGlassHud(cv, target.id) (exibe o card flutuante com métricas AST, conexões e barras de ressonância).
+5.4 Delegação Universal de Hover (window._meaUniversalHoverBound)
+Listener global registrado em document (mouseover / mouseout). Intercepta automaticamente qualquer elemento DOM que possua:
+Classe .term-file-link (links gerados no Quantum Shell),
+Classe .mea-cite-chip (fontes ressonantes no Chat Factual),
+Ou qualquer atributo [onclick*="openNote("].
+Extrai o identificador do arquivo e invoca window.highlightNodeFromTree().
+6. Guia Rápido: Como Plugar Novas Funcionalidades no Cérebro
+Caso A: Quero excitar o Cérebro 3D a partir de um Script Python Externo / CLI / Agente IA
+Basta fazer um POST para /api/ask (ou /api/firewall, /api/gitcheck, etc.) passando "from_ui": false:
+Python
+import requests
+requests.post("http://127.0.0.1:8002/api/ask", json={
+    "query": "Como funciona sync_cofre?",
+    "use_ollama": False,
+    "from_ui": False  # <- Obrigatório para emitir o evento no LIVE_FEED e pulsar o Cérebro!
+})
+Caso B: Quero adicionar suporte visual a uma nova extensão (ex: .rs para Rust ou .sql)
+Backend (mea_vault_app.py): Garanta que .rs ou .sql esteja em TEXT_EXTS e no vault_config.json (include_exts).
+Frontend (static/js/graph.js): Adicione a cor em window.MEA_EXT_COLORS e em _extMap dentro de animate().
+Frontend (static/js/vault.js): Adicione a mesma cor em _extPalette dentro de fileItemHtml().
+Caso C: Quero criar um novo componente HTML que interaja com o Cérebro ao passar o mouse
+Não é necessário escrever JS extra! Apenas adicione onclick="openNote('caminho/arquivo.py')" (ou a classe .term-file-link) ao elemento HTML gerado. A Delegação Universal de Hover detectará automaticamente e sincronizará com o Cérebro 3D.
+Caso D: Quero disparar uma animação customizada de pulso via JavaScript (ex: ao finalizar um Teste ou Deploy)
+JavaScript
+if (typeof window.triggerGraphPulse === 'function') {
+    window.triggerGraphPulse("meu_modulo.py + testes.py", "APROVADO_DIRETO_MEA", 99.9);
+}
+7. Regras de Ouro & Armadilhas Conhecidas (Para Futuros Agentes/Devs)
+Loop animate() vs Hover Externo: Nunca tente controlar cam.hoverId externamente para hover fora do canvas, pois animate() recalcula bestHover usando cam.mouseX / cam.mouseY a cada frame e o sobrescreverá em 16ms. Use sempre window.MEA_TREE_HOVER_ID (ou window.highlightNodeFromTree).
+Performance & CSS Flat (no-shadow): O arquivo static/css/mea-theme.css aplica box-shadow: none !important nos painéis principais para garantir fluidez de arrasto magnético (docking). Novas animações no Quantum Shell ou HUD devem utilizar exclusivamente propriedades aceleradas por GPU (transform, opacity, background-position).
+Cache Busting: O arquivo templates/vault.html carrega graph.js?v=..., vault.js?v=... e mea-theme.css?v=.... Sempre que alterar arquivos estáticos em static/, atualize o parâmetro ?v= em templates/vault.html para garantir invalidação imediata de cache nos navegadores clientes.
+Você pode salvar este documento diretamente no seu cofre como docs/ARQUITETURA_CEREBRO_3D.md (ou CEREBRO_MEA_SPECS.md) para que ele seja indexado pelo próprio MEA! Assim, até quando você perguntar para o chat do MEA "Como conecto uma nova extensão no cérebro?", ele responderá em ~5ms com precisão absoluta! 🚀🧠🛡️

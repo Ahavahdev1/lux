@@ -1,0 +1,797 @@
+
+Abaixo está a documentação técnica completa e fiel ao código real inspecionado, escrita em formato de especificação arquitetural sênior para que qualquer IA ou engenheiro que receber este documento entenda 100% do funcionamento, matemática, fluxos de dados, contratos de API e gargalos reais da MEA.
+Nota de rigor técnico (Fronteira do que foi inspecionado):
+Tudo abaixo descreve com precisão os módulos que foram lidos diretamente (__init__.py, quantum_brain.py, qrag_1m.py, mea_annealer_engine.py, fractal.py, mea_synthesizer.py, evolution.py e o pipeline run_arc_agi_evolutivo.py).
+Na seção final, está explicitado exatamente quais módulos do __init__.py ainda não foram inspecionados (agi.py, agents.py, colmeia.py, cognition.py, logic.py, ast_coder.py, qrag.py, memory.py) — onde possivelmente residem os fluxos extras de orquestração de agentes / LLM-como-professor além de QuantumBrain.pensar().
+Especificação Técnica Completa — MEA (Multi-Agent Enterprise Agent) v14.5 / v14.8
+1. Visão Geral e Arquitetura Federada (mea/__init__.py)
+A MEA é uma arquitetura híbrida Zero-LLM no caminho rápido / LLM-opcional sob demanda, estruturada via PEP 562 Lazy Loader Federado (__getattr__ + _LAZY_REGISTRY).
+Federação de Diretórios
+Na inicialização do pacote mea, o __init__.py une dois diretórios no mesmo namespace Python (__path__ e sys.path.insert(0, ...)):
+C:\Mea_bot_git_Qauntum100%\mea (prioritário — onde vive, por exemplo, mea_annealer_engine.py)
+C:\MEA_Web_Qrag\mea (núcleo Web, Q-RAG 1M, QuantumBrain, Synthesizer, Fractal, Evolution, Segurança)
+Os submódulos só são importados na memória quando solicitados pela primeira vez, evitando cold start pesado.
+Mapa dos Módulos Principais
+Componente	Arquivo	Papel Real no Sistema
+QuantumBrain	mea/quantum_brain.py	Controlador harmônico (theta), ponte QUBO→Annealer, simulador Clifford e gateway LLM local (Ollama)
+VectorizedCliffordEngine	mea/quantum_brain.py	Simulador quântico exato de estabilizadores (Gottesman-Knill) em NumPy SIMD
+MEAAnnealerSolver	mea/mea_annealer_engine.py	Otimizador combinatório Ising/QUBO compilado em LLVM/Numba (CSR paralelo)
+QuantumFractalMemory1M	mea/qrag_1m.py	Memória associativa híbrida (Índice Invertido IDF + SimHash 64-bit + Mandelbrot 2D)
+FractalQuantumCompressor	mea/fractal.py	Motor fractal 2D (Pirâmide Wavelet de Mandelbrot, Born e MCMC)
+MEASynthesizer	mea/mea_synthesizer.py	Sintetizador linguístico Zero-LLM (Guematria + arcos sintáticos) + Inspetor AST profundo
+EvolutionaryPatcher	mea/evolution.py	Vacinas sintáticas de runtime (Python 3.11+) e Sandbox Zero-Trust para execução de código
+2. Núcleo de Decisão, Otimização e Simulação Quântica
+2.1 QuantumBrain (mea/quantum_brain.py v14.5)
+O QuantumBrain mantém um estado interno de coerência escalar theta limitado a 
+θ
+∈
+[
+0.05
+,
+π
+2
+]
+θ∈[0.05, 
+2
+π
+​
+ ]
+, modulado pela Proporção Áurea 
+ϕ
+=
+1
++
+5
+2
+≈
+1.6180339
+ϕ= 
+2
+1+ 
+5
+​
+ 
+​
+ ≈1.6180339
+.
+Dinâmica do Pulso Harmônico (pulse / reset)
+reset(theta_value=π/2): fixa 
+θ
+∈
+[
+0
+,
+π
+2
+]
+θ∈[0, 
+2
+π
+​
+ ]
+.
+pulse(success, severity=0.5):
+Sucesso (True): aproxima 
+θ
+θ
+ de 
+π
+2
+2
+π
+​
+ 
+ pela razão áurea:
+θ
+←
+θ
++
+π
+2
+−
+θ
+ϕ
+⋅
+(
+1
+−
+0.1
+⋅
+severity
+)
+θ←θ+ 
+ϕ
+2
+π
+​
+ −θ
+​
+ ⋅(1−0.1⋅severity)
+
+(faz snap para 
+π
+2
+2
+π
+​
+ 
+ se 
+∣
+θ
+−
+π
+2
+∣
+<
+0.005
+∣θ− 
+2
+π
+​
+ ∣<0.005
+).
+Falha (False): aplica decaimento exponencial:
+θ
+←
+max
+⁡
+(
+0.05
+,
+θ
+⋅
+e
+−
+severity
+⋅
+ϕ
+)
+θ←max(0.05,θ⋅e 
+−severity⋅ϕ
+ )
+collapse(): medição binária via Regra de Born: retorna "PROCEED" com probabilidade 
+P
+=
+sin
+⁡
+2
+(
+θ
+)
+P=sin 
+2
+ (θ)
+, ou "ROLLBACK" com 
+1
+−
+sin
+⁡
+2
+(
+θ
+)
+1−sin 
+2
+ (θ)
+.
+calcular_fator_entropia(): 
+(
+1
+−
+sin
+⁡
+(
+θ
+)
+)
+⋅
+ϕ
+∈
+[
+0
+,
+≈
+1.537
+]
+(1−sin(θ))⋅ϕ∈[0,≈1.537]
+.
+get_cognitive_profile(): converte ratio = theta / (π/2) em hiperparâmetros cognitivos:
+temperature = 0.05 + ratio * 0.35 (0.05 a 0.40)
+memory_mode = "local_ml" se ratio < 0.618 senão "json_fast"
+ast_strictness = "tyrannical" se ratio < 0.382 senão "standard"
+max_attempts = max(3, int(3 + 8 * ratio))
+VectorizedCliffordEngine
+Simulador quântico real (Gottesman-Knill / Aaronson-Gottesman) usando tabelas booleanas table_x, table_z de shape (2N, N) e vetor phases (uint8 mod 4), suportando portas Clifford (H, S, CNOT), _rowsum e medição projetiva em tempo 
+O
+(
+N
+2
+)
+O(N 
+2
+ )
+. É usado em criar_circuito(n) e simular_emaranhamento_ghz(n), não participando da otimização QUBO.
+Acoplamento QuantumBrain ↔ MEAAnnealerSolver
+otimizar_combinatorio(Q, n_vars) chama diretamente self.annealer.solve_qubo(Q, num_variables=n_vars).
+Ponto crítico de arquitetura: otimizar_combinatorio não repassa self.theta nem initial_temp para solve_qubo. Portanto, chamar brain.pulse() não altera o comportamento do recozimento, a menos que o chamador leia brain.calcular_fator_entropia() / brain.theta e chame brain.annealer.solve_ising(..., initial_temp=...) diretamente.
+2.2 MEAAnnealerSolver (mea/mea_annealer_engine.py v14.5)
+Solucionador QUBO/Ising de alta velocidade compilado com Numba @njit(fastmath=True, parallel=True) sobre matriz de adjacência esparsa CSR (offsets, adj_nodes, adj_weights).
+Parâmetros Default
+steps = 1400, initial_temp = 3.8, restarts = 128, gamma = 1.4.
+Conversão QUBO → Ising (solve_qubo)
+Para variáveis binárias 
+x
+u
+∈
+{
+0
+,
+1
+}
+x 
+u
+​
+ ∈{0,1}
+ convertidas em spins 
+s
+u
+∈
+{
+−
+1
+,
++
+1
+}
+s 
+u
+​
+ ∈{−1,+1}
+ via 
+x
+u
+=
+s
+u
++
+1
+2
+x 
+u
+​
+ = 
+2
+s 
+u
+​
+ +1
+​
+ 
+:
+h
+u
++
+=
+Q
+u
+u
+2
+h 
+u
+​
+ += 
+2
+Q 
+uu
+​
+ 
+​
+ 
+ para termos diagonais
+Para cada par 
+u
+≠
+v
+u
+
+=v
+: 
+J
+min
+⁡
+(
+u
+,
+v
+)
+,
+max
+⁡
+(
+u
+,
+v
+)
++
+=
+Q
+u
+v
+4
+J 
+min(u,v),max(u,v)
+​
+ += 
+4
+Q 
+uv
+​
+ 
+​
+ 
+, 
+h
+u
++
+=
+Q
+u
+v
+4
+h 
+u
+​
+ += 
+4
+Q 
+uv
+​
+ 
+​
+ 
+ e 
+h
+v
++
+=
+Q
+u
+v
+4
+h 
+v
+​
+ += 
+4
+Q 
+uv
+​
+ 
+​
+ 
+.
+Algoritmo Interno por Restart (_single_run_harmonic_concave_csr)
+Escala automática de temperatura: temp_calibrada = temp_base * median(|adj_weights|) (ou 1.0 se sem arestas).
+Recozimento Harmônico de Curvatura Côncava (
+γ
+=
+1.4
+γ=1.4
+):
+Em cada passo 
+t
+∈
+[
+0
+,
+steps
+)
+t∈[0,steps)
+:
+progresso
+=
+(
+t
+steps
+)
+γ
+,
+T
+(
+t
+)
+=
+max
+⁡
+(
+0.005
+,
+T
+calibrada
+⋅
+cos
+⁡
+(
+π
+2
+⋅
+progresso
+)
+)
+progresso=( 
+steps
+t
+​
+ ) 
+γ
+ ,T(t)=max(0.005,T 
+calibrada
+​
+ ⋅cos( 
+2
+π
+​
+ ⋅progresso))
+
+Varre todos os nós mantendo h_eff[i] incrementalmente via CSR e aceita flips por Metropolis (
+Δ
+E
+<
+0
+ΔE<0
+ ou 
+u
+<
+e
+−
+Δ
+E
+/
+T
+u<e 
+−ΔE/T
+ 
+).
+Quench Multi-Pass com Destravamento de Platô: após o recozimento, parte de best_spins e executa até 4 passagens combinando descida gulosa (
+Δ
+E
+<
+−
+10
+−
+7
+ΔE<−10 
+−7
+ 
+) com inversão de fronteira neutra (
+∣
+Δ
+E
+∣
+≤
+10
+−
+7
+∣ΔE∣≤10 
+−7
+ 
+) para escapar de platôs degenerados.
+Seleção Paralela: roda restarts = 128 trajetórias em paralelo (prange) e retorna o mínimo global de energia encontrado.
+3. Memória Associativa e Geometria Fractal (qrag_1m.py + fractal.py)
+3.1 Mapeamento Fractal 2D (fractal.py e _simhash_fractal_*_numba)
+Qualquer estado de 64 bits st (gerado por SimHash dos tokens de um documento) é dividido em low (32 bits inferiores) e high (32 bits superiores) e projetado no plano complexo de Mandelbrot via Pirâmide Wavelet de 4 oitavas (pesos 66.7% / 20.0% / 8.5% / 4.8%):
+c
+real
+∈
+[
+−
+2.0
+,
+0.7
+]
+c 
+real
+​
+ ∈[−2.0,0.7]
+ com pesos [1.80, 0.54, 0.23, 0.13] sobre os bytes de low.
+c
+imag
+∈
+[
+−
+1.2
+,
+1.2
+]
+c 
+imag
+​
+ ∈[−1.2,1.2]
+ com pesos [1.60, 0.48, 0.20, 0.12] sobre os bytes de high.
+Itera-se 
+z
+k
++
+1
+=
+z
+k
+2
++
+c
+z 
+k+1
+​
+ =z 
+k
+2
+​
+ +c
+ por max_iter = 30 (na Q-RAG 1M) ou 32 (no FractalQuantumCompressor):
+Módulo (mod): 
+e
+−
+escape_step
+/
+max_iter
+e 
+−escape_step/max_iter
+ 
+ se divergir (
+∣
+z
+∣
+>
+2
+∣z∣>2
+), ou 
+1
+1
++
+∣
+z
+∣
+1+∣z∣
+1
+​
+ 
+ se convergir.
+Fase (phase): 
+atan2
+⁡
+(
+Im
+⁡
+(
+z
++
+c
+)
+,
+Re
+⁡
+(
+z
++
+c
+)
+)
+atan2(Im(z+c),Re(z+c))
+.
+3.2 QuantumFractalMemory1M (mea/qrag_1m.py v4)
+Motor de memória em RAM + snapshot atômico em disco (arrays.npz + vault_index.pkl) e persistência SQLite opcional (WAL, synchronous=OFF).
+Pipeline de Indexação (remember / remember_batch)
+Normaliza acentos (_ACENTOS_TRANS), preserva _, remove pontuação (_PUNCT_TRANS), aplica sinônimos/frases corporativas PT-BR, filtra _STOPWORDS_PT e aplica stemming PT (_stem_pt).
+Cada token vira hash 64-bit (MD5[:16]).
+Em paralelo (Numba prange), calcula SimHash 64-bit (states[d]), phases[d] e mods[d].
+Atualiza o índice invertido _inverted_index[token] -> array('I') e marca _active[d] = True.
+deactivate_prefix(prefix) permite invalidação lógica em 
+O
+(
+N
+)
+O(N)
+ sem reconstruir arrays.
+Pipeline de Recuperação (recall(query, top_k))
+Extrai tokens e entidades da query; calcula IDF de cada token:
+IDF
+(
+t
+)
+=
+ln
+⁡
+(
+1
++
+N
+−
+df
+(
+t
+)
++
+0.5
+df
+(
+t
+)
++
+0.5
+)
++
+0.5
+IDF(t)=ln(1+ 
+df(t)+0.5
+N−df(t)+0.5
+​
+ )+0.5
+Acumula IDF no buffer thread-local (_accum_idf_numba) e filtra até 64 candidatos acima de 0.24 * soma_idf (_top64_numba).
+Calcula o score final quantum_resonance (
+×
+100
+×100
+) combinando:
+0.80 * cov_all (cobertura ponderada por IDF em key + category + content, exigindo cov_doc >= 0.24)
+0.15 * fid_64 (similaridade de Hamming nos 64 bits do SimHash: 
+1
+−
+popcount
+(
+q
+⊕
+d
+)
+64
+1− 
+64
+popcount(q⊕d)
+​
+ 
+)
+0.05 * fase_mod (
+min
+⁡
+(
+1
+,
+cos
+⁡
+(
+∣
+q
+phase
+−
+d
+phase
+∣
+)
++
+1
+2
+⋅
+mod
+d
+)
+min(1, 
+2
+cos(∣q 
+phase
+​
+ −d 
+phase
+​
+ ∣)+1
+​
+ ⋅mod 
+d
+​
+ )
+)
+Bônus de chave (+0.08 proporcional se cov_doc >= 0.40) e penalidade pen_ent ([0.35, 1.0]) se entidades da query faltarem no documento.
+Limitação Comprovada do _top64_numba
+O kernel _top64_numba atualiza o top-64 usando elif v > min_val: (comparação estrita). Quando mais de 64 documentos compartilham exatamente os mesmos tokens da query (empate total de IDF), os 64 primeiros índices inseridos ocupam todos os slots e documentos novos ficam invisíveis no recall() — a menos que documentos antigos (como sonhos) sejam desativados via deactivate_prefix("dream_") ou diferenciados por assinaturas ricas.
+4. Como a MEA Aprende e Sonha (Arquitetura Evolutiva & Self-Play)
+A capacidade adaptativa da MEA em tarefas simbólicas/combinatórias (como no pipeline run_arc_agi_evolutivo.py) opera em 4 camadas acopladas, onde a Q-RAG e o Annealer atuam como memória e motor de decisão:
+4.1 Ciclo de Aprendizado Entre Passadas
+Percepção / Assinatura Estrutural: extrai descritores da tarefa (razão de dimensões, objetos conexos, contagem/preservação de cores, divisores, densidade de fundo, simetrias) para formar uma chave sig sem vazar IDs.
+Memória Associativa (Q-RAG): qrag.recall(sig) recupera soluções passadas (arc_solved) e sonhos (arc_dream), convertendo quantum_resonance em energia negativa na diagonal da QUBO.
+Bandit UCB + Matriz de Afinidade pairs:
+Cada (sig, operador) mantém wins e tries, ranqueados por Upper Confidence Bound (UCB).
+Pares (op1 -> op2) que melhoram o fitness (ou resolvem tarefas) acumulam afinidade para compor pipelines e alimentar Macros (MACRO[op1+op2]).
+Otimização QUBO (MEAAnnealerSolver):
+Na seleção, a diagonal 
+Q
+i
+i
+Q 
+ii
+​
+ 
+ combina base + bônus Q-RAG + UCB + heurísticas estruturais; termos cruzados 
+Q
+i
+j
+>
+0
+Q 
+ij
+​
+ >0
+ evitam colisão; penalidades tabu (+12 a +16) forçam diversidade entre anneals.
+Na síntese de regras (Set Cover QUBO), variáveis representam regras espaciais elementares extraídas dos exemplos de treino (train), onde 
+Q
+i
+i
+=
+α
+−
+∣
+S
+i
+∣
+Q 
+ii
+​
+ =α−∣S 
+i
+​
+ ∣
+ (Navalha de Occam) e 
+Q
+i
+j
+=
+2
+∣
+S
+i
+∩
+S
+j
+∣
+Q 
+ij
+​
+ =2∣S 
+i
+​
+ ∩S 
+j
+​
+ ∣
+ (penaliza redundância), validado por Leave-One-Pair-Out para evitar memorização.
+Indução Residual & Partials: em tarefas não fechadas em 1–2 passos, salva o melhor estado parcial (partials) e tenta fechar o resíduo na passada seguinte (via remapeamento de cor, autômatos celulares CA_3x3 ou regras sintetizadas por QUBO).
+4.2 Como a MEA Sonha (Self-Play Dreaming)
+Entre passadas (Wake-Sleep):
+Limpa sonhos antigos na Q-RAG (qrag.deactivate_prefix("dream_")) para não saturar os 64 slots do _top64_numba.
+Gera grades sintéticas estruturadas (com objetos/blocos), aplica pares aleatórios (op1, op2) do catálogo de primitivas e descarta transformações nulas (g_in == g_out ou g_mid == g_out).
+Calcula a assinatura estrutural do par (g_in, g_out) gerado e grava em lote (remember_batch) na Q-RAG com categoria "arc_dream", além de atualizar o Bandit e a tabela de afinidade op1 -> op2.
+Na fase Wake seguinte, arc_solved recebe peso superior (ex.: 1.6x) ao arc_dream (ex.: 0.4x), usando os sonhos como prior exploratório sem sobrescrever soluções reais.
+5. Como a MEA Usa LLM como Professor (e Onde Isso Se Conecta)
+5.1 O Gateway LLM Nativo em QuantumBrain (mea/quantum_brain.py)
+O QuantumBrain implementa diretamente a chamada assíncrona a um servidor Ollama local (OLLAMA_API_URL, default http://localhost:11434/api/generate, modelo OLLAMA_MODEL, default qwen2.5-coder:7b) no método async def pensar(self, prompt: str) -> str:
+Modulação Quântico-Harmônica da LLM: antes de consultar a LLM, pensar() consulta get_cognitive_profile() e injeta temperature = 0.05 + (theta / (π/2)) * 0.35 (num_ctx=4096, num_predict=4096, top_p=0.95, num_gpu=0).
+Papel cognitivo: quando theta cai após falhas (pulse(False)), a temperatura da LLM diminui (mais determinística/conservadora), ast_strictness vira "tyrannical" (ratio < 0.382) e memory_mode muda para "local_ml" (ratio < 0.618).
+Fallback soberano: se o Ollama estiver indisponível ou retornar erro HTTP, pensar() retorna "FORGE_BLUEPRINT" sem travar o kernel.
+5.2 Síntese Zero-LLM de Linguagem e Código (mea/mea_synthesizer.py)
+Para responder perguntas técnicas e conversacionais sem acionar LLM, o MEASynthesizer v14.8 combina:
+Guematria & Momento Posicional: converte estímulos em soma guemátrica (VALORES_GUEMATRIA latino + hebraico), momento ponderado por posição, fases angulares (fase1, fase2), raiz reduzida (mispar_katan) e polaridade par/ímpar (vaso/luz).
+Âncoras Factuais da Q-RAG: consulta qrag.recall(estimulo, top_k=5) (filtrando arquivos de backup/cópia \d{3,}.py$|\.bak), extraindo sujeito prioritário e tokens de evidência.
+Geração por Arco Sintático: monta frases palavra a palavra respeitando transições gramaticais (_obter_arco_sintatico) e concordância de gênero, maximizando ressonância de fase cosseno + harmonia de raiz + bônus de âncora Q-RAG.
+Raio-X AST Profundo: para consultas técnicas, lê os .py reais via ast.parse, extrai classes, métodos, chamadas internas, vetos/guardrails (VETO_*, BLOCK_*) e calcula blast radius (dependentes no grafo de imports).
+5.3 Hardening & Runtime Patcher (mea/evolution.py)
+Sempre que código gerado (por LLM ou síntese) precisa ser executado ou testado:
+get_runtime_sandbox_payload() remove eval, exec, compile, open, bloqueia os, sys, subprocess, socket, http, urllib, requests, ctypes, gc via hook em builtins.__import__, e anula socket.socket = None.
+get_patch_payload() corrige incompatibilidades legadas em Python 3.11+ (collections.abc e ast.Constant no ASTConstantFixer).
+6. Guia de Referência Rápida para Outra IA (Contratos & Armadilhas)
+Se outra IA for modificar ou estender a MEA, ela precisa saber destes 5 fatos verificados:
+Não assumir que brain.pulse() muda o MEAAnnealerSolver: QuantumBrain.otimizar_combinatorio(Q) chama solve_qubo(Q) sem passar self.theta. Para modular temperatura dinamicamente, chamar brain.annealer.solve_ising(h, J, num_variables=n, initial_temp=...).
+Cuidado com empates na QuantumFractalMemory1M: _top64_numba descarta novos documentos em empate de IDF após 64 hits. Sempre use assinaturas discriminativas, evite chaves duplicadas (deactivate_prefix antes de atualizar) e limpe sonhos antigos antes de gerar um novo lote.
+Tokenização da Q-RAG preserva snake_case: _PUNCT_TRANS mantém _, então identificadores compostos (arc_same_shape, apply_color_map) sobrevivem intactos ao stemmer PT-BR; símbolos como | e = viram espaços.
+Regras estritas de validação (Zero-Leakage): em benchmarks de generalização (como ARC-AGI), nunca consultar task["test"][i]["output"] dentro do loop de busca nem adicionar primitivas manuais após inspecionar falhas. Usar Leave-One-Pair-Out nos pares de treino para barrar overfitting de regras locais.
+Módulos do __init__.py fora do escopo inspecionado (pedir leitura antes de alterar):
+Os arquivos abaixo constam no _LAZY_REGISTRY ou no diretório mea/, mas não foram lidos ainda:
+agi.py, agents.py, colmeia.py, cognition.py, logic.py, ast_coder.py, code_intel.py, qa_sandbox.py, l7_guardian.py, qrag.py, memory.py, guardian.py, security.py, reliability.py, github_sentry.py, math_research.py.
+(Se o mecanismo completo de "LLM como Professor / Destilação para Q-RAG" estiver em agi.py, cognition.py, agents.py, colmeia.py ou ast_coder.py, esses arquivos devem ser anexados para completar a Seção 5.)
+Se você quiser que o documento cubra 100% do fluxo de "LLM como Professor", basta colar os arquivos onde ele orquestra a LLM (provavelmente agi.py, cognition.py, agents.py ou colmeia.py, ou o script principal que chama QuantumBrain.pensar) que eu incorporo direto na Seção 5 mantendo o mesmo padrão sênior!

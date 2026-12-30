@@ -19,9 +19,27 @@ def to_go_ident(name: str, export: bool = True) -> str:
     return camel
 
 
+def expand_pic(pic_str: str) -> str:
+    p = (pic_str or "").upper().strip()
+    return re.sub(r"([9XASVPZ$*,+.\-/B0])\((\d+)\)", lambda m: m.group(1) * int(m.group(2)), p)
+
+def is_edited_pic(pic_str: str) -> bool:
+    if not pic_str:
+        return False
+    exp = expand_pic(pic_str)
+    if "X" in exp or "A" in exp:
+        return False
+    if re.search(r"[Z$*,./B]", exp):
+        return True
+    if ("+" in exp or "-" in exp) and ("9" in exp or "Z" in exp):
+        return True
+    return False
+
 def parse_pic(pic_str: str) -> tuple[str, int]:
     p = pic_str.upper().strip()
-    expanded = re.sub(r"([9XASVP])\((\d+)\)", lambda m: m.group(1) * int(m.group(2)), p)
+    expanded = expand_pic(p)
+    if is_edited_pic(expanded):
+        return "string", 0
     if "X" in expanded or "A" in expanded:
         return "string", 0
     if "P" in expanded:
@@ -39,8 +57,10 @@ def parse_pic(pic_str: str) -> tuple[str, int]:
 def parse_pic_layout(pic_str: str) -> tuple[int, bool]:
     if not pic_str:
         return 0, False
-    p = pic_str.upper().strip()
-    expanded = re.sub(r"([9XASVP])\((\d+)\)", lambda m: m.group(1) * int(m.group(2)), p)
+    expanded = expand_pic(pic_str)
+    if is_edited_pic(expanded):
+        phys = re.sub(r"[SVP]", "", expanded)
+        return len(phys), ("-" in expanded or "+" in expanded or "CR" in expanded or "DB" in expanded)
     blen = expanded.count("9") + expanded.count("X") + expanded.count("A")
     return blen, ("S" in expanded)
 
@@ -83,6 +103,7 @@ class FieldDef:
         elif self.usage == "P" and blen > 0:
             blen = (blen // 2) + 1
         self.pic_byte_len, self.is_signed = blen, is_sig
+        self.edited_pic = expand_pic(pic) if is_edited_pic(pic) else ""
 
 
 SCOPE_TERMINATORS = {
@@ -119,6 +140,7 @@ def carregar_vault_cbs_cofre(ia, vault_dir: Path = Path("bankPoC/cobol-banking-s
 RUNTIME_GO = '''package main
 
 import (
+    "encoding/json"
     "fmt"
     "math"
     "math/big"
@@ -149,6 +171,133 @@ var cobolRegistry = map[string]CobolModFunc{}
 func cobolRegister(name string, fn CobolModFunc) {
     cobolRegistry[strings.ToUpper(name)] = fn
 }
+
+func cobolFormatEdited(val int64, srcScale int, picMask string) string {
+    // Escala para centavos (ou escala do pic decimal)
+    decDigits := 0
+    if idx := strings.Index(picMask, "."); idx >= 0 {
+        for _, ch := range picMask[idx+1:] {
+            if ch == '9' || ch == 'Z' { decDigits++ }
+        }
+    }
+    // Re-escala valor de srcScale para decDigits
+    v := val
+    if srcScale < decDigits {
+        for i := 0; i < decDigits-srcScale; i++ { v *= 10 }
+    } else if srcScale > decDigits {
+        for i := 0; i < srcScale-decDigits; i++ { v /= 10 }
+    }
+    neg := v < 0
+    av := v
+    if neg { av = -av }
+
+    div := int64(1)
+    for i := 0; i < decDigits; i++ { div *= 10 }
+    intPart := av / div
+    fracPart := av % div
+
+    hasComma := strings.Contains(picMask, ",")
+    dStr := strconv.FormatInt(intPart, 10)
+    if hasComma {
+        var parts []string
+        for i := len(dStr); i > 0; i -= 3 {
+            st := i - 3
+            if st < 0 { st = 0 }
+            parts = append([]string{dStr[st:i]}, parts...)
+        }
+        dStr = strings.Join(parts, ",")
+    }
+    numStr := dStr
+    if decDigits > 0 {
+        numStr = fmt.Sprintf("%s.%0*d", dStr, decDigits, fracPart)
+    }
+
+    totalLen := len(picMask)
+    hasPlus := strings.Contains(picMask, "+")
+    hasMinus := strings.Contains(picMask, "-")
+    if hasPlus || hasMinus {
+        sign := " "
+        if hasPlus {
+            if neg { sign = "-" } else { sign = "+" }
+        } else if neg {
+            sign = "-"
+        }
+        rem := totalLen - 1
+        if len(numStr) > rem { numStr = numStr[len(numStr)-rem:] }
+        return sign + strings.Repeat(" ", rem-len(numStr)) + numStr
+    }
+    if len(numStr) > totalLen { numStr = numStr[len(numStr)-totalLen:] }
+    return strings.Repeat(" ", totalLen-len(numStr)) + numStr
+}
+
+func cobolHexEq(v interface{}, hexStr string) bool {
+    var leaves []reflect.Value
+    collectLeafVals(reflect.ValueOf(v), &leaves)
+    h := strings.ToUpper(strings.TrimSpace(hexStr))
+    if len(leaves) >= 2 && leaves[0].Kind() == reflect.Int64 && leaves[1].Kind() == reflect.Int64 && len(h) >= 8 {
+        sevHex, err1 := strconv.ParseInt(h[0:4], 16, 64)
+        msgHex, err2 := strconv.ParseInt(h[4:8], 16, 64)
+        if err1 == nil && err2 == nil {
+            return leaves[0].Int() == sevHex && leaves[1].Int() == msgHex
+        }
+    }
+    return false
+}
+
+func cobolCeedays(args ...interface{}) {
+    if len(args) < 4 { return }
+    extractStr := func(p interface{}) string {
+        if p == nil { return "" }
+        var leaves []reflect.Value
+        collectLeafVals(reflect.ValueOf(p), &leaves)
+        var best string
+        for _, l := range leaves {
+            if l.Kind() == reflect.String {
+                s := strings.TrimSpace(l.String())
+                if s != "" { best = s }
+            }
+        }
+        return best
+    }
+    d := extractStr(args[0])
+    m := strings.ToUpper(extractStr(args[1]))
+    if m == "" { m = "YYYYMMDD" }
+
+    var sev, msgNo int64 = 0, 0
+    if d == "" {
+        sev, msgNo = 3, 2507
+    } else {
+        soDig := true
+        for _, ch := range d {
+            if (ch < '0' || ch > '9') && ch != '-' && ch != '/' { soDig = false; break }
+        }
+        if !soDig {
+            sev, msgNo = 3, 2520
+        } else {
+            goLayout := strings.ReplaceAll(strings.ReplaceAll(strings.ReplaceAll(strings.ReplaceAll(m, "YYYY", "2006"), "YY", "06"), "MM", "01"), "DD", "02")
+            t, err := time.Parse(goLayout, d)
+            if err != nil {
+                sev, msgNo = 3, 2508
+                if m == "YYYYMMDD" && len(d) >= 6 {
+                    if mm, _ := strconv.Atoi(d[4:6]); mm < 1 || mm > 12 { msgNo = 2517 }
+                } else if m == "YYYY-MM-DD" && len(d) >= 7 {
+                    if mm, _ := strconv.Atoi(d[5:7]); mm < 1 || mm > 12 { msgNo = 2517 }
+                }
+            } else if t.Year() < 1600 || t.Year() > 3000 {
+                sev, msgNo = 3, 2513
+            }
+        }
+    }
+    var fbLeaves []reflect.Value
+    collectLeafVals(reflect.ValueOf(args[3]), &fbLeaves)
+    if len(fbLeaves) >= 2 && fbLeaves[0].CanSet() && fbLeaves[1].CanSet() {
+        fbLeaves[0].SetInt(sev)
+        fbLeaves[1].SetInt(msgNo)
+    }
+}
+
+func init() { cobolRegister("CEEDAYS", cobolCeedays) }
+
 
 func cobolMod(a, b int64) int64 {
     if b == 0 { return 0 }
@@ -379,7 +528,11 @@ func collectLeafVals(v reflect.Value, out *[]reflect.Value) {
     for v.Kind() == reflect.Ptr { if v.IsNil() { return }; v = v.Elem() }
     switch v.Kind() {
     case reflect.Struct:
-        for i := 0; i < v.NumField(); i++ { collectLeafVals(v.Field(i), out) }
+        t := v.Type()
+        for i := 0; i < v.NumField(); i++ {
+            if t.Field(i).Tag.Get("cobol") == "redefines" { continue }
+            collectLeafVals(v.Field(i), out)
+        }
     case reflect.Array, reflect.Slice:
         for i := 0; i < v.Len(); i++ { collectLeafVals(v.Index(i), out) }
     default:
@@ -432,11 +585,65 @@ func imsReset() {
     imsDBMap = map[string]*imsPCBState{}
     imsTraceLog = nil
 }
+type imsFieldDTO struct {
+    K string `json:"k"`
+    S string `json:"s,omitempty"`
+    I int64  `json:"i,omitempty"`
+}
+type imsNodeDTO struct {
+    SegName  string        `json:"seg"`
+    Key      string        `json:"key"`
+    Fields   []imsFieldDTO `json:"f"`
+    Children []imsNodeDTO  `json:"c"`
+}
+func imsDataDir() string {
+    if d := os.Getenv("IMS_DB_DIR"); d != "" { return d }
+    return "./ims_data"
+}
+func imsNodeToDTO(n *imsNode) imsNodeDTO {
+    dto := imsNodeDTO{SegName: n.segName, Key: n.key}
+    for _, f := range n.fields {
+        switch v := f.(type) {
+        case int64:
+            dto.Fields = append(dto.Fields, imsFieldDTO{K: "i", I: v})
+        case int:
+            dto.Fields = append(dto.Fields, imsFieldDTO{K: "i", I: int64(v)})
+        default:
+            dto.Fields = append(dto.Fields, imsFieldDTO{K: "s", S: fmt.Sprint(v)})
+        }
+    }
+    for _, ch := range n.children { dto.Children = append(dto.Children, imsNodeToDTO(ch)) }
+    return dto
+}
+func imsDTOToNode(dto imsNodeDTO, parent *imsNode) *imsNode {
+    n := &imsNode{segName: dto.SegName, key: dto.Key, parent: parent}
+    for _, f := range dto.Fields {
+        if f.K == "i" { n.fields = append(n.fields, f.I) } else { n.fields = append(n.fields, f.S) }
+    }
+    for _, ch := range dto.Children { n.children = append(n.children, imsDTOToNode(ch, n)) }
+    return n
+}
+func imsSaveToDisk(dbName string, st *imsPCBState) {
+    if st == nil || st.root == nil { return }
+    dir := imsDataDir()
+    _ = os.MkdirAll(dir, 0755)
+    data, err := json.MarshalIndent(imsNodeToDTO(st.root), "", "  ")
+    if err != nil { return }
+    _ = os.WriteFile(dir+"/"+strings.ToUpper(dbName)+".json", data, 0644)
+}
+func imsLoadFromDisk(dbName string) *imsPCBState {
+    data, err := os.ReadFile(imsDataDir() + "/" + strings.ToUpper(dbName) + ".json")
+    if err != nil { return nil }
+    var dto imsNodeDTO
+    if err := json.Unmarshal(data, &dto); err != nil { return nil }
+    return &imsPCBState{root: imsDTOToNode(dto, nil)}
+}
 func imsGetState(dbName string) *imsPCBState {
-    st, ok := imsDBMap[dbName]
+    key := strings.ToUpper(strings.TrimSpace(dbName))
+    st, ok := imsDBMap[key]
     if !ok {
-        st = &imsPCBState{root: &imsNode{segName: "__ROOT__"}}
-        imsDBMap[dbName] = st
+        if loaded := imsLoadFromDisk(key); loaded != nil { st = loaded } else { st = &imsPCBState{root: &imsNode{segName: "__ROOT__"}} }
+        imsDBMap[key] = st
     }
     return st
 }
@@ -564,48 +771,6 @@ func cobolDliDispatch(args ...interface{}) {
     segOut := ""
 
     switch op {
-    case "GHU", "GU":
-        isHold := (op == "GHU")
-        nd := imsFindChain(st.root, ssas)
-        if nd == nil {
-            st.cursor = nil
-            statusOut = "GE"
-            setPcb("00", "GE", "")
-        } else {
-            st.cursor = nd
-            if isHold { st.parentAnchor = nd }
-            imsWriteFields(ioPtr, nd.fields)
-            segOut = nd.segName
-            setPcb(fmt.Sprintf("%02d", len(ssas)), "  ", segOut)
-        }
-
-    case "GHN", "GN":
-        isHold := (op == "GHN")
-        var list []*imsNode
-        imsPreOrder(st.root, &list)
-        startIdx := 0
-        if st.cursor != nil {
-            for i, x := range list {
-                if x == st.cursor { startIdx = i + 1; break }
-            }
-        }
-        var seg string; var hq bool; var qv string
-        if len(ssas) > 0 { seg, hq, qv = imsParseSSA(ssas[len(ssas)-1]) }
-        var found *imsNode
-        for i := startIdx; i < len(list); i++ {
-            if imsMatchNode(list[i], seg, hq, qv) { found = list[i]; break }
-        }
-        if found == nil {
-            statusOut = "GB"
-            setPcb("00", "GB", "")
-        } else {
-            st.cursor = found
-            if isHold { st.parentAnchor = found }
-            imsWriteFields(ioPtr, found.fields)
-            segOut = found.segName
-            setPcb(fmt.Sprintf("%02d", len(ssas)), "  ", segOut)
-        }
-
     case "ISRT":
         if len(ssas) == 0 { statusOut = "AJ"; break }
         parent := st.root
@@ -627,7 +792,7 @@ func cobolDliDispatch(args ...interface{}) {
         segOut = seg
         setPcb(fmt.Sprintf("%02d", len(ssas)), "  ", segOut)
 
-    case "GU":
+    case "GU", "GHU":
         nd := imsFindChain(st.root, ssas)
         if nd == nil {
             st.cursor = nil
@@ -641,7 +806,7 @@ func cobolDliDispatch(args ...interface{}) {
             setPcb(fmt.Sprintf("%02d", len(ssas)), "  ", segOut)
         }
 
-    case "GNP":
+    case "GNP", "GHNP":
         if st.parentAnchor == nil { statusOut = "GP"; setPcb("00", "GP", ""); break }
         var list []*imsNode
         imsPreOrder(st.parentAnchor, &list)
@@ -667,7 +832,7 @@ func cobolDliDispatch(args ...interface{}) {
             setPcb("02", "  ", segOut)
         }
 
-    case "GN":
+    case "GN", "GHN":
         var list []*imsNode
         imsPreOrder(st.root, &list)
         startIdx := 0
@@ -713,6 +878,7 @@ func cobolDliDispatch(args ...interface{}) {
         st.cursor = nil
         setPcb("02", "  ", segOut)
     }
+    if op == "ISRT" || op == "REPL" || op == "DLET" { imsSaveToDisk(dbName, st) }
     imsTraceLog = append(imsTraceLog, fmt.Sprintf("[TRACE DLI] op=%-4s ssa=%v -> status=%q seg=%s", op, ssas, statusOut, segOut))
 }
 func cobolExecDli(op, dbName string, ioPtr interface{}, dibstatPtr *string, ssas ...string) {
@@ -1333,7 +1499,7 @@ class CobolToGoMotorMEA:
             elif ch == "." and in_q is None:
                 nxt = text[i+1:i+2]
                 prv = text[i-1:i] if i > 0 else ""
-                if nxt.isdigit():
+                if nxt and not nxt.isspace():
                     buf.append(ch)
                 else:
                     stmt = " ".join("".join(buf).split())
@@ -1363,14 +1529,15 @@ class CobolToGoMotorMEA:
                 name = f"FILLER-{self._filler_seq}"
             if lvl == 88:
                 if stack:
-                    vals = re.findall(r'"[^"]*"|\'[^\']*\'|[+-]?(?:\d+(?:\.\d+)?|\.\d+)', rest)
+                    vals = re.findall(r"[Xx]'[0-9A-Fa-f]+'|\"[^\"]*\"|'[^']*'|[+-]?(?:\d+(?:\.\d+)?|\.\d+)", rest)
                     c = FieldDef(88, name)
                     c.cond_values = vals
                     stack[-1].children.append(c)
                 continue
             pic_m = re.search(r"\bPIC(?:TURE)?\s+(?:IS\s+)?([^\s]+)", rest, re.I)
             val_m = re.search(r"\bVALUE\s+(?:IS\s+)?(\"[^\"]*\"|'[^']*'|[+-]?\.\d+|[A-Za-z0-9_+-]+(?:\.\d+)?)", rest, re.I)
-            occ_m = re.search(r"\bOCCURS\s+(\d+)\s+TIMES?", rest, re.I)
+            odo_m = re.search(r"\bOCCURS\s+\d+\s+TO\s+(\d+)\s+TIMES?", rest, re.I)
+            occ_m = None if odo_m else re.search(r"\bOCCURS\s+(\d+)\s+TIMES?", rest, re.I)
             red_m = re.search(r"\bREDEFINES\s+([A-Za-z0-9_-]+)", rest, re.I)
             node = FieldDef(
                 lvl, name,
@@ -1380,6 +1547,8 @@ class CobolToGoMotorMEA:
                 redefines=red_m.group(1) if red_m else "",
                 usage=parse_pic_usage(rest),
             )
+            if odo_m and node.go_type == "string" and node.pic_byte_len == 1:
+                node.pic_byte_len = int(odo_m.group(1))
             while stack and stack[-1].level >= lvl:
                 stack.pop()
             if stack:
@@ -1414,16 +1583,32 @@ class CobolToGoMotorMEA:
                 if ch.children and any(x.level != 88 for x in ch.children):
                     sub_type = _unique_sname(f"{struct_name}_{fname}")
                     arr = f"[{ch.occurs}]" if ch.occurs > 1 else ""
-                    lines.append(f"    {fname} {arr}{sub_type}")
+                    r_tag = ' `cobol:"redefines"`' if ch.redefines else ""
+                    lines.append(f"    {fname} {arr}{sub_type}{r_tag}")
                     sub_prefix = f"{access_prefix}.{fname}" if access_prefix else fname
                     if ch.occurs > 1:
                         sub_prefix += "[_OCC_]"
                     _build_struct(ch, sub_type, sub_prefix, root_cobol_name)
-                    sym_map[ch.cobol_name] = (sub_prefix, "struct", 0, sub_type, ch.occurs > 1, sub_prefix, 0)
+                    g_entry = (sub_prefix, "struct", 0, sub_type, ch.occurs > 1, sub_prefix, 0)
+                    sym_map[ch.cobol_name] = g_entry
+                    sym_map[f"{node.cobol_name}__OF__{ch.cobol_name}"] = g_entry
+                    if root_cobol_name:
+                        sym_map[f"{root_cobol_name}__OF__{ch.cobol_name}"] = g_entry
+                    for sub in ch.children:
+                        if sub.level == 88 and sub.cond_values:
+                            cmp_parts = []
+                            for v in sub.cond_values:
+                                mv = re.match(r"^[Xx]'([0-9A-Fa-f]+)'$", v.strip())
+                                if mv:
+                                    cmp_parts.append(f'cobolHexEq(&{sub_prefix}, "{mv.group(1)}")')
+                                else:
+                                    cmp_parts.append(f"(cobolGroupStr({sub_prefix}) == {self._literal_to_go(v, 'string')})")
+                            sym_map[sub.cobol_name] = ("(" + " || ".join(cmp_parts) + ")", "cond88", 0, "", False, sub_prefix, "")
                 else:
                     arr = f"[{ch.occurs}]" if ch.occurs > 1 else ""
                     ch_gt = "int64" if ch.go_type == "struct" else ch.go_type
-                    lines.append(f"    {fname} {arr}{ch_gt}")
+                    r_tag = ' `cobol:"redefines"`' if ch.redefines else ""
+                    lines.append(f"    {fname} {arr}{ch_gt}{r_tag}")
                     full = f"{access_prefix}.{fname}" if access_prefix else fname
                     if ch.occurs > 1:
                         full += "[_OCC_]"
@@ -1433,6 +1618,8 @@ class CobolToGoMotorMEA:
                     if root_cobol_name:
                         sym_map[f"{root_cobol_name}__OF__{ch.cobol_name}"] = entry
                     self._digits_map[full] = ch.pic_digits
+                    if getattr(ch, "edited_pic", ""):
+                        self._edited_pics_map[full] = ch.edited_pic
                     for sub in ch.children:
                         if sub.level == 88 and sub.cond_values:
                             cmp_parts = [f"({full} == {self._literal_to_go(v, ch.go_type)})" for v in sub.cond_values]
@@ -1529,6 +1716,8 @@ class CobolToGoMotorMEA:
     def _pack_args_for(self, cob_name: str) -> tuple[str, str, str, bool]:
         k = re.sub(r"\([^)]*\)$", "", cob_name.strip()).upper()
         ex = self._layout_ex_map.get(k)
+        if not ex and "__OF__" in k:
+            ex = self._layout_ex_map.get(k.split("__OF__", 1)[1])
         if ex and ex[0]:
             w, s, u = ex
         else:
@@ -1554,10 +1743,13 @@ class CobolToGoMotorMEA:
         if not ref:
             return
         seen = set()
-        for h in self._redef_hooks.get(ref, []):
-            if h not in seen:
-                seen.add(h)
-                out.append(f"{pad}{h}")
+        pref = ref + "."
+        for k, hooks in self._redef_hooks.items():
+            if k == ref or k.startswith(pref):
+                for h in hooks:
+                    if h not in seen:
+                        seen.add(h)
+                        out.append(f"{pad}{h}")
 
     def _field_offset_in_fd(self, fd_nodes: list[FieldDef], target_name: str) -> tuple[int, int]:
         for root in fd_nodes:
@@ -2135,6 +2327,7 @@ class CobolToGoMotorMEA:
     def _build_module_ast(self, cob_path: Path, shared_struct_names: set[str] | None = None, mod_prefix: str = ""):
         self._filler_seq = 0
         self._digits_map = {}
+        self._edited_pics_map = {}
         self._scalar_redef_sync = {}
         self._scalar_alias_sync = {}
         self._layout_map = {}
@@ -2263,15 +2456,15 @@ class CobolToGoMotorMEA:
         )
         func_src = "\n".join([
             ws_var_decl,
-            f"func {fn_name}({', '.join(params_go)}) {{",
+            f"func {fn_name}({', '.join(params_go)}) (returnCode int64) {{",
             ws_local_or_static,
             "    _ = ws",
-            "    var returnCode int64; _ = returnCode",
             "\n".join(local_linkage_decls) if local_linkage_decls else "",
             "    goback := false; _ = goback",
             "    cobolSizeErr := false; _ = cobolSizeErr",
             "    cobolIoErr := false; _ = cobolIoErr",
             body_go,
+            "    return returnCode",
             "}",
         ])
         return {
@@ -2285,6 +2478,26 @@ class CobolToGoMotorMEA:
             "sym_map": sym_map,
         }
 
+
+    def _emit_main_parm_bind(self, info: dict) -> str:
+        inits = "\n".join(info.get("param_inits_main", []))
+        if "ExternalParms" in inits or "ParmDate" in "\n".join(info.get("structs", [])):
+            return """    {
+        parm := ""
+        if len(os.Args) > 1 && strings.TrimSpace(os.Args[1]) != "" {
+            parm = strings.TrimSpace(os.Args[1])
+        } else if ep := os.Getenv("COBOL_PARM"); ep != "" {
+            parm = strings.TrimSpace(ep)
+        } else if ep := os.Getenv("PARM"); ep != "" {
+            parm = strings.TrimSpace(ep)
+        }
+        if parm == "" { parm = "2022071800" }
+        if len(parm) < 10 { parm = parm + strings.Repeat("0", 10-len(parm)) } else if len(parm) > 10 { parm = parm[:10] }
+        arg_externalParms.ParmLength = int64(len(parm))
+        arg_externalParms.ParmDate = parm
+    }"""
+        return ""
+
     def transpile_module(self, cob_path: Path) -> tuple[str, str]:
         info = self._build_module_ast(cob_path)
         code_parts = [
@@ -2295,8 +2508,10 @@ class CobolToGoMotorMEA:
             "",
             "func main() {",
             "\n".join(info["param_inits_main"]),
-            f"    {info['fn_name']}({', '.join(info['call_args_main'])})",
+            self._emit_main_parm_bind(info),
+            f"    rc := {info['fn_name']}({', '.join(info['call_args_main'])})",
             f'    fmt.Println("[CERTIFICADO GO] {info["mod_name"]} OK")',
+            "    if rc != 0 { os.Exit(int(rc)) }",
             "}",
         ]
         if getattr(self, "_warnings", None):
@@ -2408,7 +2623,7 @@ class CobolToGoMotorMEA:
             "COMPUTE ", "INITIALIZE ", "GOBACK", "EXIT", "STOP ", "CALL ",
             "OPEN ", "CLOSE ", "READ ", "WRITE ", "REWRITE ", "DELETE ", "START ",
             "STRING ", "END-STRING", "UNSTRING ", "SET ", "DISPLAY ", "CONTINUE",
-            "GO TO ", "NEXT SENTENCE", "EXIT PERFORM", "INSPECT ", "ACCEPT ", "ENTRY ",
+            "GO TO ", "ALTER ", "NEXT SENTENCE", "EXIT PERFORM", "INSPECT ", "ACCEPT ", "ENTRY ",
             "ON SIZE ERROR", "NOT ON SIZE ERROR", "END-ADD", "END-SUBTRACT",
             "END-MULTIPLY", "END-DIVIDE", "END-COMPUTE", "END-READ", "END-WRITE",
             "END-REWRITE", "END-DELETE", "END-START", "END-CALL", "AT END", "NOT AT END",
@@ -2647,6 +2862,16 @@ class CobolToGoMotorMEA:
             out.append("    }")
             out.append("    _ = cobolRunRange")
 
+        alter_map: dict[str, int] = {}
+        for _, _pl in paras:
+            for _rln in _pl:
+                _ma = re.match(r"^ALTER\s+([A-Za-z0-9_-]+)\s+TO\s+PROCEED\s+TO\s+([A-Za-z0-9_-]+)", _rln.rstrip(".").strip(), re.I)
+                if _ma:
+                    _ap = to_go_ident(_ma.group(1), export=False)
+                    if _ap in para_idx and _ap not in alter_map:
+                        alter_map[_ap] = para_idx[_ap]
+        for _ap, _def_idx in alter_map.items():
+            out.append(f"    alterTarget_{_ap} := {_def_idx}; _ = alterTarget_{_ap}")
         ordered_paras = [p for p in paras if p[0] != "entry"] + [p for p in paras if p[0] == "entry" and p[1]]
         for pname, plines in ordered_paras:
             base_indent = 2 if pname != "entry" else 1
@@ -2683,14 +2908,26 @@ class CobolToGoMotorMEA:
                 if up in ("GOBACK", "EXIT PROGRAM") or re.match(r"^STOP\s+RUN$", up):
                     out.append(f"{pad}goback = true; return{ret_val}")
                 elif up in ("CONTINUE", "EXIT", "NEXT SENTENCE"):
-                    pass
+                    out.append(f"{pad}// {up}")
                 elif up in ("EXIT PARAGRAPH", "EXIT SECTION"):
                     out.append(f"{pad}return{ret_val}")
                 elif up == "EXIT PERFORM":
                     out.append(f"{pad}break")
+                elif up.startswith("ALTER "):
+                    m_alt = re.match(r"^ALTER\s+([A-Za-z0-9_-]+)\s+TO\s+PROCEED\s+TO\s+([A-Za-z0-9_-]+)", ln.strip(), re.I)
+                    if m_alt:
+                        _ap = to_go_ident(m_alt.group(1), export=False)
+                        _tp = to_go_ident(m_alt.group(2), export=False)
+                        if _ap in alter_map and _tp in para_idx:
+                            out.append(f"{pad}alterTarget_{_ap} = {para_idx[_tp]}")
                 elif re.match(r"^GO\s+TO\s+", up):
                     tgt_p = to_go_ident(re.sub(r"^GO\s+TO\s+", "", ln.strip(), flags=re.I).split()[0], export=False)
-                    if tgt_p in para_idx:
+                    if tgt_p in alter_map:
+                        if pname != "entry":
+                            out.append(f"{pad}return alterTarget_{tgt_p}")
+                        else:
+                            out.append(f"{pad}cobolRunRange(alterTarget_{tgt_p}, -1); return")
+                    elif tgt_p in para_idx:
                         if pname != "entry":
                             out.append(f"{pad}return {para_idx[tgt_p]}")
                         else:
@@ -2785,7 +3022,7 @@ class CobolToGoMotorMEA:
                                 _t_w, _t_s, _t_u, _t_b = self._pack_args_for(t)
                                 if _t_w:
                                     if re.match(r"^[+-]?\d+$", src_raw.strip()):
-                                        _tw_len = sum(self._layout_map.get(re.sub(r"\([^)]*\)$", "", t).upper(), ([], []))[0])
+                                        _tw_len = sum((self._layout_map.get(re.sub(r"\([^)]*\)$", "", t).upper()) or self._layout_map.get(re.sub(r"\([^)]*\)$", "", t).upper().split("__OF__", 1)[-1], ([], [])))[0])
                                         val_s = f'fmt.Sprintf("%0{_tw_len}d", {src_raw.strip()})' if _tw_len > 0 else f'"{src_raw.strip()}"'
                                     else:
                                         val_s = self._val_expr(src_raw, sym_map, "string")
@@ -2809,6 +3046,8 @@ class CobolToGoMotorMEA:
                                     val_go = f'"{src_raw}"' 
                                 elif gtype == "int64" and src_info and src_info[1] == "int64" and src_info[2] != scale_t:
                                     val_go = f"cRescale({src_info[0]}, {src_info[2]}, {scale_t})"
+                                elif ref in self._edited_pics_map and src_info and src_info[1] == "int64":
+                                    val_go = f'cobolFormatEdited({src_info[0]}, {src_info[2]}, "{self._edited_pics_map[ref]}")'
                                 elif gtype == "string" and src_info and src_info[1] == "struct":
                                     val_go = self._group_pack_expr(src_raw, src_info[0])
                                 else:
@@ -3076,7 +3315,9 @@ class CobolToGoMotorMEA:
                     if m_c:
                         sub = m_c.group(1)
                         args = []
-                        for a in (m_c.group(2) or "").split():
+                        for a_raw in (m_c.group(2) or "").split():
+                            a = a_raw.strip(" ,;")
+                            if not a or a.upper() in ("BY", "REFERENCE", "CONTENT", "VALUE"): continue
                             ref, gtype = self._resolve_ref(a, sym_map)
                             if ref:
                                 args.append(ref[2:-1] if ref.startswith("(*") else f"&{ref}")

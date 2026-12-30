@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import Callable, Dict, List, Set, Tuple
 
 DEFAULT_CONFIG: Dict = {
-    "ignore_dirs": ["venv", ".venv", ".git", "__pycache__", "node_modules", ".mea_cache", ".wwebjs_auth", ".wwebjs_cache", ".next", ".nuxt", "dist", "build", "relatorio_testes"],
+    "ignore_dirs": ["venv", ".venv", ".git", "__pycache__", "node_modules", ".mea_cache", ".wwebjs_auth", ".wwebjs_cache", ".next", ".nuxt", "dist", "build", "relatorio_testes", "backups", "_bkp", "_baseline_patches", "_v15_patches", "_fontes_oficiais", "_datasets_cache", "_miner_repos_cache", "_public_ims_dli_poc", "nist-ccvs85-modernization-benchmark", "nist_*_sandbox", "bkp_*", "_bench_*", "_patches_*", "_mea_*", "_experimento_*", "data_*", "apps_gerados", "lux_export", "bankPoC", "mea-nist-ccvs85-go"],
     "ignore_patterns": ["*.bak*", "*.tmp", "*.pyc", "*.db*", "*.npz", "*.pkl", "in_memory.json", "*vault*.json", "*.min.js", "test_*.py", "teste_*.py", "benchmark_*.py", "test_mea_vault_app_e2e.py"],
     "include_exts": [".md", ".txt", ".pdf", ".docx", ".py", ".js", ".ts", ".tsx", ".jsx", ".mjs", ".cjs", ".html", ".css", ".json", ".yaml", ".yml", ".sql", ".csv"],
     "enable_ast_slicing": True,
@@ -59,7 +59,7 @@ def listar_arquivos_filtrados(base: Path, cfg: Dict) -> Tuple[List[Path], int, D
         kept = []
         for d in dirs:
             rel_d = (Path(root) / d).relative_to(base).as_posix()
-            if d in ignore_dirs or rel_d in ignore_dirs or d.startswith("_tmp"): stats["dirs"] += 1
+            if d in ignore_dirs or rel_d in ignore_dirs or d.startswith("_tmp") or any(fnmatch.fnmatch(d, pat) or fnmatch.fnmatch(rel_d, pat) for pat in ignore_dirs): stats["dirs"] += 1
             else: kept.append(d)
         dirs[:] = kept
         for f in files:
